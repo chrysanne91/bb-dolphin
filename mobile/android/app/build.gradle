@@ -1,0 +1,70 @@
+plugins { id 'com.android.application' }
+
+def signingValues = new Properties()
+def signingFile = rootProject.file('.toolchain/signing.properties')
+if (signingFile.exists()) signingFile.withInputStream { signingValues.load(it) }
+
+android {
+    namespace 'vn.bbdolphin.offline'
+    compileSdk 35
+    testBuildType 'release'
+    defaultConfig {
+        applicationId 'vn.bbdolphin.offline'
+        minSdk 26
+        targetSdk 35
+        versionCode 31
+        versionName '1.6.14'
+        testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    signingConfigs {
+        offline {
+            if (signingFile.exists()) {
+                storeFile rootProject.file('.toolchain/bb-dolphin-release.jks')
+                storePassword signingValues.getProperty('storePassword')
+                keyAlias 'bb-dolphin'
+                keyPassword signingValues.getProperty('keyPassword')
+            }
+        }
+    }
+    buildTypes { release { minifyEnabled false; signingConfig signingConfigs.offline } }
+    androidResources { noCompress 'zip' }
+    packaging { resources { excludes += ['META-INF/DEPENDENCIES', 'META-INF/LICENSE*', 'META-INF/NOTICE*'] } }
+}
+
+dependencies {
+    implementation 'com.google.mlkit:text-recognition:16.0.1'
+    implementation 'com.google.mlkit:text-recognition-japanese:16.0.1'
+    implementation 'com.google.mlkit:text-recognition-korean:16.0.1'
+    implementation 'com.google.mlkit:text-recognition-chinese:16.0.1'
+    implementation 'com.alphacephei:vosk-android:0.3.75'
+    implementation 'net.java.dev.jna:jna:5.18.1@aar'
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.2.1'
+    androidTestImplementation 'androidx.test:runner:1.6.2'
+    androidTestImplementation 'androidx.test:core:1.6.1'
+}
+
+def sharedStudyAssets = layout.buildDirectory.dir('generated/study-assets')
+tasks.register('syncStudyAssets', Sync) {
+    into sharedStudyAssets.map { it.dir('study') }
+    from(rootProject.file('../../public/js')) {
+        include 'study-game.js', 'study-model.mjs', 'study-audio.js', 'study-words.js', 'study-grading.js', 'study-guided.js'
+    }
+    from(rootProject.file('../../public/dictionaries')) { into 'dictionaries' }
+    from(rootProject.file('../../public/mascot')) { into 'mascot' }
+    from(rootProject.file('../../resources/roadmap.json'))
+    from(rootProject.file('../../public/css/study-game.css'))
+    from(rootProject.file('../../public/css/study-guided.css'))
+    from(rootProject.file('../../resources/views/practice/guided-controls.blade.php')) {
+        rename { 'guided.html' }
+    }
+    from(rootProject.file('../../resources/views/practice/study-controls.blade.php')) {
+        rename { 'controls.html' }
+    }
+}
+android.sourceSets.main.assets.srcDir(sharedStudyAssets)
+tasks.named('preBuild').configure { dependsOn 'syncStudyAssets' }

@@ -1,0 +1,55 @@
+[
+  {
+    "id": "garden",
+    "title": "A Little Garden",
+    "level": "A1",
+    "image": "garden.png",
+    "lines": [
+      ["My name is Anna, and I have a small garden.", "Mình tên Anna và mình có một khu vườn nhỏ."],
+      ["My garden is behind my house.", "Khu vườn nằm sau nhà mình."],
+      ["I grow red roses and yellow flowers.", "Mình trồng hoa hồng đỏ và những bông hoa vàng."],
+      ["Every morning, I water the flowers.", "Mỗi sáng mình tưới hoa."],
+      ["My brother helps me pull out the weeds.", "Em trai giúp mình nhổ cỏ dại."],
+      ["Sometimes a little bird visits our garden.", "Đôi khi một chú chim nhỏ ghé khu vườn."],
+      ["We sit outside and watch the bird.", "Chúng mình ngồi bên ngoài và ngắm chú chim."],
+      ["Our garden is small, but it makes us happy.", "Khu vườn nhỏ nhưng mang lại niềm vui cho chúng mình."]
+    ],
+    "vocabulary": [
+      ["garden", "khu vườn"], ["behind", "ở phía sau"], ["grow", "trồng"],
+      ["water", "tưới nước"], ["weeds", "cỏ dại"], ["bird", "con chim"]
+    ],
+    "questions": [
+      ["Where is Anna's garden?", "Khu vườn của Anna ở đâu?", ["It is behind her house.", "Behind her house.", "Behind the house."]],
+      ["What does Anna do every morning?", "Anna làm gì mỗi sáng?", ["She waters the flowers.", "She waters her flowers.", "Water the flowers."]],
+      ["Who helps Anna pull out the weeds?", "Ai giúp Anna nhổ cỏ?", ["Her brother helps her.", "Her brother.", "Anna's brother."]]
+    ]
+  },
+  {
+    "id": "hair",
+    "title": "A New Hair Colour",
+    "level": "A2",
+    "image": "hair.jpg",
+    "lines": [
+      ["Lily wants to dye her hair green for a school show.", "Lily muốn nhuộm tóc xanh lá để tham gia buổi diễn ở trường."],
+      ["Her mother asks her why she wants a new colour.", "Mẹ hỏi vì sao cô bé muốn đổi màu tóc."],
+      ["Lily says that she is playing a tree in the show.", "Lily nói rằng mình đóng vai một cái cây trong buổi diễn."],
+      ["Her mother is worried about using permanent hair dye.", "Mẹ lo ngại việc dùng thuốc nhuộm tóc lâu phai."],
+      ["They decide to look for a temporary colour together.", "Hai mẹ con quyết định cùng tìm một loại màu tạm thời."],
+      ["At the shop, they find a green spray that washes out.", "Ở cửa hàng, họ tìm được bình xịt màu xanh có thể gội sạch."],
+      ["Lily tries a little spray before the show.", "Lily thử xịt một ít trước buổi diễn."],
+      ["Her friend tells her that she looks like a bright green tree.", "Bạn nói rằng cô bé trông giống một cái cây xanh rực rỡ."],
+      ["After the show, Lily washes her hair at home.", "Sau buổi diễn, Lily gội đầu ở nhà."],
+      ["She thanks her mother for helping her find a solution.", "Cô bé cảm ơn mẹ vì đã giúp mình tìm ra giải pháp."]
+    ],
+    "vocabulary": [
+      ["dye", "nhuộm"], ["colour", "màu sắc"], ["permanent", "lâu dài"],
+      ["temporary", "tạm thời"], ["spray", "bình xịt"], ["solution", "giải pháp"]
+    ],
+    "questions": [
+      ["What colour does Lily want for her hair?", "Lily muốn tóc có màu gì?", ["She wants green hair.", "Green.", "Green hair."]],
+      ["Why does Lily want green hair?", "Vì sao Lily muốn tóc màu xanh?", ["She is playing a tree.", "For a school show.", "She is playing a tree in the show."]],
+      ["What do they buy at the shop?", "Họ mua gì ở cửa hàng?", ["A green spray.", "They buy a green spray.", "A temporary green spray."]],
+      ["What does Lily do after the show?", "Lily làm gì sau buổi diễn?", ["She washes her hair.", "She washes her hair at home."]]
+    ]
+  }
+]
