@@ -1,0 +1,145 @@
+# Bài mẫu viết mới: Chiếc thẻ đầu tiên
+
+Mã: `bb-a1-01`. Mục tiêu biên tập: A1. Trạng thái: kịch bản chờ duyệt, chưa có media và chưa chạy trong app.
+
+Tham khảo mục tiêu chào/giới thiệu và cách làm mẫu–gợi mở–luyện có hỗ trợ từ Level 1. Toàn bộ bối cảnh, chuỗi hội thoại, bài tập và lời cá heo dưới đây được viết cho BB Dolphin; không phải bản đổi tên của photo story trong sách.
+
+## 1. Mục tiêu và đầu vào
+
+**Đầu ra chính:** người học chào và giới thiệu tên gọi bằng một câu, rồi nói màu chiếc thẻ của mình.
+
+- Đầu vào: đã làm quen thao tác nghe/micro; có thể dùng ảnh và nghĩa Việt để hỗ trợ màu sắc.
+- Ngữ liệu cốt lõi: `I'm ...`, `My card is ...`; `Your card is ...` là nhánh luyện thêm.
+- Bốn từ/cụm trọng tâm: `name`, `card`, `orange`, `green`.
+- Tên gọi có thể hư cấu; không thu thập tên thật, tuổi, số điện thoại hoặc địa chỉ để hoàn thành bài.
+
+## 2. Brief hình ảnh và audio mới
+
+Một quầy nhận thẻ tại xưởng sáng tạo nhỏ, có cá heo hướng dẫn và hai người mới tên Mai, Leo. Mai giữ thẻ cam, Leo giữ thẻ xanh lá. Không có logo Cambridge/Learna, số điện thoại, ảnh chụp hoặc tranh lấy từ sách.
+
+- Ảnh 1: toàn cảnh quầy với hai thẻ chưa ghi tên; dùng cho khởi động.
+- Ảnh 2: Mai giữ thẻ cam, tên Mai rõ, Leo giữ thẻ xanh lá; dùng khi nghe hội thoại.
+- Ảnh 3: hai lựa chọn thẻ cam/xanh lá cho người học tự chọn, không gắn sẵn tên của người học.
+- Giữ nguyên màu thẻ và nhân vật qua mọi khung; có nhãn/mô tả chữ để không chỉ dựa vào màu.
+- Dùng mascot hiện có cho vai gia sư; bộ tranh tình huống cần được duyệt phong cách trước khi tạo.
+- Audio English thu mới hoặc TTS được ghi nhãn; mỗi vai nghe phân biệt được và có khoảng dừng tự nhiên. Chưa có file audio ở thời điểm viết tài liệu.
+
+## 3. Nhịp dạy của cá heo
+
+### A. Gợi mở trước khi nghe
+
+Lời cá heo:
+
+> Hôm nay mình đến một xưởng sáng tạo. Ở cửa có hai chiếc thẻ. Bạn chọn chiếc nào? Chưa cần nói tiếng Anh, hãy chạm vào một thẻ trước nhé.
+
+Người học chạm thẻ cam hoặc xanh lá. Lưu lựa chọn cho các lượt sau. Không chấm đúng/sai với sở thích này.
+
+### B. Nghe để biết ai giữ thẻ nào
+
+Lời cá heo:
+
+> Hai người bạn cũng vừa đến. Nghe xem chiếc thẻ cam thuộc về ai. Lượt đầu chỉ cần nghe và nhìn tranh.
+
+Hội thoại mới:
+
+| Vai | English | Nghĩa Việt |
+| --- | --- | --- |
+| Dolphin | Hi! I'm Dolphin. | Chào! Mình là Dolphin. |
+| Mai | Hello. I'm Mai. | Xin chào. Mình là Mai. |
+| Leo | Hi, Mai. I'm Leo. | Chào Mai. Mình là Leo. |
+| Mai | This is my card. My card is orange. | Đây là thẻ của mình. Thẻ của mình màu cam. |
+| Leo | My card is green. | Thẻ của mình màu xanh lá. |
+| Dolphin | Welcome, Mai and Leo! | Chào mừng Mai và Leo! |
+
+Hỏi: “Ai giữ thẻ cam?” Các lựa chọn: Mai / Leo / chưa chắc, nghe lại.
+
+- Đáp án: Mai.
+- Nếu chọn Leo: “Mình nghe lại câu có từ orange nhé.” Phát đúng câu của Mai, chưa đọc đáp án trước.
+- Nếu chọn đúng: “Đúng rồi, Mai nói ‘My card is orange.’ Giờ mình thử nói về thẻ của bạn.”
+
+### C. Gợi ra mẫu, rồi mới giải thích
+
+Lời cá heo:
+
+> Muốn nói tên, mình dùng “I'm” rồi thêm tên gọi. Còn “my card” là chiếc thẻ của mình. Nghe hai mẫu, rồi chọn mẫu dùng để nói tên nhé.
+
+Hai mẫu nghe:
+
+1. `I'm Mai.`
+2. `My card is orange.`
+
+Đáp án chọn mẫu nói tên: 1. Không yêu cầu nhớ thuật ngữ ngữ pháp ở lượt này.
+
+### D. Trò chơi ngắn trong ngữ cảnh
+
+| Mã | Nhiệm vụ | Lựa chọn | Đáp án/luật |
+| --- | --- | --- | --- |
+| vocab-card | Nghe `card`, chạm đồ vật | Thẻ / chiếc cốc / chiếc bàn | Thẻ |
+| vocab-orange | Nghe `orange`, chọn thẻ | Thẻ cam / thẻ xanh lá | Thẻ cam; trong bài này nói màu |
+| vocab-green | Nghe `green`, chọn thẻ | Thẻ cam / thẻ xanh lá | Thẻ xanh lá |
+| name-frame | Ghép câu giới thiệu tên | `I'm` + `Mai` / `My card` + `Mai` | `I'm Mai.` |
+| card-frame | Điền câu về thẻ đã chọn | `My card __ green/orange.`; `am/is` | `is`; màu theo lựa chọn người học |
+
+Phản hồi khi sai `am/is`:
+
+> Mình dùng “I'm” khi nói về bản thân. Với chiếc thẻ, bạn nghe lại “My card is ...” rồi thử chọn nhé.
+
+Không tự chuyển người học sang danh sách bài vì sai một lần. Cho nghe lại, gợi ý và thử tiếp.
+
+### E. Nghe, nhắc lại, rồi tự nói
+
+1. Nghe `I'm Mai.` và nhắc lại; có thể xem chữ khi cần.
+2. Nghe `My card is orange.` và nhắc lại.
+3. Cá heo hỏi `What's your name?` Người học nói tên gọi của mình theo mẫu, không bị ép dùng Mai/Leo.
+4. Hiện chiếc thẻ đã chọn. Cá heo hỏi `What colour is your card?` Người học nói `My card is green/orange.`
+
+Người cần hỗ trợ có câu khung: `I'm ___.` và `My card is ___.` Người sẵn sàng có thể nói liền hai câu, rồi ẩn chữ để nói lại.
+
+### F. Áp dụng và kết thúc
+
+Lời cá heo:
+
+> Bây giờ bạn là người mới đến quầy. Hãy chào, nói tên gọi và nói màu thẻ. Bạn có thể nghe lại mẫu trước khi thử.
+
+Nhánh thêm tùy chọn: nhìn Mai hoặc Leo và nói `Your card is orange/green.` Không dùng nhánh này để khóa hoàn thành bài cốt lõi.
+
+Câu kết của cá heo khi đạt:
+
+> Bạn đã tự giới thiệu và nói được về thẻ của mình rồi. Lần ôn tới mình sẽ giảm chữ gợi ý để bạn nói tự nhiên hơn nhé.
+
+## 4. Đáp án và tiêu chí đánh giá
+
+| Loại hoạt động | Tiêu chí |
+| --- | --- |
+| Chọn tranh/từ, ghép câu, điền `is` | Đáp án đóng như bảng; đảo vị trí lựa chọn mà không đổi luật |
+| Nhắc lại câu mẫu | Đối chiếu ngữ liệu và phát hiện từ cần thử lại; không gọi chỉ số khớp từ là điểm phát âm chuyên sâu |
+| Tự giới thiệu | Có lời giới thiệu tên phù hợp, dùng được `I'm ...`, `I am ...` hoặc `My name is ...`; tên riêng có thể cần xác nhận khi ASR nghe sai |
+| Nói màu thẻ | Ý nghĩa đúng chiếc thẻ đang chọn; `My card is ...`, `It's ...` hoặc `It is ...` là các cách trả lời có thể chấp nhận theo ngữ cảnh |
+| Câu chào và tên cá nhân | Chấp nhận mẫu chào thông dụng; không đánh sai vì người học không dùng tên nhân vật |
+| Số lượt thử | Ghi nhận riêng, không gán thành “không biết bài” chỉ vì lỗi nhận dạng tiếng nói |
+
+Rubric đầu ra đề xuất cho phần vận dụng:
+
+1. Có lời giới thiệu với tên gọi hiểu được.
+2. Nói đúng màu chiếc thẻ đã chọn, không lẫn người/vật sở hữu.
+3. Có thể nói lại sau khi nghe gợi ý; hệ thống phân biệt mức tự nói và mức cần hỗ trợ.
+
+Nếu chỉ nói một từ tên/màu: cá heo xác nhận đã nhận ra thông tin, sau đó gợi thêm câu đầy đủ vì mục tiêu bài là nói câu. Không đánh đồng phản hồi một từ với hoàn thành toàn bộ mục tiêu đầu ra.
+
+Bài này dự kiến nằm trong lộ trình Cambridge của BB Dolphin và học online. Rubric chưa nối dịch vụ chấm thật; không lấy ngưỡng offline 70 của Cá nhân · Nói để tự quyết mọi câu trả lời trong bài này.
+
+## 5. Chia phiên và ôn
+
+- Phiên đầu 5 phút: làm quen tình huống, nghe, một vài game và ít nhất một lượt thử nói; thứ tự thực tế tùy nhịp người học.
+- Hết phiên lưu đúng hoạt động; nếu còn nhiệm vụ, lần sau tiếp tục. Mục tiêu ngày chỉ đạt khi đủ thời lượng đã chọn.
+- Phiên dài hơn thêm lượt nhắc lại, giảm gợi ý và biến thể thẻ; không lặp vô hạn một màn hình để kéo thời gian.
+- Lượt ôn sau: đổi vị trí hai thẻ, hỏi lại tên/màu, giữ nhân vật và dữ kiện đúng; thêm màu mới chỉ khi đã dạy màu đó.
+
+## 6. Checklist trước khi chạy thử trong app
+
+- Duyệt mục tiêu A1, mức từ mới và câu dẫn tiếng Việt/English.
+- Chốt slug roadmap nhận bài; hiện chưa có ánh xạ và chưa sửa `resources/roadmap.json`.
+- Duyệt tranh/audio mới, mốc phát, bản dịch, rubric và các biến thể câu trả lời.
+- Kiểm tra tên riêng, lỗi ASR, gợi ý sau lỗi và phần nói tự do không bị ép đọc nguyên văn.
+- Giữ thiết kế BB Dolphin theo `docs/design-system.md`; không lấy layout/tranh/track từ trang sách.
+- Chưa tạo media, chưa phát hành bài và chưa xác nhận pháp lý chỉ bằng tài liệu kịch bản này.

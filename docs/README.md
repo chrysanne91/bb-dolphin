@@ -7,7 +7,7 @@
 1. `AGENTS.md`: quy tắc thao tác và backup DB.
 2. [Quyết định sản phẩm](product-decisions.md): các lộ trình, thời lượng, online/offline và dữ liệu.
 3. [Hình ảnh và giao diện](design-system.md): nhận diện, màu, mascot, điều hướng và cấu trúc UI.
-4. [Cambridge theo PREPARE 2](cambridge-prepare2-roadmap.md): cách chuyển Teacher's Book thành bài có gia sư dẫn dắt.
+4. Cambridge: [Level 1/A1](cambridge-prepare1-roadmap.md), [bài mẫu A1 viết mới](lessons/a1-welcome-card.md), và [Level 2/A2](cambridge-prepare2-roadmap.md); kiểm tra đúng edition của từng sách.
 5. [Giáo trình Nghe](listening-curriculum-roadmap.md): 39 gói Original English và chu trình Nghe 5 bước.
 
 ## Cách cập nhật để không quên

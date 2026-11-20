@@ -43,6 +43,9 @@ final class CurriculumPath {
             header.addView(actions);
         }
         page.addView(header);
+        page.addView(Ui.button(context,"🎓 Học thử Level 1 · Chiếc thẻ đầu tiên",true,() ->
+                context.startActivity(new android.content.Intent(context,StudyGameActivity.class).putExtra("pilot",true))));
+        Ui.gap(page,12);
         if (chapters.isEmpty()) {
             page.addView(Ui.text(context, "Chưa mở được giáo trình tiếng Anh.", 16, Ui.MUTED, true));
             return;

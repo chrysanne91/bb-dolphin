@@ -1,0 +1,185 @@
+{
+  "id": "bb-a1-01",
+  "version": 1,
+  "title": "Chiếc thẻ đầu tiên",
+  "language": "en-US",
+  "level": "A1",
+  "objective": "Chào, giới thiệu tên gọi và nói màu thẻ của mình.",
+  "audio_note": "Bài BB Dolphin tự biên soạn · Giọng đọc tổng hợp · Bài mẫu trên thiết bị",
+  "dialogue": [
+    {
+      "speaker": "Dolphin",
+      "text": "Hi! I'm Dolphin.",
+      "meaning": "Chào! Mình là Dolphin."
+    },
+    {
+      "speaker": "Mai",
+      "text": "Hello. I'm Mai.",
+      "meaning": "Xin chào. Mình là Mai."
+    },
+    {
+      "speaker": "Leo",
+      "text": "Hi, Mai. I'm Leo.",
+      "meaning": "Chào Mai. Mình là Leo."
+    },
+    {
+      "speaker": "Mai",
+      "text": "This is my card. My card is orange.",
+      "meaning": "Đây là thẻ của mình. Thẻ của mình màu cam."
+    },
+    {
+      "speaker": "Leo",
+      "text": "My card is green.",
+      "meaning": "Thẻ của mình màu xanh lá."
+    },
+    {
+      "speaker": "Dolphin",
+      "text": "Welcome, Mai and Leo!",
+      "meaning": "Chào mừng Mai và Leo!"
+    }
+  ],
+  "steps": [
+    {
+      "id": "listen",
+      "kind": "dialogue",
+      "title": "Gặp hai người bạn mới",
+      "coach": "Nghe xem ai giữ thẻ cam. Nhìn tranh trước, rồi bấm nghe hội thoại. Bạn cần nghe hết một lượt để tiếp tục."
+    },
+    {
+      "id": "gist",
+      "kind": "choice",
+      "title": "Bạn nghe được gì?",
+      "coach": "Ai giữ chiếc thẻ màu cam? Nếu chưa chắc, bạn có thể nghe lại hội thoại.",
+      "choices": [
+        "Mai",
+        "Leo"
+      ],
+      "correct": "Mai",
+      "hint": "Mai nói: My card is orange. Leo có thẻ xanh lá."
+    },
+    {
+      "id": "model",
+      "kind": "choice",
+      "title": "Cá heo chỉ một mẹo nhỏ",
+      "coach": "I'm + tên gọi dùng để giới thiệu bản thân. My card là thẻ của mình. Câu nào dùng để nói tên?",
+      "choices": [
+        "I'm Mai.",
+        "My card is orange."
+      ],
+      "correct": "I'm Mai.",
+      "hint": "I'm là cách viết gọn của I am. Sau đó mình nói tên gọi."
+    },
+    {
+      "id": "word-card",
+      "kind": "choice",
+      "title": "Nghe và chọn nghĩa",
+      "coach": "Bấm nghe từ card, rồi chọn đúng nghĩa.",
+      "audio": "card",
+      "choices": [
+        "Chiếc thẻ",
+        "Chiếc cốc",
+        "Cái bàn"
+      ],
+      "correct": "Chiếc thẻ",
+      "hint": "Card là chiếc thẻ mà Mai và Leo đang cầm."
+    },
+    {
+      "id": "word-orange",
+      "kind": "choice",
+      "title": "Màu của chiếc thẻ",
+      "coach": "Nghe từ orange. Trong bài này, từ đó chỉ màu nào?",
+      "audio": "orange",
+      "choices": [
+        "Màu xanh lá",
+        "Màu cam"
+      ],
+      "correct": "Màu cam",
+      "hint": "Thẻ của Mai có màu cam: orange."
+    },
+    {
+      "id": "word-green",
+      "kind": "choice",
+      "title": "Chọn thẻ xanh lá",
+      "coach": "Nghe green, rồi chọn đúng nghĩa.",
+      "audio": "green",
+      "choices": [
+        "Màu cam",
+        "Màu xanh lá"
+      ],
+      "correct": "Màu xanh lá",
+      "hint": "Thẻ của Leo màu xanh lá: green."
+    },
+    {
+      "id": "grammar",
+      "kind": "choice",
+      "title": "Ghép câu về chiếc thẻ",
+      "coach": "Hoàn thành: My card ___ orange. Mình dùng I'm khi nói về bản thân; với chiếc thẻ, nghe mẫu My card is ...",
+      "audio": "My card is orange.",
+      "choices": [
+        "am",
+        "is"
+      ],
+      "correct": "is",
+      "hint": "My card is orange. Chỗ trống cần is."
+    },
+    {
+      "id": "repeat",
+      "kind": "speech",
+      "title": "Nghe rồi nhắc lại",
+      "coach": "Nghe câu mẫu, rồi nói lại. Bạn có thể thu, nghe lại bản thu hoặc gõ nếu micro chưa nhận ra lời nói.",
+      "audio": "My card is orange.",
+      "answers": [
+        "My card is orange."
+      ],
+      "hint": "Nói từng cụm: My card / is orange. Nghe lại rồi thử thêm nhé."
+    },
+    {
+      "id": "intro",
+      "kind": "intro",
+      "title": "Đến lượt bạn giới thiệu",
+      "coach": "Nói tên gọi đã chọn ở đầu bài. Dùng I'm ..., I am ... hoặc My name is ... đều được. Nếu máy nghe sai tên, bạn có thể gõ lại.",
+      "hint": "Hãy có phần giới thiệu trước tên: I'm, I am hoặc My name is."
+    },
+    {
+      "id": "apply",
+      "kind": "apply",
+      "title": "Nói về thẻ của bạn",
+      "coach": "Nhìn thẻ bạn đã chọn. Nghe câu hỏi rồi trả lời bằng câu đầy đủ hoặc It's ... / It is ...",
+      "question": "What colour is your card?",
+      "hint": "Hãy nói màu đúng với chiếc thẻ bạn đã chọn."
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "Thử nói khi không nhìn chữ",
+      "coach": "Bạn đã luyện rồi. Nghe câu hỏi, giới thiệu tên gọi của bạn mà không xem mẫu. Bạn vẫn có thể mở gợi ý nếu cần.",
+      "question": "What's your name?",
+      "hint": "I'm ... hoặc My name is ... rồi thêm tên gọi của bạn."
+    }
+  ],
+  "clips": {
+    "card": "8367cd66fdd136bba8ba23f8805bb050dd6289401c8ec3b0be44a3c233eef90d.wav",
+    "green": "ba4788b226aa8dc2e6dc74248bb9f618cfa8c959e0c26c147be48f6839a0b088.wav",
+    "Hello. I'm Mai.": "f3c8963dd2c7e3dc6c46542282c6c5b83b22e71a46ce5abf675d8cd593587e33.wav",
+    "Hi, Mai. I'm Leo.": "71bd3086adf1376cb06918c8395b33cb42b9b9a518384f1a8773270fd4f1d625.wav",
+    "Hi! I'm Dolphin.": "cd30d640076558f16d82ab761a31053dbefbb64c1db90c6f6095a535a8cec227.wav",
+    "I am Leo.": "a9e9ba27f0964be5466b580d5295986b9226b619ec4458b2aef64fb97961b852.wav",
+    "I am Mai.": "f0d08982bc96dcd8de5505c423f5205eaa9a19e938536eb388740aab5e6ba637.wav",
+    "I'm Leo.": "5a79181e72c75d1263563d84b55165e9d819c559a0e6bda586a95b0dfe6d1589.wav",
+    "I'm Mai.": "ca50938a147cd6c1f892aff37c60a211c00cac3b9a23458b21a726a620e1215c.wav",
+    "It is green.": "b106e7395e7daa471bae34b3c2c9b992b992118ae611f0be29eba1e092b11eea.wav",
+    "It is orange.": "5b6d81cf502fe204fed9b09affc1f2120eb13eaa549b50f0409e4e7919cb3f71.wav",
+    "It's green.": "ad2652a94766dac26997504a12f4680506fea1cb1a29d9b34554a9deb2dbc464.wav",
+    "It's orange.": "ad892826a822c438515a51e32d23140bc501daf6451923181a26eb16947c9be5.wav",
+    "My card is green.": "d1992ec33d87927524562e6a917c6a25d91db778e0a44564c773f309094e4312.wav",
+    "My card is orange.": "efa6b6a11cf61119d17c51947b00e62cdaf24227814c6caa6f03e3e093de5f5c.wav",
+    "My name is Leo.": "e44292ab1d27224bdc6a72b15f41addedde9faf96afbeaa8191cda7eab5e279b.wav",
+    "My name is Mai.": "8b29f27e18ccc7d127c86f41095eb18a35ad952942d57d759796b779a814efbe.wav",
+    "name": "82a3537ff0dbce7eec35d69edc3a189ee6f17d82f353a553f9aa96cb0be3ce89.wav",
+    "orange": "1b4c9133da73a711322404314402765ab0d23fd362a167d6f0c65bb215113d94.wav",
+    "This is my card. My card is orange.": "bc0cb0f000d757e10925bbd3decb6e289ab6ed10e3bb7c90e3d330b6f619be3b.wav",
+    "Welcome, Mai and Leo!": "5d6bf93810b174d91010e20ea057d06675b72d0a55b5c6d81dc9346be2173bac.wav",
+    "What colour is your card?": "5f56da4fc76e79a71136be95841d6503858efd30309fa031e8ee579eae6a214f.wav",
+    "What's your name?": "56e8908ad76682304d68ca9cd055ca9d6b96ff2f8077d1041567dde66aed9724.wav"
+  }
+}

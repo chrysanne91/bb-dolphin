@@ -70,7 +70,7 @@ export function studyAudio(language, voiceSelect, speedSelect, notice, { wholeSa
         }
         if (!native && !synthesis) {
             notice('Trình duyệt chưa hỗ trợ đọc mẫu.');
-            onDone();
+            onDone('Không có giọng đọc khả dụng.');
             return;
         }
         const token = generation;
@@ -101,7 +101,7 @@ export function studyAudio(language, voiceSelect, speedSelect, notice, { wholeSa
                     if (token !== generation || id !== token) return;
                     if (error) {
                         notice(error);
-                        onDone();
+                        onDone(error);
                     } else timer = setTimeout(next, parts.length ? 320 : 0);
                 };
                 native.speak(part, rate, voiceSelect.value, token);
@@ -120,7 +120,7 @@ export function studyAudio(language, voiceSelect, speedSelect, notice, { wholeSa
                     blockedSpeech = () => play(text, onDone);
                     notice('Chạm vào bài học để bật đọc mẫu tự động.');
                 } else notice('Không phát được giọng mẫu. Bấm biểu tượng loa hoặc chọn giọng khác.');
-                onDone();
+                onDone(event.error || 'Không phát được giọng mẫu.');
             };
             synthesis.speak(utterance);
         }

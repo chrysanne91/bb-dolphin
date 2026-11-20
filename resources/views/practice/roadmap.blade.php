@@ -24,6 +24,7 @@
                 <span class="study-path-mascot" aria-hidden="true"></span>
             </header>
             <nav class="roadmap-chapters" aria-label="Chặng học">
+                <a href="{{ route('roadmap.pilot') }}">🎓 Học thử Level 1 · Chiếc thẻ đầu tiên</a>
                 @foreach($chapters as $index => $chapter)
                     <a href="#chang-{{ $index }}">{{ $chapter['title'] }}</a>
                 @endforeach

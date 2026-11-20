@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PracticeController;
 
 Route::get('/', [PracticeController::class, 'index'])->name('practice.index');
+Route::get('/roadmap/pilot/welcome-card', \App\Http\Controllers\PilotLessonController::class)->name('roadmap.pilot');
 Route::get('/roadmap/{topic?}', \App\Http\Controllers\RoadmapController::class)->name('roadmap');
 Route::get('/reading/{mode?}/{lesson?}', \App\Http\Controllers\ReadingController::class)
     ->whereIn('mode', ['stories', 'speech'])->name('reading');

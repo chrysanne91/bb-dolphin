@@ -10,6 +10,7 @@ Cập nhật: 20/11/2026. Tài liệu ghi nhận UI đang có và các nguyên t
 - Chưa chốt một phong cách minh họa mới cho toàn bộ bài. Giữ asset và phong cách hiện có; khi cần bộ ảnh mới phải thống nhất phong cách trước.
 - Ảnh bài học phải giúp hiểu tình huống/từ vựng. Nhân vật, bối cảnh và chi tiết phải nhất quán giữa các câu thuộc cùng đoạn.
 - Không hiển thị cả trang scan Teacher's Book như một bài giảng trên điện thoại. Ghi nguồn riêng, biên tập hoạt động và dùng ảnh phù hợp từng nhiệm vụ.
+- Với bài viết mới dựa trên mục tiêu tham khảo: tạo tranh/nhân vật/bố cục tình huống mới; không đổi màu hoặc sửa vài chi tiết của hình trong sách để làm asset riêng. Duyệt kịch bản trước khi tạo ảnh/audio.
 
 ## 2. Bảng màu thực tế
 

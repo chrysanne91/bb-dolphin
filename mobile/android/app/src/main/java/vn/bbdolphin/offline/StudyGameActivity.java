@@ -53,6 +53,7 @@ public final class StudyGameActivity extends Activity {
     private LearningReport report;
     private long reportTick;
     private boolean reportVisible;
+    private boolean pilot;
     private final android.os.Handler reportHandler = new android.os.Handler(android.os.Looper.getMainLooper());
     private final Runnable reportTimer = new Runnable() {
         @Override public void run() { recordTime(); reportHandler.postDelayed(this, 1000); }
@@ -63,7 +64,12 @@ public final class StudyGameActivity extends Activity {
         report = new LearningReport(this);
         try {
             String slug = getIntent().getStringExtra("topic");
-            if (slug != null) {
+            pilot = getIntent().getBooleanExtra("pilot",false);
+            if (pilot) {
+                JSONObject content=new JSONObject(asset("a1-welcome-card.json"));
+                topic=new Curriculum.Topic(content.getString("id"),content.getString("title"),"🎓",List.of());
+                book=new Lesson.Book(0,topic.title(),1);
+            } else if (slug != null) {
                 topic = Curriculum.read(this).stream()
                         .flatMap(chapter -> chapter.topics().stream())
                         .filter(item -> item.slug().equals(slug)).findFirst().orElseThrow();
@@ -150,7 +156,7 @@ public final class StudyGameActivity extends Activity {
     }
 
     @Override public void onBackPressed() {
-        if (returnToPath == null || returnToPath.isShown()) {
+        if (pilot || returnToPath == null || returnToPath.isShown()) {
             super.onBackPressed();
         } else {
             Toast.makeText(this, "Hoàn thành bài để về lộ trình.", Toast.LENGTH_SHORT).show();
@@ -167,6 +173,12 @@ public final class StudyGameActivity extends Activity {
         pageVersion++;
         semanticGrading.cancel();
         try {
+            if(pilot) {
+                JSONObject content=new JSONObject(asset("a1-welcome-card.json"));
+                String html=LessonPage.render(this,content,asset("pilot-model.mjs")+"\n"+asset("pilot-lesson.js"),
+                        asset("pilot-lesson.css"),"pilot.html");
+                dayPage=html.getBytes(StandardCharsets.UTF_8);browser.loadUrl(ORIGIN);return;
+            }
             JSONArray sentences = new JSONArray();
             StudySchedule.Slot slot = schedule.get(day);
             List<Lesson.Entry> entries = topic == null
@@ -180,26 +192,10 @@ public final class StudyGameActivity extends Activity {
                     .put("title", book.title()).put("personalSpeaking",topic == null)
                     .put("slot", new JSONObject().put("mode", slot.mode()).put("first", slot.first()).put("last", slot.last()))
                     .put("language", book.language().tag).put("sentences", sentences);
-            // Escape dấu mở thẻ để dữ liệu nhập từ PDF không thể đóng thẻ JSON.
-            String json = data.toString().replace("<", "\\u003c");
-            // WebView offline có thể chặn cả yêu cầu HTTPS đã được chặn nội bộ.
-            // Nạp CSS và module đã đóng gói trực tiếp, chỉ chạy script có nonce của trang.
-            String nonce = java.util.UUID.randomUUID().toString();
             String lessonScript = topic == null
                     ? asset("study-words.js") + "\n" + asset("study-grading.js") + "\n" + asset("study-game.js")
                     : asset("study-guided.js");
-            String script = (asset("study-model.mjs") + "\n" + asset("study-audio.js") + "\n" + lessonScript)
-                    .replaceAll("(?m)^import [^\\r\\n]+;\\r?\\n", "")
-                    .replaceAll("(?m)^export ", "");
-            String policy = "default-src 'none'; img-src 'self'; script-src 'nonce-" + nonce + "'; style-src 'nonce-" + nonce + "'";
-            String html = "<!doctype html><html lang=\"vi\"><meta charset=\"UTF-8\">"
-                    + "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"
-                    + "<meta http-equiv=\"Content-Security-Policy\" content=\"" + policy + "\">"
-                    + "<style nonce=\"" + nonce + "\">" + asset("study-game.css")
-                    + (topic == null ? "" : asset("study-guided.css")) + "</style>"
-                    + "<body class=\"study-app\">" + asset(topic == null ? "controls.html" : "guided.html")
-                    + "<script type=\"application/json\" id=\"study-data\">" + json + "</script>"
-                    + "<script nonce=\"" + nonce + "\">(async () => {\n" + script + "\n})();</script></body></html>";
+            String html=LessonPage.render(this,data,lessonScript,topic==null?"":asset("study-guided.css"),topic==null?"controls.html":"guided.html");
             setResult(RESULT_OK, new Intent().putExtra("day", day).putExtra("book", book.id()));
             dayPage = html.getBytes(StandardCharsets.UTF_8);
             browser.loadUrl(ORIGIN);

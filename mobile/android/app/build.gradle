@@ -12,8 +12,8 @@ android {
         applicationId 'vn.bbdolphin.offline'
         minSdk 26
         targetSdk 35
-        versionCode 31
-        versionName '1.6.14'
+        versionCode 32
+        versionName '1.6.15'
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
     }
     compileOptions {
@@ -53,10 +53,14 @@ tasks.register('syncStudyAssets', Sync) {
     into sharedStudyAssets.map { it.dir('study') }
     from(rootProject.file('../../public/js')) {
         include 'study-game.js', 'study-model.mjs', 'study-audio.js', 'study-words.js', 'study-grading.js', 'study-guided.js'
+        include 'pilot-model.mjs', 'pilot-lesson.js'
     }
     from(rootProject.file('../../public/dictionaries')) { into 'dictionaries' }
     from(rootProject.file('../../public/mascot')) { into 'mascot' }
     from(rootProject.file('../../resources/roadmap.json'))
+    from(rootProject.file('../../resources/lessons/a1-welcome-card.json'))
+    from(rootProject.file('../../public/css/pilot-lesson.css'))
+    from(rootProject.file('../../resources/views/practice/pilot-controls.blade.php')) { rename { 'pilot.html' } }
     from(rootProject.file('../../public/css/study-game.css'))
     from(rootProject.file('../../public/css/study-guided.css'))
     from(rootProject.file('../../resources/views/practice/guided-controls.blade.php')) {
@@ -68,3 +72,10 @@ tasks.register('syncStudyAssets', Sync) {
 }
 android.sourceSets.main.assets.srcDir(sharedStudyAssets)
 tasks.named('preBuild').configure { dependsOn 'syncStudyAssets' }
+def pilotAudioAssets = layout.buildDirectory.dir('generated/pilot-audio-assets')
+tasks.register('syncPilotAudio', Sync) {
+    from(rootProject.file('../../public/pilot-audio'))
+    into pilotAudioAssets.map { it.dir('audio') }
+}
+android.sourceSets.main.assets.srcDir(pilotAudioAssets)
+tasks.named('preBuild').configure { dependsOn 'syncPilotAudio' }
