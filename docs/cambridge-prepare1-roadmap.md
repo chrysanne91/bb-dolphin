@@ -105,4 +105,6 @@ Lồng ôn sau các cụm kỹ năng dựa trên kết quả học; không sao l
 - Đã lập khung 21 chủ đề và một phần khởi động.
 - Đã viết kịch bản pilot `bb-a1-01` trong `docs/lessons/a1-welcome-card.md`.
 - Các chủ đề khác mới ở mức đề cương, chưa có bài giảng/bài tập/media đầy đủ.
-- Chưa nhập bài vào app, chưa tạo media hoặc gọi dịch vụ chấm online trong lần cập nhật tài liệu này.
+- Cập nhật 21/11/2026: pilot `bb-a1-01` đã có code web/Android, 11 hoạt động, 23 audio TTS mới (~0,73 MiB), chọn tên/màu và checkpoint. Mở bằng nút “Học thử Level 1 · Chiếc thẻ đầu tiên”; không thay 373 slug hiện có.
+- Chấm pilot là đáp án đóng/so khớp mẫu câu trên máy, chưa gọi dịch vụ AI online. Các đề cương còn lại chưa phải bài chạy.
+- Nguồn bổ sung nằm tại `D:\AUTOELEXVN\OTHER\ENGLISH`: Level 1 Second Edition có Student/Teacher/Workbook, audio SB/WB và Units Tests theo tên file. Chưa đọc đối chiếu bản Second Edition này; không tự thay bảng mục tiêu/trang nguồn 2015 ở trên bằng số trang của edition mới.

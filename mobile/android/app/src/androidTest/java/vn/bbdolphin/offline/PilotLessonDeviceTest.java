@@ -14,6 +14,34 @@ import java.util.concurrent.atomic.AtomicReference;
 import static org.junit.Assert.*;
 
 public class PilotLessonDeviceTest {
+    @Test public void learnerCanFinishWithActualBundledAudioAndTypedAnswers() throws Exception {
+        Context context=InstrumentationRegistry.getInstrumentation().getTargetContext();
+        Intent intent=new Intent(context,StudyGameActivity.class).putExtra("pilot",true).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        try(ActivityScenario<StudyGameActivity> scenario=ActivityScenario.launch(intent)) {
+            for(int i=0;i<40;i++) {
+                if(evaluate(scenario,"!!document.getElementById('pilot-reset')").contains("true"))break;
+                Thread.sleep(200);
+            }
+            evaluate(scenario,"document.getElementById('pilot-reset').click();document.getElementById('pilot-setup').requestSubmit();true");
+            for(int stage=0;stage<11;stage++) {
+                evaluate(scenario,"document.getElementById('pilot-listen').click();true");
+                boolean passed=false;
+                // Chỉ tiến bước khi audio thật đã kết thúc và UI chấp nhận đáp án.
+                for(int attempt=0;attempt<100;attempt++) {
+                    Thread.sleep(300);
+                    String script="(()=>{const d=JSON.parse(document.getElementById('study-data').textContent);const s=d.steps["+stage+"];"
+                            +"if(s.choices){for(const b of document.getElementById('pilot-choices').children)if(b.textContent===s.correct)b.click();}"
+                            +"else if(s.kind!=='dialogue'){document.getElementById('pilot-input').value=s.kind==='apply'?'My card is orange.':s.kind==='intro'||s.kind==='recall'?\"I'm Mai.\":s.answers[0];document.getElementById('pilot-form').requestSubmit();}"
+                            +"return !document.getElementById('pilot-next').hidden;})()";
+                    if(evaluate(scenario,script).contains("true")){passed=true;break;}
+                }
+                assertTrue("Audio/answer did not unlock stage "+stage,passed);
+                evaluate(scenario,"document.getElementById('pilot-next').click();true");
+            }
+            assertTrue(evaluate(scenario,"!document.getElementById('pilot-result').hidden").contains("true"));
+            evaluate(scenario,"localStorage.removeItem('bb_pilot_v1_bb-a1-01');true");
+        }
+    }
     private WebView browser(View view) {
         if(view instanceof WebView) return (WebView)view;
         if(view instanceof ViewGroup group) for(int i=0;i<group.getChildCount();i++) {

@@ -1,6 +1,6 @@
 # Bài mẫu viết mới: Chiếc thẻ đầu tiên
 
-Mã: `bb-a1-01`. Mục tiêu biên tập: A1. Trạng thái: kịch bản chờ duyệt, chưa có media và chưa chạy trong app.
+Mã: `bb-a1-01`. Mục tiêu biên tập: A1. Cập nhật 21/11/2026: đã có pilot web/Android với 11 bước và audio TTS mới; nội dung dưới đây là brief biên tập, các nhánh mở rộng chưa triển khai đầy đủ.
 
 Tham khảo mục tiêu chào/giới thiệu và cách làm mẫu–gợi mở–luyện có hỗ trợ từ Level 1. Toàn bộ bối cảnh, chuỗi hội thoại, bài tập và lời cá heo dưới đây được viết cho BB Dolphin; không phải bản đổi tên của photo story trong sách.
 
@@ -142,4 +142,7 @@ Bài này dự kiến nằm trong lộ trình Cambridge của BB Dolphin và h�
 - Duyệt tranh/audio mới, mốc phát, bản dịch, rubric và các biến thể câu trả lời.
 - Kiểm tra tên riêng, lỗi ASR, gợi ý sau lỗi và phần nói tự do không bị ép đọc nguyên văn.
 - Giữ thiết kế BB Dolphin theo `docs/design-system.md`; không lấy layout/tranh/track từ trang sách.
-- Chưa tạo media, chưa phát hành bài và chưa xác nhận pháp lý chỉ bằng tài liệu kịch bản này.
+- Pilot hiện dùng thẻ màu/nhân vật dạng UI cùng mascot có sẵn, 23 audio TTS mới; chưa tạo bộ tranh minh họa đầy đủ như brief.
+- Dữ liệu chạy: `resources/lessons/a1-welcome-card.json`; giao diện: `resources/views/practice/pilot-controls.blade.php`, `public/css/pilot-lesson.css`; luồng: `public/js/pilot-lesson.js`, `public/js/pilot-model.mjs`.
+- Có nghe hội thoại, chọn ý/nghĩa, điền `is`, nhắc câu, giới thiệu tên, trả lời màu và ôn tên không hiện mẫu ban đầu. Lưu điểm dừng; hoàn thành bài không tự thay thế mục tiêu thời lượng ngày.
+- Chấm hiện tại là đáp án đóng/so khớp mẫu, chưa chấm AI online. Nhánh `Your card...`, ghép `I'm + tên`, tranh xưởng và rubric nói mở đầy đủ còn chờ biên tập. Không khẳng định đã tích hợp cả unit hay được chứng nhận pháp lý chỉ từ pilot này.

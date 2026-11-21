@@ -46,6 +46,7 @@ Tên và thứ tự điểm học Cambridge giữ theo `resources/roadmap.json`;
 - Hai bài mẫu đóng gói là trạng thái demo hiện tại; kiến trúc giáo trình Nghe chung được chốt là phát online.
 - Roadmap có nhiều mục chưa có bài luyện. Không tuyên bố toàn bộ 373 bài đã được biên soạn/chấm online.
 - Chưa nhập bộ Original English, chưa biên soạn PREPARE thành các unit hoàn chỉnh, chưa chọn và kết nối kho media online chung.
-- Đã nhận PREPARE Level 1/A1 (bản xuất bản đầu 2015) và PREPARE 2 Second Edition/A2. Chưa có đủ nguồn cho mọi trình độ; không mặc định hai sách cùng edition.
-- Level 1 có đề cương nội dung mới và một kịch bản pilot trong `docs/cambridge-prepare1-roadmap.md`; chưa có media/bài chạy thật. Nội dung mới giữ mục tiêu và cách tổ chức thực hành, không chỉ đổi tên trong bài sách.
+- Ngày 21/11/2026 đã nhận thêm danh sách nguồn PREPARE Level 1–6 tại `D:\AUTOELEXVN\OTHER\ENGLISH`. Có sách/audio thuộc nhiều edition; tên file chưa chứng minh đúng nội dung hoặc đủ track. Cần kiểm tra từng nguồn trước khi biên tập; Level 4 chưa thấy Teacher's Book trong danh sách được gửi.
+- Level 1 có pilot viết mới `bb-a1-01` chạy bằng nguồn `resources/lessons/a1-welcome-card.json`: 11 bước nghe, chọn nghĩa, điền từ, nhắc lại, giới thiệu và nói màu thẻ; có checkpoint. Demo nhỏ trên thiết bị dùng 23 audio tổng hợp (~0,73 MiB), không đóng gói sách/audio giáo trình. Các unit khác vẫn là đề cương.
+- Pilot hiện kiểm tra đáp án và so khớp mẫu câu; chưa chấm AI ngữ nghĩa/phát âm online. Giáo trình chung vẫn hướng tới phát online; bài demo không bổ sung chức năng tải cả khóa offline.
 - Tính năng yêu cầu API online thực phải ghi rõ cấu hình còn thiếu; kết quả test mock không chứng minh đã kết nối dịch vụ thật.
