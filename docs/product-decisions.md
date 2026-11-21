@@ -15,6 +15,8 @@ Cập nhật: 20/11/2026, Asia/Bangkok. Đây là yêu cầu sản phẩm đã t
 
 Tên và thứ tự điểm học Cambridge giữ theo `resources/roadmap.json`; không tự thay 373 mục bằng danh mục của một cuốn PREPARE. Nội dung sách được gắn qua bảng ánh xạ đã biên tập.
 
+Ngày 21/11/2026: theo yêu cầu mới, thanh điều hướng dưới có bốn tab Trang chủ / Luyện tập / Tiến trình / Hồ sơ. Luyện tập gom lối vào Cá nhân · Nói, Reading và Nghe. Roadmap đổi khung/đường và bố cục điểm bài; giữ dữ liệu/tiến độ và khả năng mở bài đang có.
+
 ## 2. Thời lượng và hoàn thành
 
 - Các mức 5/10/15/30 phút, mặc định 5 phút. Lựa chọn được lưu cho các ngày sau.

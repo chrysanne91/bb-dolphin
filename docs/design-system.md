@@ -1,6 +1,6 @@
 # Hình ảnh, màu sắc và cấu trúc giao diện
 
-Cập nhật: 20/11/2026. Tài liệu ghi nhận UI đang có và các nguyên tắc phải giữ; chưa phải yêu cầu redesign.
+Cập nhật: 21/11/2026. Người dùng yêu cầu làm đẹp khung roadmap/đường đi và rút thanh dưới còn bốn tab, icon/chữ thẳng hàng.
 
 ## 1. Nhận diện và ảnh tham khảo
 
@@ -23,8 +23,8 @@ Cập nhật: 20/11/2026. Tài liệu ghi nhận UI đang có và các nguyên t
 | Bề mặt phụ/tab chọn | `#E5F6EF` | Button phụ/tab hiện tại, `--bb-soft` |
 | Chữ phụ | `#64748B` | `Ui.MUTED` |
 | Viền card | `#C9E6DD` | Card Android |
-| Đường nối roadmap | `#A1CCC2` | `CurriculumPath.PathColumn` |
-| Điểm học khả dụng phụ | `#835933` | Màu nâu đang dùng xen kẽ trong roadmap Android |
+| Đường roadmap | dải cát sáng trong nước, cong S mềm | `RoadmapTrack.java`; nút ở trục giữa, đường uốn sang hai bên giữa các nút |
+| Điểm học | viền teal/xanh biển, xám khi chưa có bài | Vòng tròn trắng; nhãn trạng thái thật trong thẻ bên cạnh |
 | Nền shell web tối | `#122225` | `study-game.css`, `study-shell.css`, `roadmap.css` |
 
 Android sáng và shell web tối đang là hai giao diện thực tế khác nhau. Không tự đổi global CSS để ép đồng nhất khi nhiệm vụ chỉ sửa một màn hình.
@@ -46,10 +46,14 @@ Logo native: `mobile/android/app/src/main/res/drawable-nodpi/bb_dolphin_logo.png
 
 ## 4. Cấu trúc màn hình
 
-- Trang chủ mở Cambridge. Header có cá heo; Gia sư ở bên trái và Nói ở bên phải. Nói dẫn đến Cá nhân · Nói.
-- Roadmap chạy theo thứ tự có đường nối và điểm lệch giữa/phải/giữa/trái trong Android hiện tại. Giữ tiêu đề bài và trạng thái thật; không cho điểm chưa có nội dung trông như đã học được.
+- Trang chủ mở Cambridge. Header gọn có cá heo và ba lối vào Gia sư / Nói / Bài mẫu. Nói dẫn đến Cá nhân · Nói; Bài mẫu mở Chiếc thẻ đầu tiên.
+- Theo ảnh tham khảo mới nhất 21/11/2026: dùng nền minh họa đại dương chi tiết (ánh nắng, san hô, sinh vật biển), bỏ nền phẳng và trang trí vector sơ sài. Asset `ocean_map.jpg` tạo bằng imagegen, tối ưu khoảng 250 KiB; không chứa chữ/nút/tiến độ.
+- Điểm bài theo trục giữa, nhãn nhỏ bên dưới thay thẻ chữ lớn; điểm đang học có cá heo trong bong bóng sáng. Dùng SVG người dùng gửi (21/11/2026) được sửa cú pháp/tách và chuyển thành VectorDrawable: cá heo đội mũ, sách, Play, khóa, vỏ sò trong `res/drawable/roadmap_*.xml`; không dùng emoji. Tích xanh được vẽ riêng theo tiến độ thật, không gắn cố định trong icon Play. Khóa chỉ minh họa bài chưa có nội dung, nhãn ghi rõ.
+- Đường cát dưới nước cong S ra hai bên giữa các điểm, theo ảnh mới thay yêu cầu nét đứt đơn trước đó. Tiến độ lấy dữ liệu thật; không sao số 35% hay streak 7 ngày trong ảnh mẫu.
+- Nền neo theo khung nhìn và vẽ lại khi cuộn để không nối lặp mặt nước/đáy biển trên chặng dài; phần ảnh, đường và nút là các lớp riêng. Giữ thứ tự/trạng thái thật, bài chưa có nội dung ghi rõ và không giả khóa do trình độ.
 - Thanh điều hướng cố định ở dưới; vùng nội dung cuộn phía trên và chừa system insets.
-- Android hiện có sáu tab: Trang chủ, Cá nhân, Reading, Nghe, Tiến trình, Hồ sơ. Ảnh Learna bốn tab là tham khảo ban đầu; không tự đổi lại cấu trúc đã triển khai.
+- Thanh dưới Android có bốn tab: Trang chủ, Luyện tập, Tiến trình, Hồ sơ. Luyện tập mở lựa chọn Cá nhân · Nói / Reading / Nghe; các màn hình này cùng đánh dấu tab Luyện tập. Không bỏ lộ trình hiện có.
+- Icon vector nét đồng nhất trong ô 26dp; nhãn một dòng trong ô cao 24dp. Bốn vùng bấm chia đều chiều rộng và cùng baseline; không dùng emoji làm icon điều hướng.
 - Bài giảng chia từng nhiệm vụ ngắn: mục tiêu → cá heo gợi mở/làm mẫu → tương tác → phản hồi → tiếp tục/ôn.
 - Mỗi thời điểm có một hành động chính rõ; nút nghe, micro, nghe lại và tiếp tục phải có trạng thái đang chạy/khóa/lỗi đúng.
 - Dashboard chỉ dùng dữ liệu thật; phần chưa có dữ liệu ghi rõ, không gán số giả để giống ảnh mẫu.
@@ -62,7 +66,11 @@ Android hiện dùng sans mặc định, nút cao tối thiểu 48dp, card bo 22
 | --- | --- |
 | Native token/component | `mobile/android/app/src/main/java/vn/bbdolphin/offline/Ui.java` |
 | Native roadmap | `mobile/android/app/src/main/java/vn/bbdolphin/offline/CurriculumPath.java` |
+| Khung/đường và thẻ bài | `mobile/android/app/src/main/java/vn/bbdolphin/offline/RoadmapTrack.java` |
+| Điểm bong bóng/icon bài | `mobile/android/app/src/main/java/vn/bbdolphin/offline/LessonBubble.java` |
+| Nền minh họa đại dương | `mobile/android/app/src/main/res/drawable-nodpi/ocean_map.jpg` |
 | Native tab bar | `mobile/android/app/src/main/java/vn/bbdolphin/offline/AppTabs.java` |
+| Icon thanh dưới | `mobile/android/app/src/main/java/vn/bbdolphin/offline/NavigationIcon.java` |
 | Web lesson chung | `public/css/study-game.css` |
 | Web giáo viên hướng dẫn | `public/css/study-guided.css` |
 | Web shell/tab | `public/css/study-shell.css` |
