@@ -46,9 +46,9 @@ Logo native: `mobile/android/app/src/main/res/drawable-nodpi/bb_dolphin_logo.png
 
 ## 4. Cấu trúc màn hình
 
-- Trang chủ mở Cambridge. Header gọn có cá heo và ba lối vào Gia sư / Nói / Bài mẫu. Nói dẫn đến Cá nhân · Nói; Bài mẫu mở Chiếc thẻ đầu tiên.
+- Trang chủ mở Cambridge. Header gọn có cá heo và ba lối vào Luyện tập / Nói / Bài mẫu. Luyện tập mở trang chọn Cá nhân · Nói / Reading / Nghe; Nói dẫn thẳng đến Cá nhân · Nói; Bài mẫu mở Chiếc thẻ đầu tiên.
 - Theo ảnh tham khảo mới nhất 21/11/2026: dùng nền minh họa đại dương chi tiết (ánh nắng, san hô, sinh vật biển), bỏ nền phẳng và trang trí vector sơ sài. Asset `ocean_map.jpg` tạo bằng imagegen, tối ưu khoảng 250 KiB; không chứa chữ/nút/tiến độ.
-- Điểm bài theo trục giữa, nhãn nhỏ bên dưới thay thẻ chữ lớn; điểm đang học có cá heo trong bong bóng sáng. Dùng SVG người dùng gửi (21/11/2026) được sửa cú pháp/tách và chuyển thành VectorDrawable: cá heo đội mũ, sách, Play, khóa, vỏ sò trong `res/drawable/roadmap_*.xml`; không dùng emoji. Tích xanh được vẽ riêng theo tiến độ thật, không gắn cố định trong icon Play. Khóa chỉ minh họa bài chưa có nội dung, nhãn ghi rõ.
+- Điểm bài theo trục giữa, nhãn nhỏ bên dưới thay thẻ chữ lớn; điểm đang học có cá heo trong bong bóng sáng. Tái sử dụng bộ icon 3D người dùng gửi (rương, cúp, vỏ sò, checklist, quà, sách, khóa và Play hoàn thành) từ `res/drawable-nodpi/roadmap_asset_*.png`; Play chưa hoàn thành và cá heo đội mũ dùng VectorDrawable trong `res/drawable/roadmap_*.xml`; không dùng emoji. Dấu hoàn thành chỉ hiện theo tiến độ thật; icon Play 3D có dấu tích chỉ dùng cho bài đã hoàn thành. Khóa chỉ minh họa bài chưa có nội dung, nhãn ghi rõ.
 - Đường cát dưới nước cong S ra hai bên giữa các điểm, theo ảnh mới thay yêu cầu nét đứt đơn trước đó. Tiến độ lấy dữ liệu thật; không sao số 35% hay streak 7 ngày trong ảnh mẫu.
 - Nền neo theo khung nhìn và vẽ lại khi cuộn để không nối lặp mặt nước/đáy biển trên chặng dài; phần ảnh, đường và nút là các lớp riêng. Giữ thứ tự/trạng thái thật, bài chưa có nội dung ghi rõ và không giả khóa do trình độ.
 - Thanh điều hướng cố định ở dưới; vùng nội dung cuộn phía trên và chừa system insets.

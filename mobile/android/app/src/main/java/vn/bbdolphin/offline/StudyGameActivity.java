@@ -149,18 +149,13 @@ public final class StudyGameActivity extends Activity {
         });
         page.addView(browser, new LinearLayout.LayoutParams(-1, 0, 1f));
         returnToPath = Ui.button(this, "← Về lộ trình", true, this::finish);
-        returnToPath.setVisibility(android.view.View.GONE);
         page.addView(returnToPath);
         setContentView(page);
         page.requestApplyInsets();
     }
 
     @Override public void onBackPressed() {
-        if (pilot || returnToPath == null || returnToPath.isShown()) {
-            super.onBackPressed();
-        } else {
-            Toast.makeText(this, "Hoàn thành bài để về lộ trình.", Toast.LENGTH_SHORT).show();
-        }
+        super.onBackPressed();
     }
 
     private String asset(String filename) throws Exception {
@@ -316,7 +311,7 @@ public final class StudyGameActivity extends Activity {
 
     private final class StudyBridge {
         @JavascriptInterface public void showLessonResult(boolean complete) {
-            runOnUiThread(() -> returnToPath.setVisibility(complete ? android.view.View.VISIBLE : android.view.View.GONE));
+            runOnUiThread(() -> returnToPath.setVisibility(android.view.View.VISIBLE));
         }
         @JavascriptInterface public boolean aiConfigured() { return semanticGrading.configured(); }
         @JavascriptInterface public void configureAi() {

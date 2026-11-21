@@ -16,7 +16,7 @@ final class RoadmapTrack extends LinearLayout {
     private boolean currentPlaced;
     RoadmapTrack(Context context) {
         super(context);setOrientation(VERTICAL);setWillNotDraw(false);
-        ocean=BitmapFactory.decodeResource(getResources(),R.drawable.ocean_map_soft);
+        ocean=BitmapFactory.decodeResource(getResources(),R.drawable.ocean_map);
         GradientDrawable frame=Ui.background(Color.rgb(19,169,199),20,context);
         setBackground(frame);setClipToOutline(true);setPadding(0,Ui.dp(context,24),0,Ui.dp(context,24));
     }
@@ -35,7 +35,7 @@ final class RoadmapTrack extends LinearLayout {
         bubble.setOnClickListener(v->choose.run());
         bubble.setOnLongClickListener(v->{Toast.makeText(context,detail,Toast.LENGTH_SHORT).show();return true;});
         if(current){
-            MascotView mascot=new MascotView(context,"path");
+            MascotView mascot=new MascotView(context,"practice");
             FrameLayout.LayoutParams mascotSize=new FrameLayout.LayoutParams(Ui.dp(context,110),Ui.dp(context,110),Gravity.TOP|Gravity.CENTER_HORIZONTAL);
             mascotSize.topMargin=-Ui.dp(context,14);mascot.setScaleX(1.3f);mascot.setScaleY(1.3f);
             mascot.setOnClickListener(v->choose.run());stop.addView(mascot,mascotSize);

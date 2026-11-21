@@ -28,13 +28,13 @@ final class CurriculumPath {
         header.setPadding(Ui.dp(context,12),Ui.dp(context,10),Ui.dp(context,12),Ui.dp(context,10));
         LinearLayout row = Ui.row(context);
         Ui.weighted(row, Ui.text(context, "Lộ trình Cambridge", 20, Color.rgb(18,66,83), true));
-        MascotView mascot = new MascotView(context,"path");
+        MascotView mascot = new MascotView(context,"practice");
         row.addView(mascot, new LinearLayout.LayoutParams(Ui.dp(context, 74), Ui.dp(context, 60)));
         header.addView(row);
         if(context instanceof android.app.Activity activity) {
             LinearLayout actions=Ui.row(context);
-            Ui.weighted(actions,Ui.button(context,"Gia sư",false,
-                    () -> TutorPicker.show(activity,StudyLanguage.EN,() -> {})));
+            Ui.weighted(actions,Ui.button(context,"Luyện tập",false,
+                    () -> AppTabs.navigate(activity,AppTabs.Tab.PRACTICE)));
             Ui.weighted(actions,Ui.button(context,"Nói",true,
                     () -> AppTabs.navigate(activity,AppTabs.Tab.PERSONAL)));
             Ui.weighted(actions,Ui.button(context,"Bài mẫu",false,() ->
