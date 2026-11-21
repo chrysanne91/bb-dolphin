@@ -1,6 +1,6 @@
 # Bài mẫu viết mới: Chiếc thẻ đầu tiên
 
-Mã: `bb-a1-01`. Mục tiêu biên tập: A1. Cập nhật 21/11/2026: đã có pilot web/Android với 11 bước và audio TTS mới; nội dung dưới đây là brief biên tập, các nhánh mở rộng chưa triển khai đầy đủ.
+Mã: `bb-a1-01`. Mục tiêu biên tập: A1. Cập nhật 21/11/2026: đã mở rộng theo Unit 1 “All About Me” của Prepare! Level 1, Second Edition thành chuỗi gia sư 17 bước và audio TTS mới; nội dung dưới đây là brief biên tập, các nhánh mở rộng chưa triển khai đầy đủ.
 
 Tham khảo mục tiêu chào/giới thiệu và cách làm mẫu–gợi mở–luyện có hỗ trợ từ Level 1. Toàn bộ bối cảnh, chuỗi hội thoại, bài tập và lời cá heo dưới đây được viết cho BB Dolphin; không phải bản đổi tên của photo story trong sách.
 

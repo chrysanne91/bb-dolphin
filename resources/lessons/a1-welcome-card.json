@@ -1,10 +1,10 @@
 {
   "id": "bb-a1-01",
   "version": 1,
-  "title": "Chiếc thẻ đầu tiên",
+  "title": "Unit 1 · All About Me",
   "language": "en-US",
   "level": "A1",
-  "objective": "Chào, giới thiệu tên gọi và nói màu thẻ của mình.",
+  "objective": "Chào, giới thiệu bản thân, hỏi–đáp thông tin đơn giản và mô tả đồ vật bằng ngôn ngữ Unit 1.",
   "audio_note": "Bài BB Dolphin tự biên soạn · Giọng đọc tổng hợp · Bài mẫu trên thiết bị",
   "dialogue": [
     {
@@ -40,59 +40,64 @@
   ],
   "steps": [
     {
+      "id": "warmup",
+      "kind": "choice",
+      "title": "Khởi động: gặp người mới",
+      "coach": "Bạn gặp một người lần đầu. Lời chào nào tự nhiên và thân thiện?",
+      "choices": ["Good night.", "Hi, I'm ...", "Goodbye, maybe."],
+      "correct": "Hi, I'm ...",
+      "hint": "Hi + giới thiệu tên là cách mở đầu đơn giản nhất."
+    },
+    {
       "id": "listen",
       "kind": "dialogue",
-      "title": "Gặp hai người bạn mới",
-      "coach": "Nghe xem ai giữ thẻ cam. Nhìn tranh trước, rồi bấm nghe hội thoại. Bạn cần nghe hết một lượt để tiếp tục."
+      "title": "Nghe để làm quen",
+      "coach": "Nghe hai bạn mới làm quen. Cá heo chỉ mẫu, bạn nhìn tranh và nghe trọn hội thoại."
     },
     {
       "id": "gist",
       "kind": "choice",
       "title": "Bạn nghe được gì?",
-      "coach": "Ai giữ chiếc thẻ màu cam? Nếu chưa chắc, bạn có thể nghe lại hội thoại.",
-      "choices": [
-        "Mai",
-        "Leo"
-      ],
+      "coach": "Ai giữ chiếc thẻ màu cam? Nếu chưa chắc, nghe lại hội thoại.",
+      "choices": ["Mai", "Leo"],
       "correct": "Mai",
       "hint": "Mai nói: My card is orange. Leo có thẻ xanh lá."
     },
     {
       "id": "model",
       "kind": "choice",
-      "title": "Cá heo chỉ một mẹo nhỏ",
-      "coach": "I'm + tên gọi dùng để giới thiệu bản thân. My card là thẻ của mình. Câu nào dùng để nói tên?",
-      "choices": [
-        "I'm Mai.",
-        "My card is orange."
-      ],
+      "title": "Giới thiệu bằng 'I am'",
+      "coach": "Chọn câu dùng để giới thiệu tên của người nói.",
+      "choices": ["I'm Mai.", "My card is orange."],
       "correct": "I'm Mai.",
-      "hint": "I'm là cách viết gọn của I am. Sau đó mình nói tên gọi."
+      "hint": "I'm là dạng rút gọn của I am."
+    },
+    {
+      "id": "singular-be",
+      "kind": "choice",
+      "title": "Câu của I, you, he, she",
+      "coach": "Mình dùng am với I. Chọn câu đúng.",
+      "choices": ["I'm Mai.", "I is Mai."],
+      "correct": "I'm Mai.",
+      "hint": "I + am → I'm."
     },
     {
       "id": "word-card",
       "kind": "choice",
-      "title": "Nghe và chọn nghĩa",
-      "coach": "Bấm nghe từ card, rồi chọn đúng nghĩa.",
+      "title": "Nghe và chọn từ",
+      "coach": "Nghe từ card, rồi chọn nghĩa đúng.",
       "audio": "card",
-      "choices": [
-        "Chiếc thẻ",
-        "Chiếc cốc",
-        "Cái bàn"
-      ],
+      "choices": ["Chiếc thẻ", "Chiếc cốc", "Cái bàn"],
       "correct": "Chiếc thẻ",
       "hint": "Card là chiếc thẻ mà Mai và Leo đang cầm."
     },
     {
       "id": "word-orange",
       "kind": "choice",
-      "title": "Màu của chiếc thẻ",
-      "coach": "Nghe từ orange. Trong bài này, từ đó chỉ màu nào?",
+      "title": "Màu trong tình huống",
+      "coach": "Nghe orange, rồi chọn màu đúng.",
       "audio": "orange",
-      "choices": [
-        "Màu xanh lá",
-        "Màu cam"
-      ],
+      "choices": ["Màu xanh lá", "Màu cam"],
       "correct": "Màu cam",
       "hint": "Thẻ của Mai có màu cam: orange."
     },
@@ -100,25 +105,46 @@
       "id": "word-green",
       "kind": "choice",
       "title": "Chọn thẻ xanh lá",
-      "coach": "Nghe green, rồi chọn đúng nghĩa.",
+      "coach": "Nghe green, rồi chọn nghĩa.",
       "audio": "green",
-      "choices": [
-        "Màu cam",
-        "Màu xanh lá"
-      ],
+      "choices": ["Màu cam", "Màu xanh lá"],
       "correct": "Màu xanh lá",
       "hint": "Thẻ của Leo màu xanh lá: green."
+    },
+    {
+      "id": "pronouns",
+      "kind": "choice",
+      "title": "He, she hoặc it",
+      "coach": "Mai là cô ấy. Chọn đại từ đúng.",
+      "choices": ["He", "She", "It"],
+      "correct": "She",
+      "hint": "Dùng she cho Mai và he cho Leo."
+    },
+    {
+      "id": "determiners",
+      "kind": "choice",
+      "title": "This và that",
+      "coach": "Chiếc thẻ gần bạn: chọn từ đúng.",
+      "choices": ["This card", "That card"],
+      "correct": "This card",
+      "hint": "This dùng cho vật ở gần; that dùng cho vật xa."
+    },
+    {
+      "id": "months",
+      "kind": "choice",
+      "title": "Hỏi và nói tháng sinh",
+      "coach": "Nếu sinh tháng Mười Một, câu nào phù hợp?",
+      "choices": ["I'm in November.", "I'm November.", "I am on November."],
+      "correct": "I'm in November.",
+      "hint": "Tháng sinh thường dùng mẫu: I'm in November."
     },
     {
       "id": "grammar",
       "kind": "choice",
       "title": "Ghép câu về chiếc thẻ",
-      "coach": "Hoàn thành: My card ___ orange. Mình dùng I'm khi nói về bản thân; với chiếc thẻ, nghe mẫu My card is ...",
+      "coach": "Hoàn thành: My card ___ orange.",
       "audio": "My card is orange.",
-      "choices": [
-        "am",
-        "is"
-      ],
+      "choices": ["am", "is"],
       "correct": "is",
       "hint": "My card is orange. Chỗ trống cần is."
     },
@@ -126,35 +152,42 @@
       "id": "repeat",
       "kind": "speech",
       "title": "Nghe rồi nhắc lại",
-      "coach": "Nghe câu mẫu, rồi nói lại. Bạn có thể thu, nghe lại bản thu hoặc gõ nếu micro chưa nhận ra lời nói.",
+      "coach": "Nghe câu mẫu, rồi nói lại. Có thể gõ nếu micro chưa nhận ra.",
       "audio": "My card is orange.",
-      "answers": [
-        "My card is orange."
-      ],
-      "hint": "Nói từng cụm: My card / is orange. Nghe lại rồi thử thêm nhé."
+      "answers": ["My card is orange."],
+      "hint": "Nói từng cụm: My card / is orange."
+    },
+    {
+      "id": "phone-check",
+      "kind": "choice",
+      "title": "Hỏi số điện thoại",
+      "coach": "Bạn cần xin số của người mới. Chọn câu hỏi phù hợp.",
+      "choices": ["What's your phone number?", "Where is the bus?", "How old is he?"],
+      "correct": "What's your phone number?",
+      "hint": "What's your phone number? dùng để hỏi số liên lạc."
     },
     {
       "id": "intro",
       "kind": "intro",
-      "title": "Đến lượt bạn giới thiệu",
-      "coach": "Nói tên gọi đã chọn ở đầu bài. Dùng I'm ..., I am ... hoặc My name is ... đều được. Nếu máy nghe sai tên, bạn có thể gõ lại.",
-      "hint": "Hãy có phần giới thiệu trước tên: I'm, I am hoặc My name is."
+      "title": "Tự giới thiệu",
+      "coach": "Nói tên và năm sinh, lớp hoặc nơi học nếu muốn. Dùng I'm, I am hoặc My name is.",
+      "hint": "Hãy dùng một câu đủ nghĩa: I'm ..."
     },
     {
       "id": "apply",
       "kind": "apply",
       "title": "Nói về thẻ của bạn",
-      "coach": "Nhìn thẻ bạn đã chọn. Nghe câu hỏi rồi trả lời bằng câu đầy đủ hoặc It's ... / It is ...",
+      "coach": "Nghe câu hỏi, rồi nói đầy đủ màu thẻ bạn đã chọn.",
       "question": "What colour is your card?",
       "hint": "Hãy nói màu đúng với chiếc thẻ bạn đã chọn."
     },
     {
       "id": "recall",
       "kind": "recall",
-      "title": "Thử nói khi không nhìn chữ",
-      "coach": "Bạn đã luyện rồi. Nghe câu hỏi, giới thiệu tên gọi của bạn mà không xem mẫu. Bạn vẫn có thể mở gợi ý nếu cần.",
+      "title": "Ôn không nhìn câu mẫu",
+      "coach": "Nghe câu hỏi, giới thiệu tên gọi của bạn mà không xem mẫu.",
       "question": "What's your name?",
-      "hint": "I'm ... hoặc My name is ... rồi thêm tên gọi của bạn."
+      "hint": "I'm ... hoặc My name is ... rồi thêm tên gọi."
     }
   ],
   "clips": {

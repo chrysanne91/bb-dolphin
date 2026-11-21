@@ -105,6 +105,6 @@ Lồng ôn sau các cụm kỹ năng dựa trên kết quả học; không sao l
 - Đã lập khung 21 chủ đề và một phần khởi động.
 - Đã viết kịch bản pilot `bb-a1-01` trong `docs/lessons/a1-welcome-card.md`.
 - Các chủ đề khác mới ở mức đề cương, chưa có bài giảng/bài tập/media đầy đủ.
-- Cập nhật 21/11/2026: pilot `bb-a1-01` đã có code web/Android, 11 hoạt động, 23 audio TTS mới (~0,73 MiB), chọn tên/màu và checkpoint. Mở bằng nút “Học thử Level 1 · Chiếc thẻ đầu tiên”; không thay 373 slug hiện có.
+- Cập nhật 21/11/2026: pilot `bb-a1-01` đã được mở rộng theo Unit 1 “All About Me” thành 17 hoạt động, có khởi động, mẫu, luyện đại từ/determiner/tháng, nói và checkpoint; media demo gồm 23 audio TTS mới (~0,73 MiB). Mở bằng nút “Học thử Level 1 · Chiếc thẻ đầu tiên”; không thay 373 slug hiện có và không coi đây là bản scan của sách.
 - Chấm pilot là đáp án đóng/so khớp mẫu câu trên máy, chưa gọi dịch vụ AI online. Các đề cương còn lại chưa phải bài chạy.
-- Nguồn bổ sung nằm tại `D:\AUTOELEXVN\OTHER\ENGLISH`: Level 1 Second Edition có Student/Teacher/Workbook, audio SB/WB và Units Tests theo tên file. Chưa đọc đối chiếu bản Second Edition này; không tự thay bảng mục tiêu/trang nguồn 2015 ở trên bằng số trang của edition mới.
+- Nguồn bổ sung là Prepare! Level 1, Second Edition: đã nhận Student/Teacher/Workbook, audio SB/WB và Units Tests. Bìa và Unit 1 “All About Me” đã được đối chiếu sơ bộ; Unit 1 được dùng để mở rộng pilot thành chuỗi khởi động, làm mẫu, luyện có kiểm soát, hỏi–đáp và ôn. Không thay 373 slug hiện có bằng mục lục của Second Edition và không khẳng định đã duyệt toàn bộ 274 trang Teacher's Book.

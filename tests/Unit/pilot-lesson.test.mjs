@@ -23,7 +23,7 @@ test('checkpoint restores safely and does not reuse progress from another lesson
     assert.equal(restorePilot('{"stage":null}',11).stage,-1);
 });
 test('pilot has unique stages, valid choices and real audio for every fixed teaching prompt',()=>{
-    assert.equal(data.steps.length,11);assert.equal(new Set(data.steps.map(step=>step.id)).size,11);
+    assert.equal(data.steps.length,17);assert.equal(new Set(data.steps.map(step=>step.id)).size,17);
     for(const step of data.steps){if(step.kind==='choice')assert.ok(step.choices.includes(step.correct));}
     const lines=[...data.dialogue.map(line=>line.text),...data.steps.flatMap(step=>[step.audio,step.question].filter(Boolean))];
     for(const text of lines){

@@ -45,6 +45,12 @@ final class RoadmapTrack extends LinearLayout {
             FrameLayout.LayoutParams tip=new FrameLayout.LayoutParams(-2,-2,Gravity.TOP|Gravity.RIGHT);
             tip.topMargin=Ui.dp(context,8);tip.rightMargin=Ui.dp(context,8);stop.addView(hint,tip);
         }
+        TextView label=Ui.text(context,state,10,completed?Color.rgb(35,112,93):available?Color.rgb(25,80,91):Ui.MUTED,true);
+        label.setGravity(Gravity.CENTER);label.setSingleLine(true);
+        label.setPadding(Ui.dp(context,7),Ui.dp(context,2),Ui.dp(context,7),Ui.dp(context,2));
+        label.setBackground(Ui.background(Color.argb(230,255,255,255),10,context));
+        FrameLayout.LayoutParams labelSize=new FrameLayout.LayoutParams(-2,-2,Gravity.TOP|Gravity.CENTER_HORIZONTAL);
+        labelSize.topMargin=Ui.dp(context,78);stop.addView(label,labelSize);
         stop.setTag(bubble);addView(stop);
     }
     @Override protected void onDraw(Canvas canvas) {
@@ -60,7 +66,7 @@ final class RoadmapTrack extends LinearLayout {
             float y=row.getY()+bubble.getY()+bubble.getHeight()/2f;
             if(i==0)route.moveTo(center,y);
             else {
-                float bend=(i%2==0?1:-1)*getWidth()*.48f;
+                float bend=(i%2==0?1:-1)*getWidth()*.32f;
                 float gap=y-previousY;
                 route.cubicTo(center+bend,previousY+gap*.28f,center+bend,y-gap*.28f,center,y);
             }

@@ -4,7 +4,7 @@
         <div><p>BB Dolphin · Bài mẫu Level 1 / A1</p><h1 id="pilot-title"></h1><p id="pilot-audio-note"></p></div>
     </header>
     <p id="pilot-objective"></p>
-    <progress id="pilot-progress" value="0" max="11" aria-label="Tiến độ bài"></progress>
+    <progress id="pilot-progress" value="0" max="17" aria-label="Tiến độ bài"></progress>
     <div class="pilot-scene" aria-label="Mai giữ thẻ cam, Leo giữ thẻ xanh lá">
         <div class="pilot-person"><span aria-hidden="true">👩</span><strong>Mai</strong><div class="pilot-card" data-colour="orange">Mai · Cam</div></div>
         <div class="pilot-person"><span aria-hidden="true">🧑</span><strong>Leo</strong><div class="pilot-card" data-colour="green">Leo · Xanh lá</div></div>

@@ -59,10 +59,10 @@ public class PilotLessonDeviceTest {
         Intent intent=new Intent(context,StudyGameActivity.class).putExtra("pilot",true).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         try(ActivityScenario<StudyGameActivity> scenario=ActivityScenario.launch(intent)) {
             String ready="";
-            for(int i=0;i<30;i++){ready=evaluate(scenario,"document.getElementById('pilot-title')?.textContent || ''");if(ready.contains("Chiếc thẻ"))break;Thread.sleep(200);}
-            assertTrue(ready.contains("Chiếc thẻ"));
+            for(int i=0;i<30;i++){ready=evaluate(scenario,"document.getElementById('pilot-title')?.textContent || ''");if(ready.contains("All About Me"))break;Thread.sleep(200);}
+            assertTrue(ready.contains("All About Me"));
             assertTrue(evaluate(scenario,"document.getElementById('pilot-setup') !== null").contains("true"));
-            evaluate(scenario,"localStorage.setItem('bb_pilot_v1_bb-a1-01',JSON.stringify({name:'Leo',colour:'green',stage:7}));true");
+            evaluate(scenario,"localStorage.setItem('bb_pilot_v1_bb-a1-01',JSON.stringify({name:'Leo',colour:'green',stage:12}));true");
             scenario.recreate();Thread.sleep(800);
             String title="";
             for(int i=0;i<30;i++){title=evaluate(scenario,"document.getElementById('pilot-step')?.textContent || ''");if(title.contains("nhắc lại"))break;Thread.sleep(200);}
