@@ -32,8 +32,8 @@ public final class ProfileActivity extends Activity {
                 index -> { settings.displayLanguage(index == 1 ? "en" : "vi"); render(); });
         StudyLanguage[] languages = StudyLanguage.values();
         String[] labels = java.util.Arrays.stream(languages).map(language -> text(language.label())).toArray(String[]::new);
-        choice(card,"Ngôn ngữ học",labels,settings.studyLanguage().ordinal(),index -> settings.studyLanguage(languages[index]));
-        card.addView(Ui.text(this,"Ngôn ngữ học áp dụng cho tài liệu và luyện nói Cá nhân. Cambridge và Nghe hiện là tiếng Anh.",13,Ui.MUTED,false));
+        choice(card,"Ngôn ngữ tài liệu Cá nhân · Nói",labels,settings.studyLanguage().ordinal(),index -> settings.studyLanguage(languages[index]));
+        card.addView(Ui.text(this,"Mục này dùng cho tài liệu Cá nhân · Nói. Lộ trình Hán ngữ sẽ theo giáo trình bạn gửi; Cambridge và Nghe hiện dùng tiếng Anh.",13,Ui.MUTED,false));
         Ui.gap(card,18);
         String[] durations = java.util.Arrays.stream(DailyStudyGoal.OPTIONS).mapToObj(minutes -> text(minutes + " phút/ngày")).toArray(String[]::new);
         int selected = 0;

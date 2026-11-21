@@ -17,6 +17,8 @@ Tên và thứ tự điểm học Cambridge giữ theo `resources/roadmap.json`;
 
 Ngày 21/11/2026: theo yêu cầu mới, thanh điều hướng dưới có bốn tab Trang chủ / Luyện tập / Tiến trình / Hồ sơ. Luyện tập gom lối vào Cá nhân · Nói, Reading và Nghe. Roadmap đổi khung/đường và bố cục điểm bài; giữ dữ liệu/tiến độ và khả năng mở bài đang có.
 
+Ngày 21/11/2026: điểm roadmap chỉ dùng icon và dấu trạng thái trực quan, không hiện nhãn chữ lặp lại bên dưới. Nội dung học tiếng Trung sẽ theo giáo trình Hán ngữ người dùng sẽ cung cấp; chưa biên soạn hoặc coi nội dung hiện tại là lộ trình Hán ngữ. Cambridge và Nghe tiếp tục là tiếng Anh.
+
 ## 2. Thời lượng và hoàn thành
 
 - Các mức 5/10/15/30 phút, mặc định 5 phút. Lựa chọn được lưu cho các ngày sau.
