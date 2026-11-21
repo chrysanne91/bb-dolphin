@@ -28,6 +28,6 @@ if (-not $SkipChecks) { $tasks += ':app:testReleaseUnitTest', ':app:lintRelease'
 if ($LASTEXITCODE -ne 0) { throw 'Build APK không thành công; xem lỗi Gradle phía trên.' }
 $outputDirectory = Join-Path $projectDirectory '../../output/apk'
 New-Item -ItemType Directory -Force $outputDirectory | Out-Null
-$destination = Join-Path $outputDirectory 'BB-Dolphin-1.6.18.apk'
+$destination = Join-Path $outputDirectory 'BB-Dolphin-1.6.19.apk'
 Copy-Item -LiteralPath (Join-Path $projectDirectory 'app/build/outputs/apk/release/app-release.apk') -Destination $destination -Force
 Get-FileHash -LiteralPath $destination -Algorithm SHA256

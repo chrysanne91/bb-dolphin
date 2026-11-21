@@ -20,6 +20,7 @@
         <activity android:name=".ListeningActivity" android:exported="false" />
         <activity android:name=".ReadingActivity" android:exported="false" />
         <activity android:name=".ProgressActivity" android:exported="false" />
+        <activity android:name=".PracticeActivity" android:exported="false" />
         <activity android:name=".ProfileActivity" android:exported="false" />
         <service android:name=".ImportService" android:foregroundServiceType="dataSync" android:exported="false" />
     </application>

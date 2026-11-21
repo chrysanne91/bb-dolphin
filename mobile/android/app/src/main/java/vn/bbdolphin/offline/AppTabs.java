@@ -11,7 +11,7 @@ import java.util.function.Consumer;
 
 final class AppTabs {
     enum Tab {
-        HOME("⌂", "Trang chủ"), PERSONAL("🎙", "Cá nhân"),
+        HOME("⌂", "Trang chủ"), PRACTICE("", "Luyện tập"), PERSONAL("🎙", "Cá nhân"),
         READING("📖", "Reading"), LISTENING("🎧", "Nghe"), PROGRESS("▥", "Tiến trình"), PROFILE("●", "Hồ sơ");
 
         final String icon, label;
@@ -22,15 +22,15 @@ final class AppTabs {
         LinearLayout tabs = Ui.row(activity);
         tabs.setBackgroundColor(Color.WHITE);
         tabs.setPadding(Ui.dp(activity, 6), Ui.dp(activity, 5), Ui.dp(activity, 6), Ui.dp(activity, 5));
-        Tab group = selected == Tab.READING || selected == Tab.LISTENING ? Tab.PERSONAL : selected;
-        for (Tab tab : new Tab[]{Tab.HOME,Tab.PERSONAL,Tab.PROGRESS,Tab.PROFILE}) {
+        Tab group = selected == Tab.PERSONAL || selected == Tab.READING || selected == Tab.LISTENING ? Tab.PRACTICE : selected;
+        for (Tab tab : new Tab[]{Tab.HOME,Tab.PRACTICE,Tab.PROGRESS,Tab.PROFILE}) {
             boolean active = tab == group;
             LinearLayout item = Ui.column(activity);
             item.setGravity(Gravity.CENTER);
             item.setMinimumHeight(Ui.dp(activity, 64));
             item.setBackground(Ui.background(active ? Color.rgb(229, 246, 239) : Color.WHITE, 12, activity));
             View icon = new NavigationIcon(activity,tab,active ? Ui.INDIGO : Ui.MUTED);
-            String title = tab == Tab.PERSONAL ? "Luyện tập" : tab.label;
+            String title = tab.label;
             TextView label = Ui.text(activity, title, 12, active ? Ui.INDIGO : Ui.MUTED, active);
             label.setGravity(Gravity.CENTER); label.setSingleLine(true);label.setIncludeFontPadding(false);
             item.addView(icon,new LinearLayout.LayoutParams(Ui.dp(activity,26),Ui.dp(activity,26)));
@@ -42,10 +42,7 @@ final class AppTabs {
             icon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
             label.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
             item.setOnClickListener(view -> {
-                if(tab==Tab.PERSONAL) new android.app.AlertDialog.Builder(activity).setTitle("Chọn lộ trình luyện tập")
-                        .setItems(new String[]{"Cá nhân · Nói","Reading · Đọc","Nghe"},(dialog,index) ->
-                                choose.accept(new Tab[]{Tab.PERSONAL,Tab.READING,Tab.LISTENING}[index]))
-                        .setNegativeButton("Đóng",null).show();
+                if(tab==Tab.PRACTICE && selected!=Tab.PRACTICE) navigate(activity,tab);
                 else if (!active) choose.accept(tab);
             });
             Ui.weighted(tabs, item);
@@ -56,6 +53,7 @@ final class AppTabs {
     static void navigate(Activity activity, Tab tab) {
         Class<? extends Activity> target = switch (tab) {
             case HOME, PERSONAL -> MainActivity.class;
+            case PRACTICE -> PracticeActivity.class;
             case READING -> ReadingActivity.class;
             case LISTENING -> ListeningActivity.class;
             case PROGRESS -> ProgressActivity.class;

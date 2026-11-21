@@ -28,10 +28,8 @@ final class CurriculumPath {
         header.setPadding(Ui.dp(context,12),Ui.dp(context,10),Ui.dp(context,12),Ui.dp(context,10));
         LinearLayout row = Ui.row(context);
         Ui.weighted(row, Ui.text(context, "Lộ trình Cambridge", 20, Color.rgb(18,66,83), true));
-        ImageView mascot = new ImageView(context);
-        mascot.setImageResource(R.drawable.roadmap_dolphin);
-        mascot.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        row.addView(mascot, new LinearLayout.LayoutParams(Ui.dp(context, 52), Ui.dp(context, 48)));
+        MascotView mascot = new MascotView(context,"path");
+        row.addView(mascot, new LinearLayout.LayoutParams(Ui.dp(context, 74), Ui.dp(context, 60)));
         header.addView(row);
         if(context instanceof android.app.Activity activity) {
             LinearLayout actions=Ui.row(context);
