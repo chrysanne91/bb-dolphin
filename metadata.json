@@ -1,0 +1,8 @@
+{
+  "name": "BB Dolphin",
+  "description": "Multi-language learning app featuring Cambridge roadmap lessons, personal speaking with PDF/image OCR import, 5-step listening practice, bilingual reading, and progress tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

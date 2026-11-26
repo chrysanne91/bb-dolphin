@@ -1,0 +1,147 @@
+{
+  "id": "bb-a1-01",
+  "title": "Chiếc thẻ đầu tiên",
+  "objective": "Chào, giới thiệu tên gọi bằng một câu và nói màu chiếc thẻ của mình.",
+  "audio_note": "Audio mẫu dùng giọng tổng hợp trên thiết bị hoặc file thu sẵn (không phải track Cambridge gốc).",
+  "dialogue": [
+    {
+      "speaker": "Dolphin",
+      "text": "Hi! I'm Dolphin.",
+      "meaning": "Chào! Mình là Dolphin."
+    },
+    {
+      "speaker": "Mai",
+      "text": "Hello. I'm Mai.",
+      "meaning": "Xin chào. Mình là Mai."
+    },
+    {
+      "speaker": "Leo",
+      "text": "Hi, Mai. I'm Leo.",
+      "meaning": "Chào Mai. Mình là Leo."
+    },
+    {
+      "speaker": "Mai",
+      "text": "This is my card. My card is orange.",
+      "meaning": "Đây là thẻ của mình. Thẻ của mình màu cam."
+    },
+    {
+      "speaker": "Leo",
+      "text": "My card is green.",
+      "meaning": "Thẻ của mình màu xanh lá."
+    },
+    {
+      "speaker": "Dolphin",
+      "text": "Welcome, Mai and Leo!",
+      "meaning": "Chào mừng Mai và Leo!"
+    }
+  ],
+  "steps": [
+    {
+      "id": "dialogue",
+      "kind": "dialogue",
+      "title": "Nghe hội thoại làm quen",
+      "coach": "Hai người bạn cũng vừa đến. Nghe xem chiếc thẻ cam thuộc về ai. Lượt đầu chỉ cần nghe và nhìn tranh."
+    },
+    {
+      "id": "gist",
+      "kind": "choice",
+      "title": "Ai giữ thẻ cam?",
+      "coach": "Nghe lại hội thoại nếu cần, rồi chọn tên người giữ chiếc thẻ màu cam.",
+      "choices": ["Mai", "Leo", "Chưa chắc"],
+      "correct": "Mai",
+      "hint": "Mình nghe lại câu có từ orange nhé: Mai nói 'My card is orange.'"
+    },
+    {
+      "id": "pattern",
+      "kind": "choice",
+      "title": "Nhận ra mẫu nói tên",
+      "coach": "Muốn nói tên, mình dùng “I'm” rồi thêm tên gọi. Nghe mẫu rồi chọn câu dùng để giới thiệu tên.",
+      "audio": "I'm Mai.",
+      "choices": ["I'm Mai.", "My card is orange."],
+      "correct": "I'm Mai.",
+      "hint": "Câu giới thiệu tên dùng mẫu I'm + tên gọi."
+    },
+    {
+      "id": "vocab-card",
+      "kind": "choice",
+      "title": "Từ vựng: card",
+      "coach": "Nghe từ 'card' rồi chạm đúng nghĩa của từ này.",
+      "audio": "card",
+      "choices": ["Chiếc thẻ", "Chiếc cốc", "Chiếc bàn"],
+      "correct": "Chiếc thẻ",
+      "hint": "'card' nghĩa là chiếc thẻ."
+    },
+    {
+      "id": "vocab-orange",
+      "kind": "choice",
+      "title": "Từ vựng: orange",
+      "coach": "Nghe từ 'orange' rồi chọn chiếc thẻ đúng màu.",
+      "audio": "orange",
+      "choices": ["Thẻ cam", "Thẻ xanh lá"],
+      "correct": "Thẻ cam",
+      "hint": "'orange' trong bài này chỉ màu cam."
+    },
+    {
+      "id": "vocab-green",
+      "kind": "choice",
+      "title": "Từ vựng: green",
+      "coach": "Nghe từ 'green' rồi chọn chiếc thẻ đúng màu.",
+      "audio": "green",
+      "choices": ["Thẻ cam", "Thẻ xanh lá"],
+      "correct": "Thẻ xanh lá",
+      "hint": "'green' chỉ màu xanh lá."
+    },
+    {
+      "id": "card-frame",
+      "kind": "choice",
+      "title": "Điền câu về chiếc thẻ",
+      "coach": "Chọn từ đúng để hoàn thành câu: My card __ orange.",
+      "audio": "My card is orange.",
+      "choices": ["is", "am"],
+      "correct": "is",
+      "hint": "Mình dùng “I'm” khi nói về bản thân. Với chiếc thẻ, bạn nghe lại “My card is ...” rồi thử chọn nhé."
+    },
+    {
+      "id": "repeat-name",
+      "kind": "speech",
+      "title": "Nghe và nhắc lại: I'm Mai.",
+      "coach": "Nghe câu mẫu rồi nhắc lại rõ ràng.",
+      "audio": "I'm Mai.",
+      "answers": ["I'm Mai.", "I am Mai."],
+      "hint": "Nghe lại “I'm Mai.” rồi thử nói hoặc gõ lại."
+    },
+    {
+      "id": "repeat-card",
+      "kind": "speech",
+      "title": "Nghe và nhắc lại: My card is orange.",
+      "coach": "Nghe câu mẫu nói màu thẻ rồi nhắc lại.",
+      "audio": "My card is orange.",
+      "answers": ["My card is orange."],
+      "hint": "Nói đủ bốn từ: My card is orange."
+    },
+    {
+      "id": "intro",
+      "kind": "intro",
+      "title": "Tự giới thiệu tên của bạn",
+      "coach": "Cá heo hỏi: What's your name? Hãy nói tên gọi của bạn theo mẫu đã học.",
+      "question": "What's your name?",
+      "hint": "Dùng mẫu 'I'm ...', 'I am ...' hoặc 'My name is ...' kèm tên bạn đã chọn."
+    },
+    {
+      "id": "apply",
+      "kind": "apply",
+      "title": "Nói màu chiếc thẻ của bạn",
+      "coach": "Cá heo hỏi: What colour is your card? Hãy trả lời bằng một câu đầy đủ về chiếc thẻ của bạn.",
+      "question": "What colour is your card?",
+      "hint": "Dùng mẫu 'My card is ...', 'It's ...' hoặc 'It is ...' kèm màu thẻ bạn đã chọn."
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "Áp dụng không nhìn gợi ý",
+      "coach": "Bây giờ bạn là người mới đến quầy. Hãy chào và giới thiệu tên của bạn nhé.",
+      "question": "Hello! What's your name?",
+      "hint": "Giới thiệu tên của bạn với 'I'm ...' hoặc 'My name is ...'."
+    }
+  ]
+}

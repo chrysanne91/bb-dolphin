@@ -1,0 +1,136 @@
+{
+  "stories": [
+    {
+      "id": "the-blue-umbrella",
+      "title": "The Blue Umbrella",
+      "level": "A2",
+      "lines": [
+        {
+          "english": "Rain began just as Linh left the library.",
+          "vietnamese": "Trời bắt đầu mưa đúng lúc Linh rời thư viện.",
+          "glossary": {
+            "just as": "đúng lúc",
+            "left": "rời đi",
+            "library": "thư viện"
+          }
+        },
+        {
+          "english": "A blue umbrella was leaning against the door.",
+          "vietnamese": "Một chiếc ô xanh đang tựa vào cửa.",
+          "glossary": {
+            "umbrella": "chiếc ô",
+            "leaning against": "tựa vào"
+          }
+        },
+        {
+          "english": "A note on the handle said, “Take it if you need it.”",
+          "vietnamese": "Mẩu giấy trên tay cầm viết: “Hãy lấy nếu bạn cần.”",
+          "glossary": {
+            "note": "mẩu giấy",
+            "handle": "tay cầm"
+          }
+        },
+        {
+          "english": "The next morning, Linh brought it back with a thank-you note of her own.",
+          "vietnamese": "Sáng hôm sau, Linh mang ô trả lại cùng lời cảm ơn do cô tự viết.",
+          "glossary": {
+            "brought it back": "mang nó trả lại",
+            "of her own": "của chính cô ấy"
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-seat-by-the-window",
+      "title": "A Seat by the Window",
+      "level": "B1",
+      "lines": [
+        {
+          "english": "Minh had saved a seat for his sister on the early train.",
+          "vietnamese": "Minh đã giữ chỗ cho em gái trên chuyến tàu sớm.",
+          "glossary": {
+            "saved a seat": "giữ một chỗ ngồi",
+            "early train": "chuyến tàu sớm"
+          }
+        },
+        {
+          "english": "When she missed the train, he offered the seat to a tired passenger.",
+          "vietnamese": "Khi em gái lỡ chuyến tàu, anh nhường chỗ cho một hành khách đang mệt.",
+          "glossary": {
+            "missed": "bị lỡ",
+            "offered": "đề nghị nhường",
+            "passenger": "hành khách"
+          }
+        },
+        {
+          "english": "She turned out to be a gardener who grew roses near his office.",
+          "vietnamese": "Hóa ra bà là người làm vườn trồng hoa hồng gần văn phòng anh.",
+          "glossary": {
+            "turned out": "hóa ra",
+            "gardener": "người làm vườn",
+            "grew": "trồng"
+          }
+        },
+        {
+          "english": "By the time they arrived, Minh knew where to buy flowers for his sister.",
+          "vietnamese": "Khi tàu đến nơi, Minh đã biết mua hoa cho em gái ở đâu.",
+          "glossary": {
+            "by the time": "đến lúc",
+            "arrived": "đến nơi"
+          }
+        }
+      ]
+    }
+  ],
+  "speeches": [
+    {
+      "id": "welcome-to-the-show",
+      "title": "Welcome to the Show",
+      "level": "A2",
+      "lines": [
+        {
+          "english": "Good evening, everyone, and welcome to the show.",
+          "vietnamese": "Chào buổi tối mọi người và chào mừng đến với chương trình.",
+          "glossary": {}
+        },
+        {
+          "english": "We have three wonderful performances for you tonight.",
+          "vietnamese": "Tối nay chúng tôi có ba tiết mục tuyệt vời dành cho các bạn.",
+          "glossary": {}
+        },
+        {
+          "english": "Please give our first guest a warm round of applause.",
+          "vietnamese": "Xin hãy dành một tràng vỗ tay nồng nhiệt cho vị khách đầu tiên.",
+          "glossary": {}
+        }
+      ]
+    },
+    {
+      "id": "introducing-a-speaker",
+      "title": "Introducing a Speaker",
+      "level": "B1",
+      "lines": [
+        {
+          "english": "Before we begin, I would like to introduce our guest speaker.",
+          "vietnamese": "Trước khi bắt đầu, tôi xin giới thiệu diễn giả khách mời.",
+          "glossary": {}
+        },
+        {
+          "english": "She works with local schools to turn empty spaces into learning gardens.",
+          "vietnamese": "Cô hợp tác với các trường địa phương để biến những khoảng đất trống thành vườn học tập.",
+          "glossary": {}
+        },
+        {
+          "english": "Today, she will share what the students taught her along the way.",
+          "vietnamese": "Hôm nay, cô sẽ chia sẻ những điều học sinh đã dạy cô trong quá trình đó.",
+          "glossary": {}
+        },
+        {
+          "english": "Please join me in welcoming Maya Chen to the stage.",
+          "vietnamese": "Xin hãy cùng tôi chào đón Maya Chen lên sân khấu.",
+          "glossary": {}
+        }
+      ]
+    }
+  ]
+}

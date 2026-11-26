@@ -1,0 +1,396 @@
+[
+  {
+    "title": "Sơ cấp · A1",
+    "topics": [
+      {
+        "slug": "first-hello",
+        "title": "Chào hỏi & giới thiệu tên",
+        "icon": "dolphin",
+        "guidance": "Dùng “Good morning” để chào vào buổi sáng. Khi giới thiệu, dùng “My name is” rồi nói tên mình.",
+        "grammarTitle": "Giới thiệu với “My name is”",
+        "grammarAnswer": "is",
+        "entries": [
+          { "en": "Good morning! My name is Linh.", "vi": "Chào buổi sáng! Tên mình là Linh." },
+          { "en": "Hello, my name is Minh.", "vi": "Xin chào, tên mình là Minh." },
+          { "en": "Nice to meet you. I am Nam.", "vi": "Rất vui được gặp bạn. Mình là Nam." }
+        ]
+      },
+      {
+        "slug": "check-in",
+        "title": "Hỏi thăm & cảm xúc",
+        "icon": "pearl",
+        "guidance": "Dùng “How is your day going?” để hỏi thăm. Dùng “I am” với tính từ, hoặc “I feel” để nói mình cảm thấy thế nào.",
+        "grammarTitle": "“Be” + tính từ",
+        "grammarAnswer": "am",
+        "entries": [
+          { "en": "How is your day going?", "vi": "Ngày hôm nay của bạn thế nào?" },
+          { "en": "I am feeling great today.", "vi": "Hôm nay mình cảm thấy rất tuyệt." },
+          { "en": "I feel relaxed after lunch.", "vi": "Mình thấy thư giãn sau bữa trưa." }
+        ]
+      },
+      {
+        "slug": "count-and-pay",
+        "title": "Đếm số & hỏi giá",
+        "icon": "chest",
+        "guidance": "Dùng “How much are” để hỏi giá nhiều món. Khi mua vé, đặt số đếm ngay trước “tickets”.",
+        "grammarTitle": "Số đếm + danh từ số nhiều",
+        "grammarAnswer": "three",
+        "entries": [
+          { "en": "How much are these postcards?", "vi": "Những tấm bưu thiếp này giá bao nhiêu?" },
+          { "en": "Could I have three tickets, please?", "vi": "Cho tôi ba vé được không?" },
+          { "en": "Here is fifty thousand dong.", "vi": "Đây là năm mươi nghìn đồng ạ." }
+        ]
+      },
+      {
+        "slug": "about-me",
+        "title": "Quê quán & sở thích",
+        "icon": "book",
+        "guidance": "Dùng “I am from” để nói quê quán và “I live near” để nói nơi mình ở. Sau “enjoy”, dùng động từ thêm -ing.",
+        "grammarTitle": "Giới từ chỉ vị trí “near”",
+        "grammarAnswer": "near",
+        "entries": [
+          { "en": "I am from Da Nang and I enjoy swimming.", "vi": "Mình đến từ Đà Nẵng và mình thích bơi lội." },
+          { "en": "I live near the central park.", "vi": "Mình sống gần công viên trung tâm." },
+          { "en": "I enjoy reading short stories.", "vi": "Mình thích đọc truyện ngắn." }
+        ]
+      },
+      {
+        "slug": "family",
+        "title": "Gia đình & thói quen",
+        "icon": "gift",
+        "guidance": "Dùng “my” trước danh từ chỉ người thân. Với “my sister”, động từ ở hiện tại đơn thường thêm -s.",
+        "grammarTitle": "Hiện tại đơn và ngày trong tuần",
+        "grammarAnswer": "on",
+        "entries": [
+          { "en": "My sister works in a library.", "vi": "Chị gái mình làm việc ở thư viện." },
+          { "en": "My sister visits us on Sunday.", "vi": "Chị gái mình ghé thăm chúng mình vào Chủ nhật." },
+          { "en": "We cook dinner together every evening.", "vi": "Chúng mình nấu bữa tối cùng nhau mỗi tối." }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Sơ trung cấp · A2",
+    "topics": [
+      {
+        "slug": "cafe",
+        "title": "Gọi món ở quán cà phê",
+        "icon": "play",
+        "guidance": "Mở đầu lời gọi món hoặc xin hóa đơn bằng “Could I have” hoặc “Could we have”. Dùng “Does … contain” để hỏi về thành phần.",
+        "grammarTitle": "Câu hỏi với “Does”",
+        "grammarAnswer": "Does",
+        "entries": [
+          { "en": "Could I have an iced coffee, please?", "vi": "Cho tôi một ly cà phê đá nhé?" },
+          { "en": "Does this drink contain milk?", "vi": "Đồ uống này có sữa không?" },
+          { "en": "Could we have the bill when you are ready?", "vi": "Khi nào tiện, cho chúng tôi xin hóa đơn nhé." }
+        ]
+      },
+      {
+        "slug": "daily-routine",
+        "title": "Nhịp sống hằng ngày",
+        "icon": "checklist",
+        "guidance": "Dùng hiện tại đơn với “usually” cho thói quen, “am” + động từ -ing với việc đang làm và quá khứ đơn với “yesterday”.",
+        "grammarTitle": "Hiện tại tiếp diễn",
+        "grammarAnswer": "am",
+        "entries": [
+          { "en": "I usually wake up at six thirty.", "vi": "Mình thường thức dậy lúc sáu giờ rưỡi." },
+          { "en": "Right now I am studying English.", "vi": "Ngay lúc này mình đang học tiếng Anh." },
+          { "en": "Yesterday I walked home in the rain.", "vi": "Hôm qua mình đã đi bộ về nhà dưới mưa." }
+        ]
+      },
+      {
+        "slug": "find-the-way",
+        "title": "Hỏi và chỉ đường",
+        "icon": "open_book",
+        "guidance": "Dùng “Is … far from here?” để hỏi khoảng cách. Khi chỉ đường, mở đầu trực tiếp bằng “Go” hoặc “Turn”.",
+        "grammarTitle": "Câu mệnh lệnh chỉ đường",
+        "grammarAnswer": "turn",
+        "entries": [
+          { "en": "Is the train station far from here?", "vi": "Ga tàu có xa đây không?" },
+          { "en": "Go straight and turn left at the corner.", "vi": "Đi thẳng rồi rẽ trái ở góc đường." },
+          { "en": "The museum is across from the square.", "vi": "Bảo tàng nằm đối diện quảng trường." }
+        ]
+      },
+      {
+        "slug": "make-plans",
+        "title": "Lên kế hoạch & hẹn lịch",
+        "icon": "pearl",
+        "guidance": "Hỏi người kia có rảnh bằng “Are you free …?”. Dùng “going to” cho kế hoạch đã định và “Could we” để đề nghị đổi lịch.",
+        "grammarTitle": "Kế hoạch với “be going to”",
+        "grammarAnswer": "are",
+        "entries": [
+          { "en": "Are you free on Saturday morning?", "vi": "Sáng thứ Bảy bạn có rảnh không?" },
+          { "en": "We are going to meet at six.", "vi": "Chúng ta sẽ gặp nhau lúc sáu giờ." },
+          { "en": "Could we move the meeting to Sunday?", "vi": "Mình đổi lịch hẹn sang Chủ nhật được không?" }
+        ]
+      },
+      {
+        "slug": "shop-and-compare",
+        "title": "Mua sắm & so sánh",
+        "icon": "chest",
+        "guidance": "Dùng “larger” hoặc “smaller” để nói về cỡ. Khi so sánh hai món, đặt “than” trước món thứ hai.",
+        "grammarTitle": "So sánh hơn với “than”",
+        "grammarAnswer": "than",
+        "entries": [
+          { "en": "Do you have this shirt in a larger size?", "vi": "Bạn có chiếc áo này cỡ lớn hơn không?" },
+          { "en": "This blue jacket is warmer than that one.", "vi": "Chiếc áo khoác xanh này ấm hơn chiếc kia." },
+          { "en": "I prefer the lighter bag for travel.", "vi": "Mình thích chiếc túi nhẹ hơn để đi du lịch." }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Trung cấp · B1",
+    "topics": [
+      {
+        "slug": "weather-and-health",
+        "title": "Thời tiết & sức khỏe",
+        "icon": "dolphin",
+        "guidance": "Dùng “might” + động từ để nói điều có thể xảy ra. Dùng “since” trước mốc bắt đầu một tình trạng còn tiếp diễn.",
+        "grammarTitle": "Hiện tại hoàn thành với “since”",
+        "grammarAnswer": "since",
+        "entries": [
+          { "en": "Take a coat because it might rain tonight.", "vi": "Nhớ mang áo khoác vì tối nay trời có thể mưa." },
+          { "en": "It has been raining since this morning.", "vi": "Trời đã mưa liên tục từ sáng nay." },
+          { "en": "Drink warm water and rest early today.", "vi": "Hôm nay hãy uống nước ấm và nghỉ sớm nhé." }
+        ]
+      },
+      {
+        "slug": "home-and-rules",
+        "title": "Sinh hoạt chung & nội quy",
+        "icon": "checklist",
+        "guidance": "Dùng “take turns” + động từ -ing khi thay phiên làm việc. Dùng “must” để nêu quy định bắt buộc.",
+        "grammarTitle": "“Take turns” + động từ -ing",
+        "grammarAnswer": "cleaning",
+        "entries": [
+          { "en": "Everyone must lock the front door at night.", "vi": "Mọi người phải khóa cửa trước vào ban đêm." },
+          { "en": "We take turns cleaning the kitchen.", "vi": "Chúng mình thay phiên nhau dọn bếp." },
+          { "en": "Please keep the hallway quiet after ten.", "vi": "Xin giữ yên tĩnh ngoài hành lang sau mười giờ." }
+        ]
+      },
+      {
+        "slug": "past-memories",
+        "title": "Kỷ niệm & chuyện đã qua",
+        "icon": "book",
+        "guidance": "Dùng “used to” kể thói quen cũ. Dùng “were …-ing when” khi một việc khác xen vào, và “had” + phân từ cho việc xảy ra trước.",
+        "grammarTitle": "Quá khứ tiếp diễn với “when”",
+        "grammarAnswer": "were",
+        "entries": [
+          { "en": "I used to ride my bicycle to school.", "vi": "Mình từng đạp xe đi học mỗi ngày." },
+          { "en": "We were walking home when the rain started.", "vi": "Chúng mình đang đi bộ về thì trời bắt đầu mưa." },
+          { "en": "By the time we arrived, the shop had closed.", "vi": "Lúc chúng mình tới nơi thì cửa hàng đã đóng." }
+        ]
+      },
+      {
+        "slug": "trip-changes",
+        "title": "Đổi lịch & sự cố chuyến đi",
+        "icon": "play",
+        "guidance": "Nêu sự cố rồi nối kết quả bằng “so”. Dùng “Could you” để nhờ đổi lịch và “If …, we will …” để nêu phương án dự phòng.",
+        "grammarTitle": "Đề nghị lịch sự với “Could you”",
+        "grammarAnswer": "Could",
+        "entries": [
+          { "en": "Our train was delayed, so we arrived late.", "vi": "Tàu bị trễ nên chúng tôi đến muộn." },
+          { "en": "Could you change our booking to Friday?", "vi": "Bạn đổi lịch đặt chỗ sang thứ Sáu giúp chúng tôi được không?" },
+          { "en": "If the road is busy, we will take the ferry.", "vi": "Nếu đường đông, chúng ta sẽ đi phà." }
+        ]
+      },
+      {
+        "slug": "polite-request",
+        "title": "Đề nghị & từ chối lịch sự",
+        "icon": "gift",
+        "guidance": "Sau “Would you mind”, dùng động từ -ing. Khi từ chối lời mời, cảm ơn trước rồi giải thích ngắn bằng “but”.",
+        "grammarTitle": "“Thanks for” + động từ -ing",
+        "grammarAnswer": "inviting",
+        "entries": [
+          { "en": "Would you mind opening the window a little?", "vi": "Bạn phiền mở hé cửa sổ một chút được không?" },
+          { "en": "Thanks for inviting me, but I have a class.", "vi": "Cảm ơn bạn đã mời, nhưng mình có buổi học." },
+          { "en": "Let us catch up next week instead.", "vi": "Thay vào đó tuần sau mình hẹn gặp nhé." }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Trung cao cấp · B2",
+    "topics": [
+      {
+        "slug": "report-a-story",
+        "title": "Tường thuật lại câu chuyện",
+        "icon": "open_book",
+        "guidance": "Dùng “said” hoặc “told us” để kể lại lời người khác. “Already” nhấn mạnh việc đã làm, còn “not … yet” nói việc chưa làm.",
+        "grammarTitle": "“Would” trong câu tường thuật",
+        "grammarAnswer": "would",
+        "entries": [
+          { "en": "He told us he had already sent the report.", "vi": "Anh ấy bảo chúng tôi là anh đã gửi báo cáo rồi." },
+          { "en": "She said she would call us after lunch.", "vi": "Cô ấy nói sẽ gọi lại cho chúng tôi sau bữa trưa." },
+          { "en": "They have not confirmed the room yet.", "vi": "Họ vẫn chưa xác nhận phòng họp." }
+        ]
+      },
+      {
+        "slug": "own-a-mistake",
+        "title": "Nhận lỗi & giải thích lại",
+        "icon": "pearl",
+        "guidance": "Dùng “should have” + phân từ để nói điều lẽ ra nên làm. Dùng “What I meant was” để giải thích lại ý mình.",
+        "grammarTitle": "Giải thích lại với “What I meant was”",
+        "grammarAnswer": "meant",
+        "entries": [
+          { "en": "I should have checked the date earlier.", "vi": "Lẽ ra mình nên kiểm tra ngày sớm hơn." },
+          { "en": "What I meant was that we need more time.", "vi": "Ý mình muốn nói là chúng ta cần thêm thời gian." },
+          { "en": "Let me fix the schedule right away.", "vi": "Để mình sửa lại lịch ngay lập tức." }
+        ]
+      },
+      {
+        "slug": "recommend-a-film",
+        "title": "Giới thiệu một bộ phim",
+        "icon": "play",
+        "guidance": "Nối hai nhận xét trái chiều bằng “but”. Dùng “worth watching” để nói phim đáng xem và “recommend it to” để nói bạn giới thiệu cho ai.",
+        "grammarTitle": "“Worth” + động từ -ing",
+        "grammarAnswer": "watching",
+        "entries": [
+          { "en": "The pacing is slow at first, but the ending is moving.", "vi": "Nhịp phim lúc đầu hơi chậm, nhưng đoạn kết rất cảm động." },
+          { "en": "That documentary is definitely worth watching.", "vi": "Bộ phim tài liệu đó rất đáng xem." },
+          { "en": "I would recommend it to anyone learning history.", "vi": "Mình sẽ giới thiệu phim này cho bất kỳ ai học lịch sử." }
+        ]
+      },
+      {
+        "slug": "first-shift",
+        "title": "Ngày đầu tại nơi làm việc",
+        "icon": "checklist",
+        "guidance": "Dùng “Could you show me” để nhờ hướng dẫn. Trong câu hỏi gián tiếp, nói “where the team keeps” theo thứ tự chủ ngữ rồi động từ.",
+        "grammarTitle": "Tương lai tiếp diễn",
+        "grammarAnswer": "meeting",
+        "entries": [
+          { "en": "Could you show me how the scanner works?", "vi": "Bạn chỉ giúp mình cách dùng máy quét được không?" },
+          { "en": "We will be meeting the new team tomorrow.", "vi": "Ngày mai chúng ta sẽ gặp nhóm mới." },
+          { "en": "Do you know where the team keeps spare notebooks?", "vi": "Bạn có biết nhóm để sổ tay dự phòng ở đâu không?" }
+        ]
+      },
+      {
+        "slug": "team-deadline",
+        "title": "Phân công & hạn nộp nhóm",
+        "icon": "trophy",
+        "guidance": "Nối hai phần việc bằng “if” để đề xuất phân công. Dùng “need to be checked” khi muốn nhấn mạnh việc cần làm.",
+        "grammarTitle": "“Need to be” + phân từ",
+        "grammarAnswer": "checked",
+        "entries": [
+          { "en": "If you draft the slides, I can prepare the notes.", "vi": "Nếu bạn soạn slide, mình có thể chuẩn bị phần ghi chú." },
+          { "en": "These final figures need to be checked carefully.", "vi": "Những số liệu cuối này cần được kiểm tra kỹ." },
+          { "en": "We are on track to finish before five.", "vi": "Chúng ta đang đúng tiến độ để xong trước năm giờ." }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Nâng cao · C1",
+    "topics": [
+      {
+        "slug": "support-request",
+        "title": "Mô tả sự cố & nhờ hỗ trợ",
+        "icon": "chest",
+        "guidance": "Mô tả sự cố lặp lại bằng “keeps” + động từ -ing, rồi dùng “Could you” để đề nghị hỗ trợ.",
+        "grammarTitle": "Nhờ hỗ trợ với “Could you”",
+        "grammarAnswer": "Could",
+        "entries": [
+          { "en": "The app keeps freezing when I open large files.", "vi": "Ứng dụng cứ bị đứng khi mình mở tệp lớn." },
+          { "en": "Could you check why the printer keeps stopping?", "vi": "Bạn kiểm tra giúp xem vì sao máy in cứ dừng giữa chừng được không?" },
+          { "en": "Restarting the router solved it for ten minutes.", "vi": "Khởi động lại bộ phát wifi chỉ khắc phục được mười phút." }
+        ]
+      },
+      {
+        "slug": "job-interview",
+        "title": "Trả lời phỏng vấn công việc",
+        "icon": "trophy",
+        "guidance": "Khi phỏng vấn, dùng “In my previous role” để dẫn vào ví dụ cụ thể. Dùng “Could you tell me how…” để hỏi thêm về công việc.",
+        "grammarTitle": "Nêu điểm nổi bật với “What … was”",
+        "grammarAnswer": "was",
+        "entries": [
+          { "en": "In my previous role, I coordinated weekly releases.", "vi": "Ở vị trí trước, tôi điều phối các đợt phát hành hằng tuần." },
+          { "en": "What helped most was planning every milestone early.", "vi": "Điều giúp ích nhất là lên kế hoạch từng cột mốc từ sớm." },
+          { "en": "Could you tell me how the team reviews feedback?", "vi": "Anh chị có thể chia sẻ cách nhóm tổng hợp phản hồi không?" }
+        ]
+      },
+      {
+        "slug": "present-a-proposal",
+        "title": "Trình bày đề xuất mạch lạc",
+        "icon": "open_book",
+        "guidance": "Nói trước trình tự trình bày bằng “I will start with”. Dùng “Although” để cân nhắc hai mặt rồi chốt bằng “My recommendation is to”.",
+        "grammarTitle": "Nối hai ý trái chiều bằng “Although”",
+        "grammarAnswer": "Although",
+        "entries": [
+          { "en": "I will start with the learner problem we observed.", "vi": "Tôi sẽ bắt đầu bằng vấn đề của người học mà chúng ta quan sát được." },
+          { "en": "Although the budget is tight, the timeline works.", "vi": "Dù ngân sách eo hẹp, lộ trình thời gian vẫn khả thi." },
+          { "en": "My recommendation is to run a two-week pilot.", "vi": "Đề xuất của tôi là chạy thử nghiệm trong hai tuần." }
+        ]
+      },
+      {
+        "slug": "reach-agreement",
+        "title": "Thương lượng & chốt đồng thuận",
+        "icon": "pearl",
+        "guidance": "Dùng “Would you consider” để đưa ra phương án. Dùng “To recap” để nhắc lại những gì hai bên đã thống nhất.",
+        "grammarTitle": "Bất đồng lịch sự với “but”",
+        "grammarAnswer": "but",
+        "entries": [
+          { "en": "Would you consider testing the smaller scope first?", "vi": "Bạn cân nhắc thử nghiệm phạm vi nhỏ trước được không?" },
+          { "en": "I understand your concern, but we need clarity first.", "vi": "Tôi hiểu băn khoăn của bạn, nhưng trước hết ta cần sự rõ ràng." },
+          { "en": "To recap, we will share the draft by Wednesday.", "vi": "Tóm lại, chúng ta sẽ gửi bản nháp trước thứ Tư." }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Thông thạo · C2",
+    "topics": [
+      {
+        "slug": "tradition-and-change",
+        "title": "Truyền thống & đổi thay",
+        "icon": "book",
+        "guidance": "Dùng “even when” để thừa nhận hoàn cảnh thay đổi. Dùng “What matters to me is” để nêu điều mình coi trọng.",
+        "grammarTitle": "Nhấn trọng tâm với “What matters”",
+        "grammarAnswer": "whether",
+        "entries": [
+          { "en": "Local crafts survive even when habits shift.", "vi": "Nghề thủ công địa phương vẫn tồn tại ngay cả khi thói quen thay đổi." },
+          { "en": "What matters to me is whether it helps learners.", "vi": "Điều tôi coi trọng là liệu nó có giúp ích cho người học hay không." },
+          { "en": "Preserving context gives new designs deeper meaning.", "vi": "Giữ gìn bối cảnh giúp thiết kế mới có chiều sâu hơn." }
+        ]
+      },
+      {
+        "slug": "tech-and-media",
+        "title": "Công nghệ & truyền thông",
+        "icon": "play",
+        "guidance": "Dùng “without” + động từ -ing để chỉ điều chưa đạt. Khi phân biệt hai cách giải thích, dùng “rather than”.",
+        "grammarTitle": "“Before” + động từ -ing",
+        "grammarAnswer": "sharing",
+        "entries": [
+          { "en": "Readers often skim headlines without verifying claims.", "vi": "Người đọc hay lướt tiêu đề mà không kiểm chứng thông tin." },
+          { "en": "Check the original source before sharing the article.", "vi": "Hãy kiểm tra nguồn gốc trước khi chia sẻ bài viết." },
+          { "en": "We should compare evidence rather than repeat rumours.", "vi": "Ta nên đối chiếu bằng chứng thay vì lặp lại tin đồn." }
+        ]
+      },
+      {
+        "slug": "work-life",
+        "title": "Cân bằng công việc & đời sống",
+        "icon": "gift",
+        "guidance": "Dùng “but” để nêu mặt còn lại. Mẫu “would rather … than …” cho thấy bạn ưu tiên lựa chọn nào.",
+        "grammarTitle": "Chọn ưu tiên với “would rather … than”",
+        "grammarAnswer": "rather",
+        "entries": [
+          { "en": "Flexible hours sound appealing, but boundaries still matter.", "vi": "Giờ làm linh hoạt nghe hấp dẫn, nhưng ranh giới vẫn rất quan trọng." },
+          { "en": "I would rather finish early than rush tomorrow.", "vi": "Mình thà hoàn thành sớm còn hơn vội vã vào ngày mai." },
+          { "en": "Stepping away for a walk often restores focus.", "vi": "Rời bàn đi dạo một lúc thường giúp lấy lại sự tập trung." }
+        ]
+      },
+      {
+        "slug": "city-choices",
+        "title": "Quy hoạch & lựa chọn đô thị",
+        "icon": "trophy",
+        "guidance": "Dùng “If … had …, … might … now” để liên hệ một quyết định trong quá khứ với kết quả có thể khác ở hiện tại.",
+        "grammarTitle": "Nêu khả năng bằng “could” và “might”",
+        "grammarAnswer": "might",
+        "entries": [
+          { "en": "Trees along the avenue could cool the summer heat.", "vi": "Hàng cây dọc đại lộ có thể làm dịu cái nóng mùa hè." },
+          { "en": "If we had built a bike lane, traffic might be calmer now.", "vi": "Nếu trước đây ta làm làn xe đạp, giao thông giờ có lẽ đã êm ả hơn." },
+          { "en": "Walkable neighbourhoods invite neighbours to connect.", "vi": "Khu phố dễ đi bộ giúp hàng xóm kết nối với nhau hơn." }
+        ]
+      }
+    ]
+  }
+]

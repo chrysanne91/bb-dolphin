@@ -1,6 +1,0 @@
-/.toolchain/
-/.gradle/
-/local.properties
-**/build/
-*.jks
-*.keystore
