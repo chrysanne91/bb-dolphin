@@ -37,4 +37,15 @@ object DolphinColors {
     val DarkSurfaceVariant = Color(0xFF1A3530)
     val DarkOnSurface = Color(0xFFE5F4F1)
     val DarkOutline = Color(0xFF2C544C)
+
+    val OceanVoyageTop = Color(0xFF0E74B8)
+    val OceanVoyageMid = Color(0xFF09568C)
+    val OceanVoyageBottom = Color(0xFF063D67)
+    val VoyageCream = Color(0xFFFFF8E8)
+    val VoyageGold = Color(0xFFFFD86B)
+    val VoyageGoldBorder = Color(0xFFE0B44C)
+    val VoyageCoral = Color(0xFFE0562B)
+    val VoyageHudDark = Color(0xDE0E263A)
+    val VoyageBarDark = Color(0xF5101E2B)
+    val VoyageLabelMuted = Color(0xFFD2E8F8)
 }

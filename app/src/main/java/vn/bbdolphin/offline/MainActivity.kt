@@ -158,6 +158,7 @@ fun BBDolphinApp(vm: AppViewModel = viewModel()) {
                     chapters = data.chapters,
                     selectedChapterIndex = selectedChapter,
                     completedSlugs = completedTopics,
+                    streakDays = report.currentStreak,
                     translate = vm::t,
                     onSelectChapter = vm.progressStore::setSelectedChapter,
                     onOpenTopic = { slug ->
