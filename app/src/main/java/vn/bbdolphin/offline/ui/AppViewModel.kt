@@ -2,6 +2,7 @@ package vn.bbdolphin.offline.ui
 
 import android.app.Application
 import android.net.Uri
+import android.util.Log
 import android.provider.OpenableColumns
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
@@ -10,6 +11,8 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import vn.bbdolphin.offline.data.AssetDataSources
@@ -68,6 +71,11 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
         settings
     ) { allBooks, currentSettings ->
         allBooks.filter { it.language == currentSettings.studyLanguage }
+    }.catch { err ->
+        if (err is CancellationException) throw err
+        Log.e("BBDolphin", "Unable to observe personal lessons", err)
+        _data.value = _data.value.copy(error = "Chưa mở được dữ liệu bài học cá nhân.")
+        emit(emptyList())
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
     init {
@@ -92,6 +100,8 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
                     selectedDay = savedDay
                 )
             }.onFailure { err ->
+                if (err is CancellationException) throw err
+                Log.e("BBDolphin", "Startup data loading failed", err)
                 _data.value = _data.value.copy(
                     ready = true,
                     error = err.message ?: "Chưa mở được dữ liệu bài học."
