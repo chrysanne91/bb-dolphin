@@ -1,0 +1,16 @@
+BB Dolphin Offline
+
+Vosk Android and vosk-model-small-en-us-0.15 are distributed under Apache License 2.0.
+https://github.com/alphacep/vosk-api
+https://alphacephei.com/vosk/models
+
+JNA is distributed under the Apache License 2.0 option of its dual license.
+https://github.com/java-native-access/jna
+
+Google ML Kit Text Recognition is bundled for on-device recognition.
+https://developers.google.com/ml-kit/terms
+
+Bundled reference speech was synthesized locally with Microsoft Zira.
+Lesson content comes from the user's personal learning materials.
+
+See licenses/Apache-2.0.txt for the Apache license text.

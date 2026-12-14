@@ -1,0 +1,213 @@
+{
+  "id": "bb-a1-01",
+  "version": 1,
+  "title": "Unit 1 · All About Me",
+  "language": "en-US",
+  "level": "A1",
+  "objective": "Chào, giới thiệu bản thân, hỏi–đáp thông tin đơn giản và mô tả đồ vật bằng ngôn ngữ Unit 1.",
+  "audio_note": "Bài BB Dolphin tự biên soạn · Giọng đọc tổng hợp · Bài mẫu trên thiết bị",
+  "lesson": {
+    "title": "Giới thiệu bằng “I'm”",
+    "explanation": "Dùng “I'm” rồi nói tên của bạn. Dùng “My card is ...” để nói màu chiếc thẻ đã chọn.",
+    "example": "I'm {{name}}.",
+    "meaning": "Mình là {{name}}.",
+    "audio": "Hi! I'm Dolphin."
+  },
+  "dialogue": [
+    {
+      "speaker": "Dolphin",
+      "text": "Hi! I'm Dolphin.",
+      "meaning": "Chào! Mình là Dolphin."
+    },
+    {
+      "speaker": "Dolphin",
+      "text": "What's your name?",
+      "meaning": "Tên bạn là gì?"
+    },
+    {
+      "speaker": "Bạn",
+      "text": "I'm {{name}}.",
+      "meaning": "Mình là {{name}}."
+    },
+    {
+      "speaker": "Dolphin",
+      "text": "What colour is your card?",
+      "meaning": "Thẻ của bạn màu gì?"
+    },
+    {
+      "speaker": "Bạn",
+      "text": "My card is {{colour}}.",
+      "meaning": "Thẻ của mình màu {{colour_vi}}."
+    }
+  ],
+  "steps": [
+    {
+      "id": "warmup",
+      "kind": "choice",
+      "title": "Khởi động: gặp người mới",
+      "coach": "Bạn gặp một người lần đầu. Lời chào nào tự nhiên và thân thiện?",
+      "choices": ["Good night.", "Hi, I'm ...", "Goodbye, maybe."],
+      "correct": "Hi, I'm ...",
+      "hint": "Hi + giới thiệu tên là cách mở đầu đơn giản nhất."
+    },
+    {
+      "id": "listen",
+      "kind": "dialogue",
+      "title": "Nghe để làm quen",
+      "coach": "Nghe cá heo chào, hỏi tên và làm mẫu câu về chiếc thẻ."
+    },
+    {
+      "id": "gist",
+      "kind": "choice",
+      "title": "Bạn nghe được gì?",
+      "coach": "Thẻ mẫu của cá heo màu gì? Nếu chưa chắc, nghe lại câu mẫu.",
+      "audio": "My card is orange.",
+      "choices": ["Xanh lá", "Cam"],
+      "correct": "Cam",
+      "hint": "Trong câu mẫu, cá heo nói: My card is orange."
+    },
+    {
+      "id": "model",
+      "kind": "choice",
+      "title": "Giới thiệu bằng 'I am'",
+      "coach": "Chọn câu cá heo dùng để tự giới thiệu.",
+      "audio": "Hi! I'm Dolphin.",
+      "choices": ["I'm Dolphin.", "My card is orange."],
+      "correct": "I'm Dolphin.",
+      "hint": "I'm là dạng rút gọn của I am."
+    },
+    {
+      "id": "singular-be",
+      "kind": "choice",
+      "title": "Câu của I, you, he, she",
+      "coach": "Mình dùng am với I. Chọn câu đúng.",
+      "audio": "Hi! I'm Dolphin.",
+      "choices": ["I'm Dolphin.", "I is Dolphin."],
+      "correct": "I'm Dolphin.",
+      "hint": "I + am → I'm."
+    },
+    {
+      "id": "word-card",
+      "kind": "choice",
+      "title": "Nghe và chọn từ",
+      "coach": "Nghe từ card, rồi chọn nghĩa đúng.",
+      "audio": "card",
+      "choices": ["Chiếc thẻ", "Chiếc cốc", "Cái bàn"],
+      "correct": "Chiếc thẻ",
+      "hint": "Card là chiếc thẻ bạn chọn để luyện tập."
+    },
+    {
+      "id": "word-orange",
+      "kind": "choice",
+      "title": "Màu trong tình huống",
+      "coach": "Nghe orange, rồi chọn màu đúng.",
+      "audio": "orange",
+      "choices": ["Màu xanh lá", "Màu cam"],
+      "correct": "Màu cam",
+      "hint": "Thẻ mẫu có màu cam: orange."
+    },
+    {
+      "id": "word-green",
+      "kind": "choice",
+      "title": "Chọn thẻ xanh lá",
+      "coach": "Nghe green, rồi chọn nghĩa.",
+      "audio": "green",
+      "choices": ["Màu cam", "Màu xanh lá"],
+      "correct": "Màu xanh lá",
+      "hint": "Green là màu xanh lá."
+    },
+    {
+      "id": "pronouns",
+      "kind": "choice",
+      "title": "He, she hoặc it",
+      "coach": "Dolphin là một con vật. Chọn đại từ phù hợp.",
+      "choices": ["He", "She", "It"],
+      "correct": "It",
+      "hint": "Trong bài này, dùng it khi nhắc tới cá heo Dolphin."
+    },
+    {
+      "id": "determiners",
+      "kind": "choice",
+      "title": "This và that",
+      "coach": "Chiếc thẻ gần bạn: chọn từ đúng.",
+      "choices": ["This card", "That card"],
+      "correct": "This card",
+      "hint": "This dùng cho vật ở gần; that dùng cho vật xa."
+    },
+    {
+      "id": "months",
+      "kind": "choice",
+      "title": "Hỏi và nói tháng sinh",
+      "coach": "Nếu sinh tháng Mười Một, câu nào phù hợp?",
+      "choices": ["I'm in November.", "I'm November.", "I am on November."],
+      "correct": "I'm in November.",
+      "hint": "Tháng sinh thường dùng mẫu: I'm in November."
+    },
+    {
+      "id": "grammar",
+      "kind": "choice",
+      "title": "Ghép câu về chiếc thẻ",
+      "coach": "Hoàn thành: My card ___ orange.",
+      "audio": "My card is orange.",
+      "choices": ["am", "is"],
+      "correct": "is",
+      "hint": "My card is orange. Chỗ trống cần is."
+    },
+    {
+      "id": "repeat",
+      "kind": "speech",
+      "title": "Nghe rồi nhắc lại",
+      "coach": "Nghe câu mẫu, rồi nói lại. Có thể gõ nếu micro chưa nhận ra.",
+      "audio": "My card is orange.",
+      "answers": ["My card is orange."],
+      "hint": "Nói từng cụm: My card / is orange."
+    },
+    {
+      "id": "ask-name",
+      "kind": "choice",
+      "title": "Hỏi số điện thoại",
+      "coach": "Bạn muốn biết tên người đối diện. Chọn câu hỏi phù hợp.",
+      "choices": ["What's your name?", "Where is the bus?", "How old is he?"],
+      "correct": "What's your name?",
+      "hint": "What's your name? dùng để hỏi tên."
+    },
+    {
+      "id": "intro",
+      "kind": "intro",
+      "title": "Tự giới thiệu",
+      "coach": "Nói tên gọi bạn đã lưu trong Hồ sơ, hoặc dùng tên khác cho lượt luyện này. Dùng I'm, I am hoặc My name is.",
+      "hint": "Hãy dùng một câu đủ nghĩa: I'm ..."
+    },
+    {
+      "id": "apply",
+      "kind": "apply",
+      "title": "Nói về thẻ của bạn",
+      "coach": "Nghe câu hỏi, rồi nói đầy đủ màu thẻ bạn đã chọn.",
+      "question": "What colour is your card?",
+      "hint": "Hãy nói màu đúng với chiếc thẻ bạn đã chọn."
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "Ôn không nhìn câu mẫu",
+      "coach": "Nghe câu hỏi, giới thiệu tên gọi của bạn mà không xem mẫu.",
+      "question": "What's your name?",
+      "hint": "I'm ... hoặc My name is ... rồi thêm tên gọi."
+    }
+  ],
+  "clips": {
+    "card": "8367cd66fdd136bba8ba23f8805bb050dd6289401c8ec3b0be44a3c233eef90d.wav",
+    "green": "ba4788b226aa8dc2e6dc74248bb9f618cfa8c959e0c26c147be48f6839a0b088.wav",
+    "Hi! I'm Dolphin.": "cd30d640076558f16d82ab761a31053dbefbb64c1db90c6f6095a535a8cec227.wav",
+    "It is green.": "b106e7395e7daa471bae34b3c2c9b992b992118ae611f0be29eba1e092b11eea.wav",
+    "It is orange.": "5b6d81cf502fe204fed9b09affc1f2120eb13eaa549b50f0409e4e7919cb3f71.wav",
+    "It's green.": "ad2652a94766dac26997504a12f4680506fea1cb1a29d9b34554a9deb2dbc464.wav",
+    "It's orange.": "ad892826a822c438515a51e32d23140bc501daf6451923181a26eb16947c9be5.wav",
+    "My card is green.": "d1992ec33d87927524562e6a917c6a25d91db778e0a44564c773f309094e4312.wav",
+    "My card is orange.": "efa6b6a11cf61119d17c51947b00e62cdaf24227814c6caa6f03e3e093de5f5c.wav",
+    "name": "82a3537ff0dbce7eec35d69edc3a189ee6f17d82f353a553f9aa96cb0be3ce89.wav",
+    "orange": "1b4c9133da73a711322404314402765ab0d23fd362a167d6f0c65bb215113d94.wav",
+    "What colour is your card?": "5f56da4fc76e79a71136be95841d6503858efd30309fa031e8ee579eae6a214f.wav",
+    "What's your name?": "56e8908ad76682304d68ca9cd055ca9d6b96ff2f8077d1041567dde66aed9724.wav"
+  }
+}
