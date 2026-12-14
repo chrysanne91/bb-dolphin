@@ -1,6 +1,6 @@
 package vn.bbdolphin.offline.ui.screens
 
-import androidx.activity.compose.BackHandler
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
@@ -25,52 +25,56 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.automirrored.rounded.ArrowForward
-import androidx.compose.material.icons.rounded.KeyboardArrowDown
-import androidx.compose.material.icons.rounded.Mic
+import androidx.compose.material.icons.rounded.ArrowDropDown
+import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import vn.bbdolphin.offline.R
 import vn.bbdolphin.offline.domain.CurriculumChapter
 import vn.bbdolphin.offline.domain.CurriculumTopic
 import vn.bbdolphin.offline.ui.components.AdaptiveCenteredColumn
 import vn.bbdolphin.offline.ui.theme.DolphinColors
+import kotlin.math.PI
+import kotlin.math.roundToInt
 import kotlin.math.sin
 
 @Composable
@@ -78,7 +82,7 @@ fun HomeRoadmapScreen(
     chapters: List<CurriculumChapter>,
     selectedChapterIndex: Int,
     completedSlugs: Set<String>,
-    streakDays: Int = 0,
+    streakDays: Int,
     translate: (String) -> String,
     onSelectChapter: (Int) -> Unit,
     onOpenTopic: (String) -> Unit,
@@ -87,1016 +91,592 @@ fun HomeRoadmapScreen(
     onOpenPilot: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val safeIndex = selectedChapterIndex.coerceIn(0, maxOf(0, chapters.size - 1))
-    val currentChapter = chapters.getOrNull(safeIndex)
-    val allTopics = remember(chapters) { chapters.flatMap { it.topics } }
-    val totalTopicsCount = allTopics.size.coerceAtLeast(1)
-    val totalDoneCount = remember(allTopics, completedSlugs) {
-        allTopics.count { completedSlugs.contains(it.slug) }
-    }
-    val nextActiveTopic = remember(currentChapter, completedSlugs) {
-        currentChapter?.topics?.firstOrNull { !completedSlugs.contains(it.slug) && it.entries.isNotEmpty() }
-            ?: currentChapter?.topics?.firstOrNull { it.entries.isNotEmpty() }
-    }
+    val safeIndex = if (chapters.isEmpty()) 0 else selectedChapterIndex.coerceIn(0, chapters.lastIndex)
+    val activeChapter = chapters.getOrNull(safeIndex)
+    val scrollState = rememberScrollState()
+    var viewportHeightPx by remember { mutableIntStateOf(0) }
+    var mapTopInColumnPx by remember { mutableFloatStateOf(0f) }
 
-    var chapterMenuOpen by remember { mutableStateOf(false) }
-    var openedIslandIndex by rememberSaveable { mutableStateOf<Int?>(null) }
-
-    val openedChapter = openedIslandIndex?.let { chapters.getOrNull(it) }
-    if (openedIslandIndex != null && openedChapter != null) {
-        BackHandler { openedIslandIndex = null }
-        IslandInteriorRoadmapView(
-            chapterIndex = openedIslandIndex!!,
-            chapter = openedChapter,
-            completedSlugs = completedSlugs,
-            onBack = { openedIslandIndex = null },
-            onOpenTopic = onOpenTopic,
-            modifier = modifier
-        )
-        return
-    }
-
-    Box(
+    Column(
         modifier = modifier
             .fillMaxSize()
-            .background(
-                Brush.verticalGradient(
-                    colors = listOf(
-                        DolphinColors.OceanVoyageTop,
-                        DolphinColors.OceanVoyageMid,
-                        DolphinColors.OceanVoyageBottom
-                    )
-                )
-            )
+            .background(MaterialTheme.colorScheme.background)
+            .onGloballyPositioned { coords ->
+                viewportHeightPx = coords.size.height
+            }
+            .verticalScroll(scrollState)
+            .padding(horizontal = 16.dp, vertical = 12.dp)
     ) {
-        // Subtle calm ocean wave arcs and sea sparkles across the canvas
-        OceanVoyageBackdrop(modifier = Modifier.fillMaxSize())
-
-        // Scrollable 6-Island Voyage Map
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .verticalScroll(rememberScrollState())
-        ) {
-            AdaptiveCenteredColumn {
-                Spacer(Modifier.height(104.dp))
+        AdaptiveCenteredColumn {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                CambridgeHeaderCard(
+                    translate = translate,
+                    onOpenPractice = onOpenPractice,
+                    onOpenPersonalSpeaking = onOpenPersonalSpeaking,
+                    onOpenPilot = onOpenPilot
+                )
 
                 if (chapters.isEmpty()) {
                     Surface(
-                        shape = RoundedCornerShape(18.dp),
-                        color = DolphinColors.VoyageCream,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 16.dp, vertical = 24.dp)
+                        shape = RoundedCornerShape(20.dp),
+                        color = MaterialTheme.colorScheme.surface,
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                        modifier = Modifier.fillMaxWidth()
                     ) {
                         Text(
                             text = translate("Chưa mở được giáo trình tiếng Anh."),
-                            modifier = Modifier.padding(18.dp),
                             style = MaterialTheme.typography.bodyLarge,
-                            color = DolphinColors.InkText
+                            color = MaterialTheme.colorScheme.onSurface,
+                            modifier = Modifier.padding(20.dp)
                         )
                     }
-                } else {
-                    IslandArchipelagoMap(
+                } else if (activeChapter != null) {
+                    ChapterDropdownSelector(
                         chapters = chapters,
-                        activeChapterIndex = safeIndex,
+                        selectedIndex = safeIndex,
+                        onSelectChapter = onSelectChapter
+                    )
+
+                    ChapterProgressCard(
+                        chapter = activeChapter,
+                        completedSlugs = completedSlugs
+                    )
+
+                    OceanRoadmapTrack(
+                        chapter = activeChapter,
                         completedSlugs = completedSlugs,
-                        onIslandClick = { idx ->
-                            onSelectChapter(idx)
-                            openedIslandIndex = idx
-                        }
+                        translate = translate,
+                        scrollOffsetPx = scrollState.value.toFloat(),
+                        mapTopInParentPx = mapTopInColumnPx,
+                        viewportHeightPx = viewportHeightPx.toFloat(),
+                        onMapPositioned = { topPx -> mapTopInColumnPx = topPx },
+                        onOpenTopic = onOpenTopic
                     )
                 }
 
-                // Clearance for the floating bottom bar and mascot
-                Spacer(Modifier.height(148.dp))
-            }
-        }
-
-        // Top Floating HUD (Left stage pill + Right streak/stars + quick practice buttons)
-        Box(
-            modifier = Modifier
-                .align(Alignment.TopCenter)
-                .fillMaxWidth()
-                .padding(horizontal = 14.dp, vertical = 10.dp)
-        ) {
-            AdaptiveCenteredColumn {
-                Row(
-                    verticalAlignment = Alignment.Top,
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    // Left Stage Selector Pill
-                    Box {
-                        Surface(
-                            shape = RoundedCornerShape(24.dp),
-                            color = DolphinColors.VoyageCream,
-                            border = BorderStroke(1.5.dp, DolphinColors.VoyageGoldBorder),
-                            shadowElevation = 4.dp,
-                            modifier = Modifier
-                                .defaultMinSize(minHeight = 48.dp)
-                                .clickable { chapterMenuOpen = true }
-                                .testTag("chapter_selector")
-                        ) {
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                modifier = Modifier.padding(start = 8.dp, end = 10.dp, top = 6.dp, bottom = 6.dp)
-                            ) {
-                                Image(
-                                    painter = painterResource(R.drawable.bb_dolphin_emblem),
-                                    contentDescription = "BB Dolphin",
-                                    contentScale = ContentScale.Crop,
-                                    modifier = Modifier
-                                        .size(30.dp)
-                                        .clip(CircleShape)
-                                )
-                                Spacer(Modifier.width(8.dp))
-                                Text(
-                                    text = "Cambridge",
-                                    style = MaterialTheme.typography.labelLarge,
-                                    fontWeight = FontWeight.Bold,
-                                    color = DolphinColors.InkText
-                                )
-                                Spacer(Modifier.width(6.dp))
-                                Surface(
-                                    shape = RoundedCornerShape(12.dp),
-                                    color = DolphinColors.VoyageCoral
-                                ) {
-                                    Text(
-                                        text = "$totalDoneCount/$totalTopicsCount",
-                                        style = MaterialTheme.typography.labelSmall,
-                                        fontWeight = FontWeight.Bold,
-                                        color = Color.White,
-                                        modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp)
-                                    )
-                                }
-                                Spacer(Modifier.width(4.dp))
-                                Icon(
-                                    imageVector = Icons.Rounded.KeyboardArrowDown,
-                                    contentDescription = "Chọn đảo",
-                                    tint = DolphinColors.InkText,
-                                    modifier = Modifier.size(18.dp)
-                                )
-                            }
-                        }
-
-                        DropdownMenu(
-                            expanded = chapterMenuOpen,
-                            onDismissRequest = { chapterMenuOpen = false }
-                        ) {
-                            chapters.forEachIndexed { idx, ch ->
-                                val done = ch.topics.count { completedSlugs.contains(it.slug) }
-                                DropdownMenuItem(
-                                    text = {
-                                        Text(
-                                            text = "Đảo ${idx + 1} · ${ch.title} ($done/${ch.topics.size})",
-                                            fontWeight = if (idx == safeIndex) FontWeight.Bold else FontWeight.Normal
-                                        )
-                                    },
-                                    onClick = {
-                                        chapterMenuOpen = false
-                                        onSelectChapter(idx)
-                                        openedIslandIndex = idx
-                                    }
-                                )
-                            }
-                            HorizontalDivider()
-                            DropdownMenuItem(
-                                text = { Text(translate("Luyện tập")) },
-                                onClick = {
-                                    chapterMenuOpen = false
-                                    onOpenPractice()
-                                }
-                            )
-                            DropdownMenuItem(
-                                text = { Text(translate("Nói")) },
-                                onClick = {
-                                    chapterMenuOpen = false
-                                    onOpenPersonalSpeaking()
-                                }
-                            )
-                            DropdownMenuItem(
-                                text = { Text("Bài mẫu A1") },
-                                onClick = {
-                                    chapterMenuOpen = false
-                                    onOpenPilot()
-                                }
-                            )
-                        }
-                    }
-
-                    // Right HUD: Streak + Stars + Quick circular tools
-                    Column(
-                        horizontalAlignment = Alignment.End,
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            HudStatPill(
-                                iconRes = R.drawable.ic_streak_flame,
-                                contentDescription = "Chuỗi ngày học",
-                                count = streakDays,
-                                testTag = "hud_streak_pill"
-                            )
-                            HudStatPill(
-                                iconRes = R.drawable.ic_reward_star,
-                                contentDescription = "Bài đã hoàn thành",
-                                count = completedSlugs.size,
-                                testTag = "hud_completed_pill"
-                            )
-                        }
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Surface(
-                                shape = CircleShape,
-                                color = DolphinColors.VoyageHudDark,
-                                border = BorderStroke(1.2.dp, Color.White.copy(alpha = 0.28f)),
-                                shadowElevation = 3.dp,
-                                modifier = Modifier
-                                    .size(48.dp)
-                                    .clickable(onClick = onOpenPersonalSpeaking)
-                                    .testTag("roadmap_quick_speak")
-                            ) {
-                                Box(contentAlignment = Alignment.Center) {
-                                    Icon(
-                                        imageVector = Icons.Rounded.Mic,
-                                        contentDescription = translate("Nói"),
-                                        tint = Color.White,
-                                        modifier = Modifier.size(22.dp)
-                                    )
-                                }
-                            }
-                            Surface(
-                                shape = CircleShape,
-                                color = DolphinColors.VoyageCream,
-                                border = BorderStroke(1.5.dp, DolphinColors.VoyageGoldBorder),
-                                shadowElevation = 3.dp,
-                                modifier = Modifier
-                                    .size(48.dp)
-                                    .clickable(onClick = onOpenPractice)
-                                    .testTag("roadmap_quick_practice")
-                            ) {
-                                Box(contentAlignment = Alignment.Center) {
-                                    Image(
-                                        painter = painterResource(R.drawable.mascot_dolphin_practice),
-                                        contentDescription = translate("Luyện tập"),
-                                        contentScale = ContentScale.Fit,
-                                        modifier = Modifier.size(30.dp)
-                                    )
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-
-        // Bottom Floating Mascot + "Vào học ngay" Bar
-        if (currentChapter != null) {
-            Box(
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .fillMaxWidth()
-                    .padding(horizontal = 14.dp, vertical = 10.dp)
-            ) {
-                AdaptiveCenteredColumn {
-                    Column(
-                        horizontalAlignment = Alignment.End,
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        // Floating Dolphin Mascot with "Xin chào" chip
-                        Column(
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            modifier = Modifier
-                                .padding(end = 4.dp, bottom = 6.dp)
-                                .defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
-                                .clip(RoundedCornerShape(16.dp))
-                                .clickable(onClick = onOpenPilot)
-                                .testTag("roadmap_quick_pilot")
-                        ) {
-                            Image(
-                                painter = painterResource(R.drawable.mascot_dolphin_graduate),
-                                contentDescription = "Mở bài mẫu chào hỏi A1",
-                                contentScale = ContentScale.Fit,
-                                modifier = Modifier.size(64.dp)
-                            )
-                            Surface(
-                                shape = RoundedCornerShape(10.dp),
-                                color = DolphinColors.VoyageGold,
-                                border = BorderStroke(1.dp, DolphinColors.VoyageGoldBorder),
-                                shadowElevation = 2.dp
-                            ) {
-                                Text(
-                                    text = "Xin chào",
-                                    style = MaterialTheme.typography.labelSmall,
-                                    fontWeight = FontWeight.Bold,
-                                    color = DolphinColors.InkText,
-                                    modifier = Modifier.padding(horizontal = 9.dp, vertical = 2.dp)
-                                )
-                            }
-                        }
-
-                        // Dark Sleek Bottom Action Bar
-                        Surface(
-                            shape = RoundedCornerShape(16.dp),
-                            color = DolphinColors.VoyageBarDark,
-                            border = BorderStroke(1.4.dp, DolphinColors.VoyageGoldBorder.copy(alpha = 0.85f)),
-                            shadowElevation = 6.dp,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .defaultMinSize(minHeight = 60.dp)
-                                .clickable {
-                                    if (nextActiveTopic != null) {
-                                        onOpenTopic(nextActiveTopic.slug)
-                                    } else {
-                                        openedIslandIndex = safeIndex
-                                    }
-                                }
-                                .testTag("roadmap_start_now_bar")
-                        ) {
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)
-                            ) {
-                                Surface(
-                                    shape = RoundedCornerShape(10.dp),
-                                    color = Color.White.copy(alpha = 0.1f),
-                                    modifier = Modifier.size(40.dp)
-                                ) {
-                                    Box(contentAlignment = Alignment.Center) {
-                                        Image(
-                                            painter = painterResource(R.drawable.img_sailboat_marker),
-                                            contentDescription = null,
-                                            contentScale = ContentScale.Fit,
-                                            modifier = Modifier.size(30.dp)
-                                        )
-                                    }
-                                }
-                                Spacer(Modifier.width(12.dp))
-                                Column(modifier = Modifier.weight(1f)) {
-                                    Text(
-                                        text = "Vào học ngay",
-                                        style = MaterialTheme.typography.titleSmall,
-                                        fontWeight = FontWeight.Bold,
-                                        color = DolphinColors.VoyageGold
-                                    )
-                                    val subLabel = nextActiveTopic?.let {
-                                        "Chặng ${safeIndex + 1} · ${it.title}"
-                                    } ?: "Chặng ${safeIndex + 1} · ${currentChapter.title}"
-                                    Text(
-                                        text = subLabel,
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = DolphinColors.VoyageCream,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis
-                                    )
-                                }
-                                Icon(
-                                    imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
-                                    contentDescription = "Bắt đầu học",
-                                    tint = DolphinColors.VoyageCream,
-                                    modifier = Modifier.size(22.dp)
-                                )
-                            }
-                        }
-                    }
-                }
+                Spacer(Modifier.height(8.dp))
             }
         }
     }
 }
 
 @Composable
-private fun HudStatPill(
-    iconRes: Int,
-    contentDescription: String,
-    count: Int,
-    testTag: String
+private fun CambridgeHeaderCard(
+    translate: (String) -> String,
+    onOpenPractice: () -> Unit,
+    onOpenPersonalSpeaking: () -> Unit,
+    onOpenPilot: () -> Unit
 ) {
     Surface(
-        shape = RoundedCornerShape(20.dp),
-        color = DolphinColors.VoyageHudDark,
-        border = BorderStroke(1.dp, Color.White.copy(alpha = 0.22f)),
-        shadowElevation = 3.dp,
-        modifier = Modifier
-            .defaultMinSize(minHeight = 40.dp)
+        shape = RoundedCornerShape(22.dp),
+        color = DolphinColors.OceanGlass,
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Column(
+            modifier = Modifier
+                .background(
+                    Brush.verticalGradient(
+                        colors = listOf(
+                            Color(0xFFF0F8FA),
+                            DolphinColors.OceanGlass
+                        )
+                    )
+                )
+                .padding(horizontal = 16.dp, vertical = 14.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(
+                    text = translate("Lộ trình Cambridge"),
+                    style = MaterialTheme.typography.headlineMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = DolphinColors.InkText,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f)
+                )
+                Spacer(Modifier.width(8.dp))
+                Image(
+                    painter = painterResource(R.drawable.mascot_dolphin_practice),
+                    contentDescription = "Cá heo BB Dolphin",
+                    contentScale = ContentScale.Fit,
+                    modifier = Modifier.size(52.dp)
+                )
+            }
+
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                HeaderActionButton(
+                    label = translate("Luyện tập"),
+                    filled = false,
+                    testTag = "open_practice_shortcut",
+                    onClick = onOpenPractice,
+                    modifier = Modifier.weight(1f)
+                )
+                HeaderActionButton(
+                    label = "Nói",
+                    filled = true,
+                    testTag = "open_speaking_shortcut",
+                    onClick = onOpenPersonalSpeaking,
+                    modifier = Modifier.weight(1f)
+                )
+                HeaderActionButton(
+                    label = "Bài mẫu",
+                    filled = false,
+                    testTag = "open_pilot_shortcut",
+                    onClick = onOpenPilot,
+                    modifier = Modifier.weight(1f)
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun HeaderActionButton(
+    label: String,
+    filled: Boolean,
+    testTag: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val containerColor = if (filled) DolphinColors.TealPrimary else Color(0xFFF4FBF8)
+    val textColor = if (filled) Color.White else DolphinColors.TealPrimary
+    Surface(
+        shape = RoundedCornerShape(14.dp),
+        color = containerColor,
+        shadowElevation = if (filled) 1.dp else 0.dp,
+        modifier = modifier
+            .defaultMinSize(minHeight = 48.dp)
+            .clip(RoundedCornerShape(14.dp))
+            .clickable(onClick = onClick)
             .testTag(testTag)
     ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier.padding(horizontal = 8.dp, vertical = 12.dp)
         ) {
-            Image(
-                painter = painterResource(iconRes),
-                contentDescription = contentDescription,
-                contentScale = ContentScale.Fit,
-                modifier = Modifier.size(20.dp)
-            )
-            Spacer(Modifier.width(5.dp))
             Text(
-                text = count.toString(),
+                text = label,
                 style = MaterialTheme.typography.labelLarge,
                 fontWeight = FontWeight.Bold,
-                color = Color.White
+                color = textColor,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
             )
         }
     }
 }
 
 @Composable
-private fun OceanVoyageBackdrop(modifier: Modifier = Modifier) {
-    Canvas(modifier = modifier) {
-        val w = size.width
-        val h = size.height
-        val waveColor = Color.White.copy(alpha = 0.11f)
-        val dotColor = Color.White.copy(alpha = 0.16f)
-
-        val rows = 10
-        val cols = 3
-        for (r in 0 until rows) {
-            val baseY = h * (0.08f + r * 0.095f)
-            for (c in 0 until cols) {
-                val shift = if (r % 2 == 0) 0.10f else 0.22f
-                val startX = w * (shift + c * 0.34f)
-                if (startX + 64f < w) {
-                    val path = Path().apply {
-                        moveTo(startX, baseY)
-                        quadraticTo(startX + 26f, baseY - 7f, startX + 54f, baseY)
-                    }
-                    drawPath(
-                        path = path,
-                        color = waveColor,
-                        style = Stroke(width = 2.dp.toPx(), cap = StrokeCap.Round)
-                    )
-                }
-            }
-            // Subtle ocean sparkle dots
-            val dotX = w * (((r * 37 + 19) % 88) / 100f + 0.06f)
-            drawCircle(
-                color = dotColor,
-                radius = 2.2.dp.toPx(),
-                center = Offset(dotX, baseY + 18f)
-            )
-        }
-    }
-}
-
-@Composable
-private fun IslandArchipelagoMap(
+private fun ChapterDropdownSelector(
     chapters: List<CurriculumChapter>,
-    activeChapterIndex: Int,
-    completedSlugs: Set<String>,
-    onIslandClick: (Int) -> Unit
+    selectedIndex: Int,
+    onSelectChapter: (Int) -> Unit
 ) {
-    val islandStepDp = 216.dp
-    val firstIslandTopDp = 82.dp
-    val islandWidth = 176.dp
-    val islandHeight = 148.dp
-    val totalHeight: Dp = firstIslandTopDp + (chapters.size * 216).dp + 16.dp
+    var expanded by remember { mutableStateOf(false) }
+    val selectedChapter = chapters[selectedIndex]
+
+    Box(modifier = Modifier.fillMaxWidth()) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
+            modifier = Modifier
+                .fillMaxWidth()
+                .defaultMinSize(minHeight = 48.dp)
+                .clip(RoundedCornerShape(12.dp))
+                .clickable { expanded = true }
+                .padding(horizontal = 8.dp, vertical = 10.dp)
+                .testTag("chapter_dropdown")
+        ) {
+            Text(
+                text = "${selectedChapter.title} (${selectedChapter.topics.size} bài)",
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Medium,
+                color = DolphinColors.InkText,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f)
+            )
+            Icon(
+                imageVector = Icons.Rounded.ArrowDropDown,
+                contentDescription = "Chọn chặng học",
+                tint = DolphinColors.MutedText
+            )
+        }
+
+        DropdownMenu(
+            expanded = expanded,
+            onDismissRequest = { expanded = false }
+        ) {
+            chapters.forEachIndexed { index, chapter ->
+                DropdownMenuItem(
+                    text = {
+                        Text(
+                            text = "${chapter.title} (${chapter.topics.size} bài)",
+                            fontWeight = if (index == selectedIndex) FontWeight.Bold else FontWeight.Normal,
+                            color = if (index == selectedIndex) DolphinColors.TealPrimary else DolphinColors.InkText
+                        )
+                    },
+                    onClick = {
+                        expanded = false
+                        onSelectChapter(index)
+                    }
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun ChapterProgressCard(
+    chapter: CurriculumChapter,
+    completedSlugs: Set<String>
+) {
+    val totalCount = chapter.topics.size
+    val doneCount = remember(chapter, completedSlugs) {
+        chapter.topics.count { it.entries.isNotEmpty() && completedSlugs.contains(it.slug) }
+    }
+    val percent = if (totalCount > 0) ((doneCount * 100f) / totalCount).roundToInt() else 0
+    val fraction = if (totalCount > 0) (doneCount.toFloat() / totalCount.toFloat()).coerceIn(0f, 1f) else 0f
+
+    Surface(
+        shape = RoundedCornerShape(20.dp),
+        color = DolphinColors.CardSurface,
+        border = BorderStroke(1.dp, DolphinColors.CardBorder),
+        shadowElevation = 1.dp,
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Column(
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Text(
+                text = "Tiến độ: $percent% · $doneCount / $totalCount bài",
+                style = MaterialTheme.typography.bodyLarge,
+                fontWeight = FontWeight.Bold,
+                color = DolphinColors.InkText
+            )
+            LinearProgressIndicator(
+                progress = { fraction },
+                color = DolphinColors.TealPrimary,
+                trackColor = Color(0xFFE2E8F0),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(6.dp)
+                    .clip(RoundedCornerShape(3.dp))
+            )
+        }
+    }
+}
+
+@Composable
+private fun OceanRoadmapTrack(
+    chapter: CurriculumChapter,
+    completedSlugs: Set<String>,
+    translate: (String) -> String,
+    scrollOffsetPx: Float,
+    mapTopInParentPx: Float,
+    viewportHeightPx: Float,
+    onMapPositioned: (Float) -> Unit,
+    onOpenTopic: (String) -> Unit
+) {
+    val activeSlug = remember(chapter, completedSlugs) {
+        chapter.topics.firstOrNull { it.entries.isNotEmpty() && !completedSlugs.contains(it.slug) }?.slug
+    }
+
+    val rowSpacing: Dp = 152.dp
+    val topPadding: Dp = 68.dp
+    val bottomPadding: Dp = 84.dp
+    val bubbleSize: Dp = 84.dp
+    val trackHeight: Dp = if (chapter.topics.isEmpty()) {
+        260.dp
+    } else {
+        topPadding + rowSpacing * (chapter.topics.size - 1) + bottomPadding
+    }
+
+    val density = LocalDensity.current
+    val trackHeightPx = with(density) { trackHeight.toPx() }
+    val bgHeightDp = if (viewportHeightPx > 0f) {
+        with(density) { viewportHeightPx.coerceAtMost(trackHeightPx).toDp() }
+    } else {
+        trackHeight
+    }
 
     BoxWithConstraints(
         modifier = Modifier
             .fillMaxWidth()
-            .height(totalHeight)
+            .height(trackHeight)
+            .onGloballyPositioned { coords ->
+                onMapPositioned(coords.positionInParent().y)
+            }
+            .clip(RoundedCornerShape(22.dp))
+            .background(DolphinColors.OceanVoyageMid)
     ) {
-        val density = LocalDensity.current
-        val widthPx = constraints.maxWidth.toFloat()
-        val stepPx = with(density) { islandStepDp.toPx() }
-        val firstCenterYPx = with(density) { (firstIslandTopDp + islandHeight / 2f).toPx() }
-        val maxBoxWidthDp = maxWidth
+        val widthPx = with(density) { maxWidth.toPx() }
+        val rowSpacingPx = with(density) { rowSpacing.toPx() }
+        val topPaddingPx = with(density) { topPadding.toPx() }
+        val bubbleSizePx = with(density) { bubbleSize.toPx() }
 
-        val centerRatios = remember(chapters.size) {
-            chapters.indices.map { idx ->
-                when (idx % 2) {
-                    0 -> 0.34f
-                    else -> 0.67f
-                }
-            }
-        }
+        val maxImageTravelPx = (trackHeightPx - with(density) { bgHeightDp.toPx() }).coerceAtLeast(0f)
+        val pinnedTranslationY = (scrollOffsetPx - mapTopInParentPx).coerceIn(0f, maxImageTravelPx)
 
-        val islandCenters = remember(chapters.size, widthPx, stepPx, firstCenterYPx) {
-            chapters.indices.map { idx ->
-                Offset(
-                    x = widthPx * centerRatios[idx],
-                    y = firstCenterYPx + idx * stepPx
-                )
-            }
-        }
-
-        // Dotted sea route & calm water halo behind islands
-        Canvas(modifier = Modifier.fillMaxSize()) {
-            if (islandCenters.size >= 2) {
-                val seaPath = Path().apply {
-                    moveTo(islandCenters[0].x, islandCenters[0].y + 18.dp.toPx())
-                    for (i in 0 until islandCenters.lastIndex) {
-                        val p0 = Offset(islandCenters[i].x, islandCenters[i].y + 22.dp.toPx())
-                        val p1 = Offset(islandCenters[i + 1].x, islandCenters[i + 1].y - 12.dp.toPx())
-                        val midY = (p0.y + p1.y) / 2f
-                        cubicTo(p0.x, midY, p1.x, midY, p1.x, p1.y)
-                    }
-                }
-                drawPath(
-                    path = seaPath,
-                    color = Color.White.copy(alpha = 0.56f),
-                    style = Stroke(
-                        width = 3.dp.toPx(),
-                        cap = StrokeCap.Round,
-                        pathEffect = PathEffect.dashPathEffect(floatArrayOf(12f, 20f), 0f)
-                    )
-                )
-            }
-
-            // Soft sunlit halo under the active island
-            islandCenters.getOrNull(activeChapterIndex)?.let { activeCenter ->
-                drawOval(
-                    color = DolphinColors.VoyageGold.copy(alpha = 0.16f),
-                    topLeft = Offset(activeCenter.x - 98.dp.toPx(), activeCenter.y + 8.dp.toPx()),
-                    size = Size(196.dp.toPx(), 74.dp.toPx())
-                )
-            }
-        }
-
-        chapters.forEachIndexed { idx, chapter ->
-            val centerX = maxBoxWidthDp * centerRatios[idx]
-            val islandTopY = firstIslandTopDp + (islandStepDp * idx)
-            val doneCount = chapter.topics.count { completedSlugs.contains(it.slug) }
-            val totalCount = chapter.topics.size
-            val isCompleted = totalCount > 0 && doneCount >= totalCount
-            val isActive = idx == activeChapterIndex
-            val isUpcoming = idx > activeChapterIndex && doneCount == 0
-            val isUnauthored = chapter.topics.all { it.entries.isEmpty() }
-
-            val nodeSlotWidth = 224.dp
-            val slotX = (centerX - nodeSlotWidth / 2)
-                .coerceIn(4.dp, (maxBoxWidthDp - nodeSlotWidth - 4.dp).coerceAtLeast(4.dp))
-
-            // Callout Bubble + Sailboat anchored above the active island
-            if (isActive) {
-                val calloutLabel = when {
-                    isCompleted -> "ÔN TẬP"
-                    doneCount > 0 -> "HỌC TIẾP"
-                    else -> "BẮT ĐẦU"
-                }
-                Column(
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    modifier = Modifier
-                        .width(nodeSlotWidth)
-                        .offset(x = slotX, y = islandTopY - 82.dp)
-                ) {
-                    StartCalloutBubble(text = calloutLabel)
-                    Spacer(Modifier.height(4.dp))
-                    Image(
-                        painter = painterResource(R.drawable.img_sailboat_marker),
-                        contentDescription = "Thuyền đang ở chặng ${idx + 1}",
-                        contentScale = ContentScale.Fit,
-                        modifier = Modifier.size(54.dp)
-                    )
-                }
-            }
-
-            // Island Card (Sprite + Status Badge + Label)
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = Modifier
-                    .width(nodeSlotWidth)
-                    .offset(x = slotX, y = islandTopY)
-                    .clip(RoundedCornerShape(22.dp))
-                    .clickable { onIslandClick(idx) }
-                    .padding(vertical = 4.dp)
-                    .testTag("roadmap_island_${idx + 1}")
-            ) {
-                Box(
-                    contentAlignment = Alignment.Center,
-                    modifier = Modifier.size(width = islandWidth, height = islandHeight)
-                ) {
-                    // Drifting clouds over upcoming islands
-                    if (isUpcoming) {
-                        Canvas(
-                            modifier = Modifier
-                                .size(width = 72.dp, height = 34.dp)
-                                .align(Alignment.TopEnd)
-                                .offset(x = (-6).dp, y = 14.dp)
-                        ) {
-                            drawPuffyCloud()
-                        }
-                    }
-
-                    Image(
-                        painter = painterResource(
-                            if (isUpcoming && !isActive) R.drawable.img_island_upcoming
-                            else R.drawable.img_island_active
-                        ),
-                        contentDescription = "Đảo ${idx + 1}: ${chapter.title}",
-                        contentScale = ContentScale.Fit,
-                        modifier = Modifier.fillMaxSize()
-                    )
-
-                    // Status badge on island shoulder
-                    when {
-                        isCompleted -> {
-                            Image(
-                                painter = painterResource(R.drawable.ic_reward_star),
-                                contentDescription = "Đã hoàn thành chặng",
-                                contentScale = ContentScale.Fit,
-                                modifier = Modifier
-                                    .size(34.dp)
-                                    .align(Alignment.TopStart)
-                                    .offset(x = 12.dp, y = 12.dp)
-                            )
-                        }
-                        isUnauthored -> {
-                            Surface(
-                                shape = CircleShape,
-                                color = DolphinColors.VoyageHudDark,
-                                modifier = Modifier
-                                    .size(34.dp)
-                                    .align(Alignment.TopStart)
-                                    .offset(x = 12.dp, y = 12.dp)
-                            ) {
-                                Box(contentAlignment = Alignment.Center) {
-                                    Image(
-                                        painter = painterResource(R.drawable.ic_lock_badge),
-                                        contentDescription = "Sắp mở",
-                                        contentScale = ContentScale.Fit,
-                                        modifier = Modifier.size(18.dp)
-                                    )
-                                }
-                            }
-                        }
-                        !isActive -> {
-                            Surface(
-                                shape = CircleShape,
-                                color = DolphinColors.VoyageHudDark,
-                                border = BorderStroke(1.dp, Color.White.copy(alpha = 0.25f)),
-                                modifier = Modifier
-                                    .size(30.dp)
-                                    .align(Alignment.TopStart)
-                                    .offset(x = 14.dp, y = 14.dp)
-                            ) {
-                                Box(contentAlignment = Alignment.Center) {
-                                    Text(
-                                        text = "${idx + 1}",
-                                        style = MaterialTheme.typography.labelMedium,
-                                        fontWeight = FontWeight.Bold,
-                                        color = Color.White
-                                    )
-                                }
-                            }
-                        }
-                    }
-                }
-
-                Spacer(Modifier.height(2.dp))
-                Text(
-                    text = "Chặng ${idx + 1} · ${chapter.title}",
-                    style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.Bold,
-                    color = if (isActive || isCompleted) DolphinColors.VoyageCream else DolphinColors.VoyageLabelMuted,
-                    textAlign = TextAlign.Center,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
-                )
-                Text(
-                    text = "$doneCount/$totalCount bài",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = Color.White.copy(alpha = if (isActive) 0.92f else 0.72f),
-                    textAlign = TextAlign.Center
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun StartCalloutBubble(text: String) {
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Surface(
-            shape = RoundedCornerShape(14.dp),
-            color = DolphinColors.VoyageGold,
-            border = BorderStroke(1.5.dp, Color.White.copy(alpha = 0.7f)),
-            shadowElevation = 4.dp
-        ) {
-            Text(
-                text = text,
-                style = MaterialTheme.typography.labelLarge,
-                fontWeight = FontWeight.ExtraBold,
-                color = DolphinColors.InkText,
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp)
-            )
-        }
-        Canvas(modifier = Modifier.size(width = 16.dp, height = 8.dp)) {
-            val pointer = Path().apply {
-                moveTo(0f, 0f)
-                lineTo(size.width, 0f)
-                lineTo(size.width / 2f, size.height)
-                close()
-            }
-            drawPath(path = pointer, color = DolphinColors.VoyageGold)
-        }
-    }
-}
-
-private fun DrawScope.drawPuffyCloud() {
-    val cloudColor = Color.White.copy(alpha = 0.72f)
-    drawRoundRect(
-        color = cloudColor,
-        topLeft = Offset(size.width * 0.12f, size.height * 0.42f),
-        size = Size(size.width * 0.76f, size.height * 0.48f),
-        cornerRadius = CornerRadius(24f, 24f)
-    )
-    drawCircle(
-        color = cloudColor,
-        radius = size.height * 0.34f,
-        center = Offset(size.width * 0.38f, size.height * 0.45f)
-    )
-    drawCircle(
-        color = cloudColor,
-        radius = size.height * 0.28f,
-        center = Offset(size.width * 0.63f, size.height * 0.48f)
-    )
-}
-
-@Composable
-private fun IslandInteriorRoadmapView(
-    chapterIndex: Int,
-    chapter: CurriculumChapter,
-    completedSlugs: Set<String>,
-    onBack: () -> Unit,
-    onOpenTopic: (String) -> Unit,
-    modifier: Modifier = Modifier
-) {
-    val doneCount = chapter.topics.count { completedSlugs.contains(it.slug) }
-    val total = chapter.topics.size.coerceAtLeast(1)
-    val percent = doneCount * 100 / total
-    val nextTodoIndex = chapter.topics.indexOfFirst { !completedSlugs.contains(it.slug) }
-        .let { if (it < 0) 0 else it }
-
-    Box(modifier = modifier.fillMaxSize()) {
+        // Anchor the ocean illustration to the visible viewport while scrolling long chapters
         Image(
             painter = painterResource(R.drawable.ocean_map),
             contentDescription = null,
             contentScale = ContentScale.Crop,
-            modifier = Modifier.fillMaxSize()
-        )
-        Box(
             modifier = Modifier
-                .fillMaxSize()
-                .background(DolphinColors.TealDark.copy(alpha = 0.14f))
+                .fillMaxWidth()
+                .height(bgHeightDp)
+                .graphicsLayer { translationY = pinnedTranslationY }
         )
 
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 14.dp, vertical = 12.dp)
-        ) {
-            AdaptiveCenteredColumn {
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    // Island Header with Back Button
-                    Surface(
-                        shape = RoundedCornerShape(20.dp),
-                        color = DolphinColors.OceanGlass.copy(alpha = 0.94f),
-                        border = BorderStroke(1.dp, Color.White.copy(alpha = 0.7f)),
-                        shadowElevation = 2.dp,
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 10.dp)
-                        ) {
-                            IconButton(
-                                onClick = onBack,
-                                modifier = Modifier
-                                    .size(48.dp)
-                                    .testTag("island_back_button")
-                            ) {
-                                Icon(
-                                    imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                                    contentDescription = "Quay lại bản đồ đảo",
-                                    tint = DolphinColors.TealDark
-                                )
-                            }
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    text = "Chặng ${chapterIndex + 1} · ${chapter.title}",
-                                    style = MaterialTheme.typography.titleMedium,
-                                    fontWeight = FontWeight.Bold,
-                                    color = DolphinColors.TealDark,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
-                                )
-                                Text(
-                                    text = "${chapter.topics.size} bài học trên đảo",
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = DolphinColors.MutedText
-                                )
-                            }
-                            Image(
-                                painter = painterResource(R.drawable.img_island_active),
-                                contentDescription = null,
-                                contentScale = ContentScale.Fit,
-                                modifier = Modifier
-                                    .size(52.dp)
-                                    .padding(end = 4.dp)
-                            )
-                        }
-                    }
-
-                    // Chapter Progress Card
-                    Surface(
-                        shape = RoundedCornerShape(16.dp),
-                        color = Color.White.copy(alpha = 0.94f),
-                        border = BorderStroke(1.dp, DolphinColors.CardBorder),
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Column(modifier = Modifier.padding(12.dp)) {
-                            Text(
-                                text = "Tiến độ: $percent%  ·  $doneCount / ${chapter.topics.size} bài",
-                                style = MaterialTheme.typography.bodyMedium,
-                                fontWeight = FontWeight.Bold,
-                                color = DolphinColors.TealDark
-                            )
-                            Spacer(Modifier.height(6.dp))
-                            LinearProgressIndicator(
-                                progress = { doneCount.toFloat() / total.toFloat() },
-                                color = DolphinColors.TealBright,
-                                trackColor = DolphinColors.SoftSurface,
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .height(8.dp)
-                                    .clip(RoundedCornerShape(6.dp))
-                            )
-                        }
-                    }
-
-                    // Old Winding S-Curve Sandy Icon-Only Roadmap
-                    IslandWindingTopicPath(
-                        topics = chapter.topics,
-                        completedSlugs = completedSlugs,
-                        currentTopicIndex = nextTodoIndex,
-                        onOpenTopic = onOpenTopic
-                    )
-                }
-            }
-            Spacer(Modifier.height(24.dp))
-        }
-    }
-}
-
-@Composable
-private fun IslandWindingTopicPath(
-    topics: List<CurriculumTopic>,
-    completedSlugs: Set<String>,
-    currentTopicIndex: Int,
-    onOpenTopic: (String) -> Unit
-) {
-    val nodeStep = 116.dp
-    val topAllowance = 44.dp
-    val bubbleOuterSize = 88.dp
-    val halfBubble = bubbleOuterSize / 2
-    val totalHeight: Dp = topAllowance + (topics.size * 116).dp + 24.dp
-
-    BoxWithConstraints(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(totalHeight)
-            .padding(top = 8.dp)
-    ) {
-        val density = LocalDensity.current
-        val widthPx = constraints.maxWidth.toFloat()
-        val nodeStepPx = with(density) { nodeStep.toPx() }
-        val topCenterYPx = with(density) { (topAllowance + halfBubble).toPx() }
-        val centerOffsets = remember(topics.size, widthPx, nodeStepPx, topCenterYPx) {
-            topics.indices.map { i ->
-                val t = i * 1.15 + 0.5
-                val xRatio = 0.5f + 0.24f * sin(t).toFloat()
+        val centerX = widthPx / 2f
+        val waveAmplitude = (widthPx * 0.24f).coerceAtMost(with(density) { 105.dp.toPx() })
+        val nodeCenters = remember(chapter.topics.size, centerX, topPaddingPx, rowSpacingPx) {
+            chapter.topics.indices.map { index ->
                 Offset(
-                    x = widthPx * xRatio,
-                    y = topCenterYPx + i * nodeStepPx
+                    x = centerX,
+                    y = topPaddingPx + index * rowSpacingPx
                 )
             }
         }
 
-        // Sandy S-Curve Path
+        // Smooth S-curve sand path weaving left and right through each centered node
         Canvas(modifier = Modifier.fillMaxSize()) {
-            if (centerOffsets.size >= 2) {
+            if (nodeCenters.size >= 2) {
+                val startY = nodeCenters.first().y
+                val endY = nodeCenters.last().y
                 val path = Path().apply {
-                    moveTo(centerOffsets[0].x, centerOffsets[0].y)
-                    for (i in 0 until centerOffsets.lastIndex) {
-                        val p0 = centerOffsets[i]
-                        val p1 = centerOffsets[i + 1]
-                        val midY = (p0.y + p1.y) / 2f
-                        cubicTo(p0.x, midY, p1.x, midY, p1.x, p1.y)
+                    moveTo(centerX, startY)
+                    val totalSpan = endY - startY
+                    val steps = (chapter.topics.size - 1) * 24
+                    for (step in 1..steps) {
+                        val t = step.toFloat() / steps.toFloat()
+                        val y = startY + t * totalSpan
+                        val phase = (y - startY) / rowSpacingPx
+                        val x = centerX - waveAmplitude * sin(PI.toFloat() * phase)
+                        lineTo(x, y)
                     }
                 }
                 drawPath(
                     path = path,
-                    color = DolphinColors.SandBorder.copy(alpha = 0.85f),
-                    style = Stroke(width = 34.dp.toPx(), cap = StrokeCap.Round)
-                )
-                drawPath(
-                    path = path,
-                    color = DolphinColors.SandPath,
-                    style = Stroke(width = 28.dp.toPx(), cap = StrokeCap.Round)
-                )
-                drawPath(
-                    path = path,
-                    color = Color.White.copy(alpha = 0.7f),
+                    color = Color(0x78F4EBD0),
                     style = Stroke(
-                        width = 3.dp.toPx(),
+                        width = 28.dp.toPx(),
                         cap = StrokeCap.Round,
-                        pathEffect = PathEffect.dashPathEffect(floatArrayOf(18f, 18f), 0f)
+                        join = StrokeJoin.Round
+                    )
+                )
+                drawPath(
+                    path = path,
+                    color = Color.White.copy(alpha = 0.50f),
+                    style = Stroke(
+                        width = 2.5.dp.toPx(),
+                        cap = StrokeCap.Round,
+                        pathEffect = PathEffect.dashPathEffect(floatArrayOf(12f, 12f), 0f)
                     )
                 )
             }
         }
 
-        topics.forEachIndexed { index, topic ->
-            val t = index * 1.15 + 0.5
-            val xRatio = 0.5f + 0.24f * sin(t).toFloat()
-            val centerX = maxWidth * xRatio
-            val centerY = topAllowance + halfBubble + (index * 116).dp
-            val done = completedSlugs.contains(topic.slug)
-            val isCurrent = index == currentTopicIndex
-            val available = topic.entries.isNotEmpty()
+        chapter.topics.forEachIndexed { index, topic ->
+            val center = nodeCenters[index]
+            val isPlayable = topic.entries.isNotEmpty()
+            val isCompleted = isPlayable && completedSlugs.contains(topic.slug)
+            val isCurrent = isPlayable && topic.slug == activeSlug
+            val nodeDrawSize = if (isCurrent) 94.dp else bubbleSize
+            val nodeDrawSizePx = with(density) { nodeDrawSize.toPx() }
 
-            if (isCurrent) {
-                val badgeWidth = 152.dp
+            // Centered node bubble + status pill underneath
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier
+                    .offset {
+                        IntOffset(
+                            x = 0,
+                            y = (center.y - nodeDrawSizePx / 2f).roundToInt()
+                        )
+                    }
+                    .fillMaxWidth()
+            ) {
                 Box(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier
-                        .width(badgeWidth)
-                        .offset(
-                            x = (centerX - badgeWidth / 2).coerceIn(0.dp, (maxWidth - badgeWidth).coerceAtLeast(0.dp)),
-                            y = centerY - halfBubble - 34.dp
-                        )
+                        .size(nodeDrawSize)
+                        .semantics { contentDescription = topic.title }
+                        .clip(CircleShape)
+                        .clickable { onOpenTopic(topic.slug) }
+                        .testTag("topic_bubble_${topic.slug}")
                 ) {
-                    Surface(
-                        shape = RoundedCornerShape(14.dp),
-                        color = Color.White.copy(alpha = 0.95f),
-                        shadowElevation = 3.dp
-                    ) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                    if (isCurrent) {
+                        Surface(
+                            shape = CircleShape,
+                            color = DolphinColors.VoyageGold.copy(alpha = 0.32f),
+                            border = BorderStroke(3.dp, DolphinColors.VoyageCream),
+                            modifier = Modifier.size(76.dp)
                         ) {
-                            Image(
-                                painter = painterResource(R.drawable.mascot_dolphin_path),
-                                contentDescription = null,
-                                contentScale = ContentScale.Fit,
-                                modifier = Modifier.size(width = 28.dp, height = 18.dp)
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .background(
+                                        Brush.radialGradient(
+                                            colors = listOf(
+                                                Color(0xFFFFEE9C),
+                                                DolphinColors.VoyageGold
+                                            )
+                                        )
+                                    )
                             )
-                            Spacer(Modifier.width(4.dp))
-                            Text(
-                                text = "Học tiếp nhé!",
-                                style = MaterialTheme.typography.labelMedium,
-                                color = DolphinColors.TealDark,
-                                fontWeight = FontWeight.Bold
-                            )
+                        }
+                        Image(
+                            painter = painterResource(R.drawable.mascot_dolphin_practice),
+                            contentDescription = topic.title,
+                            contentScale = ContentScale.Fit,
+                            modifier = Modifier.size(nodeDrawSize)
+                        )
+                    } else if (!isPlayable) {
+                        Image(
+                            painter = painterResource(R.drawable.roadmap_node_locked),
+                            contentDescription = topic.title,
+                            contentScale = ContentScale.Fit,
+                            modifier = Modifier
+                                .size(nodeDrawSize)
+                                .alpha(0.94f)
+                        )
+                    } else if (topic.icon == "book") {
+                        Surface(
+                            shape = CircleShape,
+                            color = Color(0xFFF0F8FF),
+                            border = BorderStroke(3.dp, Color(0xFFFDF2DA)),
+                            shadowElevation = 2.dp,
+                            modifier = Modifier.size(nodeDrawSize - 6.dp)
+                        ) {
+                            Box(contentAlignment = Alignment.Center) {
+                                Image(
+                                    painter = painterResource(R.drawable.roadmap_node_book),
+                                    contentDescription = topic.title,
+                                    contentScale = ContentScale.Fit,
+                                    modifier = Modifier.size(nodeDrawSize * 0.62f)
+                                )
+                            }
+                        }
+                    } else if (topic.icon == "play" || topic.icon == "dolphin") {
+                        Surface(
+                            shape = CircleShape,
+                            color = Color(0xFF1D9BF0),
+                            border = BorderStroke(3.dp, Color(0xFFFDF2DA)),
+                            shadowElevation = 2.dp,
+                            modifier = Modifier.size(nodeDrawSize - 6.dp)
+                        ) {
+                            Box(
+                                contentAlignment = Alignment.Center,
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .background(
+                                        Brush.verticalGradient(
+                                            colors = listOf(Color(0xFF3CB8FF), Color(0xFF0A7AD1))
+                                        )
+                                    )
+                            ) {
+                                Image(
+                                    painter = painterResource(R.drawable.roadmap_play),
+                                    contentDescription = topic.title,
+                                    contentScale = ContentScale.Fit,
+                                    modifier = Modifier.size(nodeDrawSize * 0.78f)
+                                )
+                            }
+                        }
+                    } else {
+                        Image(
+                            painter = painterResource(topicNodeRes(topic.icon)),
+                            contentDescription = topic.title,
+                            contentScale = ContentScale.Fit,
+                            modifier = Modifier.size(nodeDrawSize)
+                        )
+                    }
+
+                    if (isCompleted) {
+                        Surface(
+                            shape = CircleShape,
+                            color = Color(0xFF1E9E63),
+                            border = BorderStroke(2.dp, Color.White),
+                            modifier = Modifier
+                                .align(Alignment.TopEnd)
+                                .padding(2.dp)
+                                .size(24.dp)
+                        ) {
+                            Box(contentAlignment = Alignment.Center) {
+                                Icon(
+                                    imageVector = Icons.Rounded.Check,
+                                    contentDescription = "Đã hoàn thành",
+                                    tint = Color.White,
+                                    modifier = Modifier.size(15.dp)
+                                )
+                            }
                         }
                     }
                 }
+
+                Spacer(Modifier.height(4.dp))
+
+                val statusLabel = when {
+                    !isPlayable -> translate("Chưa có bài luyện")
+                    isCompleted -> "Đã hoàn thành"
+                    isCurrent -> "Học tiếp"
+                    else -> "Mở bài"
+                }
+
+                Surface(
+                    shape = RoundedCornerShape(50),
+                    color = Color.White.copy(alpha = 0.96f),
+                    shadowElevation = 2.dp,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(50))
+                        .clickable { onOpenTopic(topic.slug) }
+                ) {
+                    Text(
+                        text = statusLabel,
+                        style = MaterialTheme.typography.labelMedium.copy(fontSize = 12.sp),
+                        fontWeight = FontWeight.Bold,
+                        color = when {
+                            !isPlayable -> DolphinColors.MutedText
+                            isCompleted || isCurrent -> DolphinColors.TealDark
+                            else -> DolphinColors.InkText
+                        },
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
+                    )
+                }
             }
 
-            Box(
-                contentAlignment = Alignment.Center,
-                modifier = Modifier
-                    .size(bubbleOuterSize)
-                    .offset(x = centerX - halfBubble, y = centerY - halfBubble)
-            ) {
-                if (isCurrent) {
-                    Box(
-                        modifier = Modifier
-                            .size(bubbleOuterSize)
-                            .background(DolphinColors.AmberGold.copy(alpha = 0.28f), CircleShape)
-                    )
-                }
-                Box(
-                    contentAlignment = Alignment.Center,
+            // Floating callout pill to the right of the current active node
+            if (isCurrent) {
+                Surface(
+                    shape = RoundedCornerShape(50),
+                    color = Color.White.copy(alpha = 0.96f),
+                    shadowElevation = 3.dp,
                     modifier = Modifier
-                        .size(80.dp)
-                        .clip(CircleShape)
-                        .clickable(enabled = available) { onOpenTopic(topic.slug) }
-                        .testTag("roadmap_topic_${topic.slug}")
+                        .align(Alignment.TopEnd)
+                        .offset {
+                            IntOffset(
+                                x = with(density) { (-14).dp.roundToPx() },
+                                y = (center.y - with(density) { 14.dp.toPx() }).roundToInt()
+                            )
+                        }
+                        .clickable { onOpenTopic(topic.slug) }
                 ) {
-                    val iconRes = if (!available) {
-                        R.drawable.roadmap_node_locked
-                    } else {
-                        topicIconRes(topic.icon, done)
-                    }
-                    Image(
-                        painter = painterResource(iconRes),
-                        contentDescription = if (available) topic.title else "${topic.title} (Chưa có bài luyện)",
-                        contentScale = ContentScale.Fit,
-                        modifier = Modifier.size(76.dp)
-                    )
-                }
-                if (done) {
-                    Image(
-                        painter = painterResource(R.drawable.ic_reward_star),
-                        contentDescription = "Đã hoàn thành",
-                        contentScale = ContentScale.Fit,
-                        modifier = Modifier
-                            .size(28.dp)
-                            .align(Alignment.BottomEnd)
+                    Text(
+                        text = "Học tiếp nhé!",
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = DolphinColors.TealDark,
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
                     )
                 }
             }
@@ -1104,14 +684,16 @@ private fun IslandWindingTopicPath(
     }
 }
 
-private fun topicIconRes(name: String, done: Boolean): Int = when (name) {
-    "book" -> R.drawable.roadmap_node_book
-    "checklist" -> R.drawable.roadmap_node_checklist
-    "chest" -> if (done) R.drawable.roadmap_node_chest_open else R.drawable.roadmap_node_chest
-    "gift" -> R.drawable.roadmap_node_gift
-    "open_book" -> R.drawable.roadmap_node_open_book
+@DrawableRes
+private fun topicNodeRes(icon: String): Int = when (icon) {
+    "dolphin" -> R.drawable.roadmap_node_play
     "pearl" -> R.drawable.roadmap_node_pearl
+    "chest" -> R.drawable.roadmap_node_chest
+    "book" -> R.drawable.roadmap_node_book
+    "gift" -> R.drawable.roadmap_node_gift
     "play" -> R.drawable.roadmap_node_play
+    "checklist" -> R.drawable.roadmap_node_checklist
+    "open_book" -> R.drawable.roadmap_node_open_book
     "trophy" -> R.drawable.roadmap_node_trophy
-    else -> R.drawable.mascot_dolphin_graduate
+    else -> R.drawable.roadmap_node_play
 }
