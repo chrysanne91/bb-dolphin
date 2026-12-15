@@ -31,3 +31,12 @@ data class GuidedLessonRoute(val slug: String)
 
 @Serializable
 data object PilotLessonRoute
+
+@Serializable
+data class AiCoachRoute(val initialTab: Int = 0)
+
+@Serializable
+data object VocabularyRoute
+
+@Serializable
+data class TerminalDrillRoute(val weakOnly: Boolean = false)

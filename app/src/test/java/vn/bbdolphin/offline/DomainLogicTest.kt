@@ -6,11 +6,15 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import vn.bbdolphin.offline.domain.BookParser
 import vn.bbdolphin.offline.domain.DailyStudyGoal
+import vn.bbdolphin.offline.domain.LearningHelpers
 import vn.bbdolphin.offline.domain.PilotState
 import vn.bbdolphin.offline.domain.PilotStep
 import vn.bbdolphin.offline.domain.SpeechMatcher
+import vn.bbdolphin.offline.domain.SrsReviewRating
 import vn.bbdolphin.offline.domain.StudyLanguage
 import vn.bbdolphin.offline.domain.StudySchedule
+import vn.bbdolphin.offline.domain.VocabCard
+import vn.bbdolphin.offline.domain.WeakPromptStat
 
 class DomainLogicTest {
 
@@ -94,5 +98,33 @@ class DomainLogicTest {
         val items = StudyLanguage.JA.parse("こんにちは。元気ですか？はい、元気です！")
         assertEquals(3, items.size)
         assertEquals("こんにちは。", items[0].text)
+    }
+
+    @Test
+    fun `srs scheduling updates box level due time and priority score`() {
+        val now = 1_700_000_000_000L
+        val base = VocabCard(word = "ocean", meaning = "đại dương")
+
+        val mastered1 = LearningHelpers.nextSrsState(base, SrsReviewRating.MASTERED, now)
+        assertEquals(1, mastered1.boxLevel)
+        assertEquals(1, mastered1.correctCount)
+        assertEquals(now + 86_400_000L, mastered1.dueAtMillis)
+        assertFalse(mastered1.isDue(now + 1000L))
+
+        val forgot = LearningHelpers.nextSrsState(mastered1, SrsReviewRating.FORGOT, now)
+        assertEquals(0, forgot.boxLevel)
+        assertEquals(1, forgot.wrongCount)
+        assertTrue(forgot.priorityScore(now + 1_000_000L) > mastered1.priorityScore(now + 1_000_000L))
+    }
+
+    @Test
+    fun `word tiles tokenization and weak prompt ranking work deterministically`() {
+        val tokens = LearningHelpers.tokenizeForTiles("Hello,   my name is   Mai.")
+        assertEquals(listOf("Hello,", "my", "name", "is", "Mai."), tokens)
+        assertEquals("Hello, my name is Mai.", LearningHelpers.normalizeTilesAnswer(tokens))
+
+        val highWeak = WeakPromptStat("prompt 1", "target 1", "Unit 1", 3, 3, 40, 100L)
+        val lowWeak = WeakPromptStat("prompt 2", "target 2", "Unit 2", 2, 1, 75, 200L)
+        assertTrue(highWeak.priorityScore() > lowWeak.priorityScore())
     }
 }

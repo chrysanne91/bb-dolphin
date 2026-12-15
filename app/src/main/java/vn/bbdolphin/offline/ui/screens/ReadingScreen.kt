@@ -53,12 +53,14 @@ fun ReadingScreen(
     entries: List<ReadingEntry>,
     voiceName: String,
     audioCoach: AudioCoach,
+    onSaveWord: (String, String, String) -> Unit = { _, _, _ -> },
     onBack: () -> Unit
 ) {
     var selectedTabSpeech by remember { mutableStateOf(false) }
     var activeEntry by remember { mutableStateOf<ReadingEntry?>(null) }
     var showVietnamese by remember { mutableStateOf(true) }
-    var glossaryPopup by remember { mutableStateOf<Pair<String, String>?>(null) }
+    var glossaryPopup by remember { mutableStateOf<Triple<String, String, String>?>(null) }
+    var savedFeedback by remember { mutableStateOf(false) }
     var activeLineIdx by remember { mutableStateOf(-1) }
 
     DisposableEffect(Unit) {
@@ -197,7 +199,10 @@ fun ReadingScreen(
                                                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
                                                 modifier = Modifier
                                                     .defaultMinSize(minHeight = 36.dp)
-                                                    .clickable { glossaryPopup = phrase to meaning }
+                                                    .clickable {
+                                                        savedFeedback = false
+                                                        glossaryPopup = Triple(phrase, meaning, line.english)
+                                                    }
                                             ) {
                                                 Text(
                                                     text = phrase,
@@ -234,11 +239,25 @@ fun ReadingScreen(
         }
     }
 
-    glossaryPopup?.let { (phrase, meaning) ->
+    glossaryPopup?.let { (phrase, meaning, exampleLine) ->
         AlertDialog(
             onDismissRequest = { glossaryPopup = null },
             title = { Text(phrase, color = MaterialTheme.colorScheme.primary) },
-            text = { Text(meaning, style = MaterialTheme.typography.bodyLarge) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(meaning, style = MaterialTheme.typography.bodyLarge)
+                    TextButton(
+                        enabled = !savedFeedback,
+                        onClick = {
+                            onSaveWord(phrase, meaning, exampleLine)
+                            savedFeedback = true
+                        },
+                        modifier = Modifier.testTag("reading_save_vocab")
+                    ) {
+                        Text(if (savedFeedback) "✓ Đã lưu vào Kho từ" else "💾 Lưu vào Kho từ vựng")
+                    }
+                }
+            },
             confirmButton = {
                 TextButton(onClick = {
                     audioCoach.speakOrPlayBundled(phrase, StudyLanguage.EN, voiceName, 0.9f)

@@ -35,10 +35,13 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import kotlinx.coroutines.launch
+import vn.bbdolphin.offline.data.configureAppCheck
 import vn.bbdolphin.offline.domain.SpeedOption
+import vn.bbdolphin.offline.domain.StudyLanguage
 import vn.bbdolphin.offline.ui.AppViewModel
 import vn.bbdolphin.offline.ui.components.DolphinBottomBar
 import vn.bbdolphin.offline.ui.components.MainTab
+import vn.bbdolphin.offline.ui.navigation.AiCoachRoute
 import vn.bbdolphin.offline.ui.navigation.GuidedLessonRoute
 import vn.bbdolphin.offline.ui.navigation.HomeRoute
 import vn.bbdolphin.offline.ui.navigation.ListeningRoute
@@ -49,6 +52,9 @@ import vn.bbdolphin.offline.ui.navigation.ProfileRoute
 import vn.bbdolphin.offline.ui.navigation.ProgressRoute
 import vn.bbdolphin.offline.ui.navigation.ReadingRoute
 import vn.bbdolphin.offline.ui.navigation.StudyGameRoute
+import vn.bbdolphin.offline.ui.navigation.TerminalDrillRoute
+import vn.bbdolphin.offline.ui.navigation.VocabularyRoute
+import vn.bbdolphin.offline.ui.screens.AiCoachScreen
 import vn.bbdolphin.offline.ui.screens.GuidedLessonScreen
 import vn.bbdolphin.offline.ui.screens.HomeRoadmapScreen
 import vn.bbdolphin.offline.ui.screens.ListeningScreen
@@ -59,11 +65,14 @@ import vn.bbdolphin.offline.ui.screens.ProfileScreen
 import vn.bbdolphin.offline.ui.screens.ProgressScreen
 import vn.bbdolphin.offline.ui.screens.ReadingScreen
 import vn.bbdolphin.offline.ui.screens.StudyGameScreen
+import vn.bbdolphin.offline.ui.screens.TerminalDrillScreen
+import vn.bbdolphin.offline.ui.screens.VocabularyScreen
 import vn.bbdolphin.offline.ui.theme.BBDolphinTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        configureAppCheck(this, intent)
         enableEdgeToEdge()
         setContent {
             BBDolphinTheme {
@@ -89,6 +98,11 @@ fun BBDolphinApp(vm: AppViewModel = viewModel()) {
     val selectedChapter by vm.selectedChapter.collectAsStateWithLifecycle()
     val importState by vm.importState.collectAsStateWithLifecycle()
     val voices by vm.audioCoach.availableVoices.collectAsStateWithLifecycle()
+    val vocabCards by vm.vocabCards.collectAsStateWithLifecycle()
+    val dueVocabCount = remember(vocabCards) {
+        val now = System.currentTimeMillis()
+        vocabCards.count { it.isDue(now) }
+    }
 
     val showBottomBar = destination == null ||
         destination.hasRoute<HomeRoute>() ||
@@ -103,7 +117,10 @@ fun BBDolphinApp(vm: AppViewModel = viewModel()) {
         destination?.hasRoute<PracticeHubRoute>() == true ||
             destination?.hasRoute<PersonalSpeakingRoute>() == true ||
             destination?.hasRoute<ListeningRoute>() == true ||
-            destination?.hasRoute<ReadingRoute>() == true -> MainTab.PRACTICE
+            destination?.hasRoute<ReadingRoute>() == true ||
+            destination?.hasRoute<AiCoachRoute>() == true ||
+            destination?.hasRoute<VocabularyRoute>() == true ||
+            destination?.hasRoute<TerminalDrillRoute>() == true -> MainTab.PRACTICE
         destination?.hasRoute<ProgressRoute>() == true -> MainTab.PROGRESS
         destination?.hasRoute<ProfileRoute>() == true -> MainTab.PROFILE
         else -> MainTab.HOME
@@ -183,9 +200,14 @@ fun BBDolphinApp(vm: AppViewModel = viewModel()) {
             composable<PracticeHubRoute> {
                 PracticeHubScreen(
                     translate = vm::t,
+                    dueVocabCount = dueVocabCount,
+                    weakPromptCount = report.weakPrompts.size,
                     onOpenPersonalSpeaking = { navController.navigate(PersonalSpeakingRoute) },
                     onOpenListening = { navController.navigate(ListeningRoute) },
-                    onOpenReading = { navController.navigate(ReadingRoute) }
+                    onOpenReading = { navController.navigate(ReadingRoute) },
+                    onOpenAiCoach = { tab -> navController.navigate(AiCoachRoute(initialTab = tab)) },
+                    onOpenVocabulary = { navController.navigate(VocabularyRoute) },
+                    onOpenTerminalDrill = { weakOnly -> navController.navigate(TerminalDrillRoute(weakOnly = weakOnly)) }
                 )
             }
 
@@ -233,6 +255,9 @@ fun BBDolphinApp(vm: AppViewModel = viewModel()) {
                     entries = data.readingEntries,
                     voiceName = settings.voiceFor(settings.studyLanguage),
                     audioCoach = vm.audioCoach,
+                    onSaveWord = { word, meaning, example ->
+                        vm.vocabularyStore.addOrUpdateWord(word, meaning, example, "Reading")
+                    },
                     onBack = { navController.popBackStack() }
                 )
             }
@@ -243,7 +268,11 @@ fun BBDolphinApp(vm: AppViewModel = viewModel()) {
                     listeningStories = data.listeningStories,
                     cambridgeCompletedCount = completedTopics.size,
                     listeningCompletedCount = completedListening.size,
-                    translate = vm::t
+                    dueVocabCount = dueVocabCount,
+                    translate = vm::t,
+                    onOpenGrammarPolisher = { navController.navigate(AiCoachRoute(initialTab = 1)) },
+                    onOpenWeakDrill = { navController.navigate(TerminalDrillRoute(weakOnly = true)) },
+                    onOpenVocabulary = { navController.navigate(VocabularyRoute) }
                 )
             }
 
@@ -305,6 +334,42 @@ fun BBDolphinApp(vm: AppViewModel = viewModel()) {
                     audioCoach = vm.audioCoach,
                     reportStore = vm.reportStore,
                     onSpeedChanged = { vm.settingsStore.setSpeedId(it.id) },
+                    onBack = { navController.popBackStack() }
+                )
+            }
+
+            composable<AiCoachRoute> { entry ->
+                val route = entry.toRoute<AiCoachRoute>()
+                AiCoachScreen(
+                    initialTab = route.initialTab,
+                    voiceName = settings.voiceFor(StudyLanguage.EN),
+                    audioCoach = vm.audioCoach,
+                    reportStore = vm.reportStore,
+                    onBack = { navController.popBackStack() }
+                )
+            }
+
+            composable<VocabularyRoute> {
+                VocabularyScreen(
+                    voiceName = settings.voiceFor(StudyLanguage.EN),
+                    assets = vm.assets,
+                    audioCoach = vm.audioCoach,
+                    vocabularyStore = vm.vocabularyStore,
+                    reportStore = vm.reportStore,
+                    onBack = { navController.popBackStack() }
+                )
+            }
+
+            composable<TerminalDrillRoute> { entry ->
+                val route = entry.toRoute<TerminalDrillRoute>()
+                TerminalDrillScreen(
+                    initialWeakOnly = route.weakOnly,
+                    chapters = data.chapters,
+                    vocabCards = vocabCards,
+                    report = report,
+                    voiceName = settings.voiceFor(StudyLanguage.EN),
+                    audioCoach = vm.audioCoach,
+                    reportStore = vm.reportStore,
                     onBack = { navController.popBackStack() }
                 )
             }

@@ -5,12 +5,17 @@ import android.content.pm.PackageManager
 import android.os.SystemClock
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -31,6 +36,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -49,6 +55,7 @@ import vn.bbdolphin.offline.data.AudioCoach
 import vn.bbdolphin.offline.data.CurriculumProgressStore
 import vn.bbdolphin.offline.data.LearningReportStore
 import vn.bbdolphin.offline.domain.CurriculumTopic
+import vn.bbdolphin.offline.domain.LearningHelpers
 import vn.bbdolphin.offline.domain.SpeechMatcher
 import vn.bbdolphin.offline.domain.SpeedOption
 import vn.bbdolphin.offline.domain.StudyLanguage
@@ -64,9 +71,11 @@ private data class GuidedExercise(
     val label: String,
     val prompt: String,
     val target: String,
-    val shortBlank: String? = null
+    val shortBlank: String? = null,
+    val isWordTileBuilder: Boolean = false
 )
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun GuidedLessonScreen(
     topic: CurriculumTopic,
@@ -82,8 +91,10 @@ fun GuidedLessonScreen(
     val isListening by audioCoach.isListening.collectAsStateWithLifecycle()
     var speed by remember { mutableStateOf(initialSpeed) }
     var position by remember(topic.slug) {
-        mutableIntStateOf(progressStore.getGuidedPosition(topic.slug).coerceIn(0, 3))
+        mutableIntStateOf(progressStore.getGuidedPosition(topic.slug).coerceIn(0, 4))
     }
+    var hearts by remember(topic.slug) { mutableIntStateOf(5) }
+    var sessionXp by remember(topic.slug) { mutableIntStateOf(0) }
     var awaitingNext by remember { mutableStateOf(false) }
     var status by remember { mutableStateOf("") }
     var recognizedAnswer by remember { mutableStateOf("") }
@@ -108,6 +119,9 @@ fun GuidedLessonScreen(
                     clozeEntry.text.substring(blank.second + blank.first.length)
             } else clozeEntry.text
 
+            val tileEntry = modelEntry ?: clozeEntry
+            val tilePromptVi = tileEntry.translation.ifBlank { topic.title }
+
             listOf(
                 GuidedExercise(
                     label = "Ngữ pháp · Điền từ",
@@ -116,12 +130,28 @@ fun GuidedLessonScreen(
                     shortBlank = blank?.first ?: topic.grammarAnswer
                 ),
                 GuidedExercise(
+                    label = "Ghép từ · Tạo câu",
+                    prompt = "Sắp xếp các thẻ từ thành câu hoàn chỉnh:\n$tilePromptVi",
+                    target = tileEntry.text,
+                    isWordTileBuilder = true
+                ),
+                GuidedExercise(
                     label = "Luyện nói · Vận dụng",
                     prompt = "Diễn đạt bằng tiếng Anh: ${responseEntry.translation}",
                     target = responseEntry.text
                 )
             )
         }
+    }
+
+    val currentExercise = exercises.getOrNull(position - 1)
+    val tileBank = remember(position, currentExercise?.target) {
+        if (currentExercise?.isWordTileBuilder == true) {
+            LearningHelpers.tokenizeForTiles(currentExercise.target).shuffled()
+        } else emptyList()
+    }
+    val selectedTileIndices = remember(position, currentExercise?.target) {
+        mutableStateListOf<Int>()
     }
 
     val micLauncher = rememberLauncherForActivityResult(
@@ -142,7 +172,7 @@ fun GuidedLessonScreen(
     }
 
     fun checkCandidates(candidates: List<String>) {
-        if (awaitingNext || position !in 1..exercises.size) return
+        if (awaitingNext || position !in 1..exercises.size || hearts <= 0) return
         val ex = exercises[position - 1]
         val checked = candidates.map { it.trim() }.filter { it.isNotEmpty() }.map { text ->
             val fullMatch = SpeechMatcher.matchWords(ex.target, text, StudyLanguage.EN)
@@ -160,11 +190,25 @@ fun GuidedLessonScreen(
         ).firstOrNull() ?: return
 
         reportStore.recordScore(best.score)
+        reportStore.recordAttemptOutcome(
+            prompt = ex.prompt,
+            target = ex.target,
+            source = topic.title,
+            score = if (best.correct) maxOf(85, best.score) else best.score
+        )
+        if (best.correct) {
+            sessionXp += 10
+            reportStore.addXp(10)
+        } else {
+            hearts = (hearts - 1).coerceAtLeast(0)
+        }
+
         val missing = best.expected.firstOrNull { !it.matched }?.text
         recognizedAnswer = best.transcript
         correctionModel = ex.target
         feedback = when {
-            best.correct -> "Đúng rồi. Nghe lại câu hoàn chỉnh nếu bạn muốn."
+            best.correct -> "Đúng rồi! (+10 XP) Nghe lại câu hoàn chỉnh nếu bạn muốn."
+            ex.isWordTileBuilder -> "Thứ tự từ chưa khớp hoàn toàn. Hãy sắp xếp lại hoặc bấm Nghe mẫu."
             ex.shortBlank != null -> "Chỗ trống cần từ “${ex.shortBlank}”. Nghe cả câu rồi thử lại."
             missing != null -> "Máy chưa nhận ra “$missing”. Nghe câu mẫu rồi thử nói hoặc gõ lại."
             else -> "Một số từ máy nghe được khác câu mẫu. Nghe lại rồi thử lần nữa."
@@ -194,7 +238,11 @@ fun GuidedLessonScreen(
         ) {
             AdaptiveCenteredColumn {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                    Row(
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
                         SpeedSelectorChip(
                             selected = speed,
                             onSelect = {
@@ -202,6 +250,34 @@ fun GuidedLessonScreen(
                                 onSpeedChanged(it)
                             }
                         )
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Surface(
+                                shape = RoundedCornerShape(12.dp),
+                                color = DolphinColors.ErrorBg,
+                                border = BorderStroke(1.dp, DolphinColors.ErrorRose.copy(alpha = 0.35f))
+                            ) {
+                                Text(
+                                    text = "❤️ $hearts/5",
+                                    style = MaterialTheme.typography.labelLarge,
+                                    color = DolphinColors.ErrorRose,
+                                    fontWeight = FontWeight.Bold,
+                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp)
+                                )
+                            }
+                            Surface(
+                                shape = RoundedCornerShape(12.dp),
+                                color = DolphinColors.SoftSurface,
+                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
+                            ) {
+                                Text(
+                                    text = "⚡ +$sessionXp XP",
+                                    style = MaterialTheme.typography.labelLarge,
+                                    color = MaterialTheme.colorScheme.primary,
+                                    fontWeight = FontWeight.Bold,
+                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp)
+                                )
+                            }
+                        }
                     }
 
                     LinearProgressIndicator(
@@ -212,7 +288,30 @@ fun GuidedLessonScreen(
                             .clip(RoundedCornerShape(6.dp))
                     )
 
-                    if (position == 0 && modelEntry != null) {
+                    if (hearts <= 0 && position in 1..exercises.size) {
+                        DolphinCard {
+                            Text(
+                                text = "Bạn đã dùng hết 5 tim lượt này",
+                                style = MaterialTheme.typography.titleLarge,
+                                color = DolphinColors.ErrorRose
+                            )
+                            Spacer(Modifier.height(6.dp))
+                            Text(
+                                text = "Nghe lại câu mẫu và hồi phục tim miễn phí để tiếp tục luyện tập.",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            Spacer(Modifier.height(10.dp))
+                            PrimaryActionButton(
+                                text = "❤️ Hồi phục 5 tim miễn phí",
+                                onClick = {
+                                    hearts = 5
+                                    feedback = ""
+                                },
+                                modifier = Modifier.testTag("guided_refill_hearts")
+                            )
+                        }
+                    } else if (position == 0 && modelEntry != null) {
                         DolphinCard {
                             Text(
                                 text = topic.grammarTitle.ifBlank { "Mẫu câu trọng tâm" },
@@ -276,55 +375,154 @@ fun GuidedLessonScreen(
                             Spacer(Modifier.height(8.dp))
                             Text(
                                 text = ex.prompt,
-                                style = MaterialTheme.typography.headlineMedium,
+                                style = MaterialTheme.typography.headlineSmall,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             Spacer(Modifier.height(12.dp))
 
                             if (!awaitingNext) {
-                                PrimaryActionButton(
-                                    text = if (isListening) "■ Dừng nghe" else "🎙 Nói câu trả lời",
-                                    onClick = {
-                                        if (isListening) {
-                                            audioCoach.stopListening()
-                                            return@PrimaryActionButton
+                                if (ex.isWordTileBuilder) {
+                                    Surface(
+                                        shape = RoundedCornerShape(14.dp),
+                                        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
+                                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .defaultMinSize(minHeight = 64.dp)
+                                            .testTag("guided_tile_tray")
+                                    ) {
+                                        if (selectedTileIndices.isEmpty()) {
+                                            Text(
+                                                text = "Chạm các thẻ từ bên dưới theo đúng thứ tự…",
+                                                style = MaterialTheme.typography.bodyMedium,
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                modifier = Modifier.padding(14.dp)
+                                            )
+                                        } else {
+                                            FlowRow(
+                                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                                verticalArrangement = Arrangement.spacedBy(8.dp),
+                                                modifier = Modifier.padding(10.dp)
+                                            ) {
+                                                selectedTileIndices.forEachIndexed { posInAnswer, bankIdx ->
+                                                    val token = tileBank.getOrNull(bankIdx).orEmpty()
+                                                    Surface(
+                                                        shape = RoundedCornerShape(12.dp),
+                                                        color = MaterialTheme.colorScheme.primaryContainer,
+                                                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary),
+                                                        modifier = Modifier
+                                                            .defaultMinSize(minHeight = 44.dp)
+                                                            .clickable {
+                                                                selectedTileIndices.removeAt(posInAnswer)
+                                                            }
+                                                            .testTag("guided_selected_tile_$posInAnswer")
+                                                    ) {
+                                                        Text(
+                                                            text = token,
+                                                            style = MaterialTheme.typography.titleMedium,
+                                                            color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)
+                                                        )
+                                                    }
+                                                }
+                                            }
                                         }
-                                        if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO)
-                                            != PackageManager.PERMISSION_GRANTED
-                                        ) {
-                                            micLauncher.launch(Manifest.permission.RECORD_AUDIO)
-                                            return@PrimaryActionButton
+                                    }
+                                    Spacer(Modifier.height(10.dp))
+                                    FlowRow(
+                                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                                        modifier = Modifier.fillMaxWidth()
+                                    ) {
+                                        tileBank.forEachIndexed { bankIdx, token ->
+                                            val used = selectedTileIndices.contains(bankIdx)
+                                            Surface(
+                                                shape = RoundedCornerShape(12.dp),
+                                                color = if (used) MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f)
+                                                else MaterialTheme.colorScheme.surface,
+                                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                                                modifier = Modifier
+                                                    .defaultMinSize(minHeight = 44.dp)
+                                                    .clickable(enabled = !used) {
+                                                        selectedTileIndices.add(bankIdx)
+                                                    }
+                                                    .testTag("guided_bank_tile_$bankIdx")
+                                            ) {
+                                                Text(
+                                                    text = if (used) "···" else token,
+                                                    style = MaterialTheme.typography.titleMedium,
+                                                    color = if (used) MaterialTheme.colorScheme.onSurfaceVariant
+                                                    else MaterialTheme.colorScheme.onSurface,
+                                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)
+                                                )
+                                            }
                                         }
-                                        audioCoach.startListening(
-                                            language = StudyLanguage.EN,
-                                            onStatus = { status = it },
-                                            onResult = { checkCandidates(it) },
-                                            onError = { status = it }
+                                    }
+                                    Spacer(Modifier.height(12.dp))
+                                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                                        SecondaryActionButton(
+                                            text = "Xoá chọn",
+                                            enabled = selectedTileIndices.isNotEmpty(),
+                                            onClick = { selectedTileIndices.clear() },
+                                            modifier = Modifier.weight(1f).testTag("guided_tile_clear")
                                         )
-                                    },
-                                    modifier = Modifier.testTag("guided_mic_button")
-                                )
-                                Spacer(Modifier.height(8.dp))
-                                SecondaryActionButton(
-                                    text = "⌨ Gõ câu trả lời",
-                                    onClick = { showTypeBox = !showTypeBox },
-                                    modifier = Modifier.testTag("guided_type_toggle")
-                                )
-                                if (showTypeBox) {
-                                    Spacer(Modifier.height(8.dp))
-                                    OutlinedTextField(
-                                        value = typedInput,
-                                        onValueChange = { typedInput = it },
-                                        label = { Text("Nhập từ hoặc cả câu") },
-                                        singleLine = true,
-                                        modifier = Modifier.fillMaxWidth().testTag("guided_type_input")
-                                    )
-                                    Spacer(Modifier.height(6.dp))
+                                        PrimaryActionButton(
+                                            text = "Kiểm tra",
+                                            enabled = selectedTileIndices.isNotEmpty(),
+                                            onClick = {
+                                                val built = LearningHelpers.normalizeTilesAnswer(
+                                                    selectedTileIndices.mapNotNull { tileBank.getOrNull(it) }
+                                                )
+                                                checkCandidates(listOf(built))
+                                            },
+                                            modifier = Modifier.weight(1f).testTag("guided_tile_check")
+                                        )
+                                    }
+                                } else {
                                     PrimaryActionButton(
-                                        text = "Kiểm tra",
-                                        onClick = { checkCandidates(listOf(typedInput)) },
-                                        modifier = Modifier.testTag("guided_type_submit")
+                                        text = if (isListening) "■ Dừng nghe" else "🎙 Nói câu trả lời",
+                                        onClick = {
+                                            if (isListening) {
+                                                audioCoach.stopListening()
+                                                return@PrimaryActionButton
+                                            }
+                                            if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO)
+                                                != PackageManager.PERMISSION_GRANTED
+                                            ) {
+                                                micLauncher.launch(Manifest.permission.RECORD_AUDIO)
+                                                return@PrimaryActionButton
+                                            }
+                                            audioCoach.startListening(
+                                                language = StudyLanguage.EN,
+                                                onStatus = { status = it },
+                                                onResult = { checkCandidates(it) },
+                                                onError = { status = it }
+                                            )
+                                        },
+                                        modifier = Modifier.testTag("guided_mic_button")
                                     )
+                                    Spacer(Modifier.height(8.dp))
+                                    SecondaryActionButton(
+                                        text = "⌨ Gõ câu trả lời",
+                                        onClick = { showTypeBox = !showTypeBox },
+                                        modifier = Modifier.testTag("guided_type_toggle")
+                                    )
+                                    if (showTypeBox) {
+                                        Spacer(Modifier.height(8.dp))
+                                        OutlinedTextField(
+                                            value = typedInput,
+                                            onValueChange = { typedInput = it },
+                                            label = { Text("Nhập từ hoặc cả câu") },
+                                            singleLine = true,
+                                            modifier = Modifier.fillMaxWidth().testTag("guided_type_input")
+                                        )
+                                        Spacer(Modifier.height(6.dp))
+                                        PrimaryActionButton(
+                                            text = "Kiểm tra",
+                                            onClick = { checkCandidates(listOf(typedInput)) },
+                                            modifier = Modifier.testTag("guided_type_submit")
+                                        )
+                                    }
                                 }
                             }
 
@@ -383,12 +581,15 @@ fun GuidedLessonScreen(
                                         if (next > exercises.size) {
                                             progressStore.markTopicCompleted(topic.slug)
                                             reportStore.recordCompleted("cambridge:${topic.slug}")
+                                            sessionXp += 20
+                                            reportStore.addXp(20)
                                         }
                                         awaitingNext = false
                                         feedback = ""
                                         recognizedAnswer = ""
                                         typedInput = ""
                                         showTypeBox = false
+                                        selectedTileIndices.clear()
                                     },
                                     modifier = Modifier.testTag("guided_next_button")
                                 )
@@ -411,7 +612,7 @@ fun GuidedLessonScreen(
                                     )
                                     Spacer(Modifier.height(4.dp))
                                     Text(
-                                        text = "Tiến độ lộ trình Cambridge đã được lưu trên thiết bị.",
+                                        text = "Bạn đạt +$sessionXp XP · Tiến độ Cambridge đã được lưu.",
                                         style = MaterialTheme.typography.bodyLarge
                                     )
                                 }
@@ -427,9 +628,12 @@ fun GuidedLessonScreen(
                                 text = "Học lại từ đầu",
                                 onClick = {
                                     position = 0
+                                    hearts = 5
+                                    sessionXp = 0
                                     progressStore.setGuidedPosition(topic.slug, 0)
                                     awaitingNext = false
                                     feedback = ""
+                                    selectedTileIndices.clear()
                                 }
                             )
                         }

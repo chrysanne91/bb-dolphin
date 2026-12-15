@@ -178,6 +178,26 @@ class AssetDataSources(private val context: Context) {
         direct?.let { SpeechMatcher.shortMeaning(it) }?.ifBlank { null }
     }
 
+    suspend fun searchDictionary(query: String, limit: Int = 30): List<Pair<String, String>> = withContext(Dispatchers.IO) {
+        val q = query.trim().lowercase(Locale.ROOT)
+        if (q.length < 2) return@withContext emptyList()
+        val dict = ensureDictionary()
+        val prefixMatches = mutableListOf<Pair<String, String>>()
+        val otherMatches = mutableListOf<Pair<String, String>>()
+        for ((k, raw) in dict) {
+            val lower = k.lowercase(Locale.ROOT)
+            if (lower == q || lower.startsWith(q)) {
+                val meaning = SpeechMatcher.shortMeaning(raw)
+                if (meaning.isNotBlank()) prefixMatches.add(k to meaning)
+            } else if (prefixMatches.size < limit && (lower.contains(q) || raw.lowercase(Locale.ROOT).contains(q))) {
+                val meaning = SpeechMatcher.shortMeaning(raw)
+                if (meaning.isNotBlank()) otherMatches.add(k to meaning)
+            }
+            if (prefixMatches.size >= limit && otherMatches.size >= limit) break
+        }
+        (prefixMatches.sortedBy { it.first.length } + otherMatches).take(limit)
+    }
+
     private fun ensureDictionary(): Map<String, String> {
         enDictionary?.let { return it }
         return synchronized(this) {

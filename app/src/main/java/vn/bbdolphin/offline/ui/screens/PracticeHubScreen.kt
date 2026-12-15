@@ -18,8 +18,12 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.MenuBook
+import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Headphones
 import androidx.compose.material.icons.rounded.Mic
+import androidx.compose.material.icons.rounded.Spellcheck
+import androidx.compose.material.icons.rounded.Style
+import androidx.compose.material.icons.rounded.Terminal
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -36,14 +40,20 @@ import vn.bbdolphin.offline.R
 import vn.bbdolphin.offline.ui.components.AdaptiveCenteredColumn
 import vn.bbdolphin.offline.ui.components.DolphinCard
 import vn.bbdolphin.offline.ui.components.PrimaryActionButton
+import vn.bbdolphin.offline.ui.components.SecondaryActionButton
 import vn.bbdolphin.offline.ui.theme.DolphinColors
 
 @Composable
 fun PracticeHubScreen(
     translate: (String) -> String,
+    dueVocabCount: Int = 0,
+    weakPromptCount: Int = 0,
     onOpenPersonalSpeaking: () -> Unit,
     onOpenListening: () -> Unit,
     onOpenReading: () -> Unit,
+    onOpenAiCoach: (Int) -> Unit = {},
+    onOpenVocabulary: () -> Unit = {},
+    onOpenTerminalDrill: (Boolean) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -80,6 +90,83 @@ fun PracticeHubScreen(
                     )
                 }
 
+                if (dueVocabCount > 0 || weakPromptCount > 0) {
+                    DolphinCard {
+                        Text(
+                            text = "🎯 Gợi ý ôn tập thông minh",
+                            style = MaterialTheme.typography.titleMedium,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                        Spacer(Modifier.height(4.dp))
+                        Text(
+                            text = buildString {
+                                if (dueVocabCount > 0) append("$dueVocabCount thẻ từ vựng đến hạn ôn")
+                                if (dueVocabCount > 0 && weakPromptCount > 0) append(" · ")
+                                if (weakPromptCount > 0) append("$weakPromptCount câu cần luyện lại")
+                            },
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        Spacer(Modifier.height(10.dp))
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                            if (dueVocabCount > 0) {
+                                PrimaryActionButton(
+                                    text = "Ôn Flashcard",
+                                    onClick = onOpenVocabulary,
+                                    modifier = Modifier.weight(1f).testTag("hub_quick_vocab")
+                                )
+                            }
+                            if (weakPromptCount > 0) {
+                                SecondaryActionButton(
+                                    text = "Ôn câu yếu",
+                                    onClick = { onOpenTerminalDrill(true) },
+                                    modifier = Modifier.weight(1f).testTag("hub_quick_weak")
+                                )
+                            }
+                        }
+                    }
+                }
+
+                SkillPathCard(
+                    icon = Icons.Rounded.AutoAwesome,
+                    accent = DolphinColors.TealPrimary,
+                    title = "Gia sư AI · Hội thoại",
+                    subtitle = "Luyện nói & hỏi đáp trực tiếp cùng Gemini AI",
+                    description = "Đóng vai theo chủ đề (Giao tiếp, Du lịch, Phỏng vấn, Cambridge A1–A2), nói qua micro và nghe sửa lỗi tức thì.",
+                    testTag = "open_ai_tutor",
+                    onClick = { onOpenAiCoach(0) }
+                )
+
+                SkillPathCard(
+                    icon = Icons.Rounded.Spellcheck,
+                    accent = DolphinColors.FeedbackTeal,
+                    title = "Sửa ngữ pháp & Diễn đạt",
+                    subtitle = "Phân tích lỗi sai và gợi ý câu tự nhiên",
+                    description = "Nhập hoặc đọc câu tiếng Anh để nhận điểm, giải thích lỗi ngữ pháp tiếng Việt và lưu thống kê vào Tiến trình.",
+                    testTag = "open_grammar_polisher",
+                    onClick = { onOpenAiCoach(1) }
+                )
+
+                SkillPathCard(
+                    icon = Icons.Rounded.Style,
+                    accent = DolphinColors.AmberGold,
+                    title = "Kho từ vựng · Flashcard SRS",
+                    subtitle = "Lật thẻ, trắc nghiệm & tra từ điển Anh–Việt",
+                    description = "Lặp lại ngắt quãng thông minh (SRS), tìm trong từ điển Anh–Việt offline và lưu từ trực tiếp từ bài đọc.",
+                    testTag = "open_vocabulary",
+                    onClick = onOpenVocabulary
+                )
+
+                SkillPathCard(
+                    icon = Icons.Rounded.Terminal,
+                    accent = DolphinColors.DarkSurface,
+                    title = "Terminal Drill · Phản xạ nhanh",
+                    subtitle = "Luyện gõ câu tốc độ cao & ôn điểm yếu",
+                    description = "Chế độ gõ phản xạ kèm lệnh :hint, :audio, :skip và chấm khớp từng từ để xóa dần các câu hay sai.",
+                    testTag = "open_terminal_drill",
+                    onClick = { onOpenTerminalDrill(false) }
+                )
+
                 SkillPathCard(
                     icon = Icons.Rounded.Mic,
                     accent = DolphinColors.TealPrimary,
@@ -105,7 +192,7 @@ fun PracticeHubScreen(
                     accent = DolphinColors.VioletSkill,
                     title = "Reading · Đọc",
                     subtitle = "Đọc truyện & bài phát biểu song ngữ",
-                    description = "Chạm từ/cụm gạch chân để xem giải nghĩa nhanh, bật/tắt nghĩa tiếng Việt và nghe phát âm.",
+                    description = "Chạm từ/cụm gạch chân để xem giải nghĩa nhanh, lưu vào Kho từ vựng và nghe phát âm.",
                     testTag = "open_reading",
                     onClick = onOpenReading
                 )

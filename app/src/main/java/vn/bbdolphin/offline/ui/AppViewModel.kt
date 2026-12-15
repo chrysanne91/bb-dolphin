@@ -25,6 +25,7 @@ import vn.bbdolphin.offline.data.LearnerSettingsStore
 import vn.bbdolphin.offline.data.LearningReportSnapshot
 import vn.bbdolphin.offline.data.LearningReportStore
 import vn.bbdolphin.offline.data.LessonRepository
+import vn.bbdolphin.offline.data.VocabularyStore
 import vn.bbdolphin.offline.domain.BookSummary
 import vn.bbdolphin.offline.domain.CurriculumChapter
 import vn.bbdolphin.offline.domain.ListeningStory
@@ -53,6 +54,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     val progressStore = CurriculumProgressStore(application)
     val assets = AssetDataSources(application)
     val audioCoach = AudioCoach(application)
+    val vocabularyStore = VocabularyStore(application)
 
     val settings: StateFlow<LearnerSettingsState> = settingsStore.state
     val report: StateFlow<LearningReportSnapshot> = reportStore.snapshot
@@ -60,6 +62,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     val completedListening: StateFlow<Set<String>> = progressStore.completedListening
     val selectedChapter: StateFlow<Int> = progressStore.selectedChapter
     val importState: StateFlow<ImportProgressState> = ImportService.state
+    val vocabCards = vocabularyStore.cards
 
     private val _data = MutableStateFlow(AppDataUiState())
     val data: StateFlow<AppDataUiState> = _data.asStateFlow()
@@ -86,6 +89,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
                 val pilot = assets.loadPilotLesson()
                 val stories = assets.loadListeningStories()
                 val readings = assets.loadReadingEntries()
+                vocabularyStore.seedFromCurriculumIfEmpty(stories, readings, chapters)
                 val lang = settings.value.studyLanguage
                 val savedBook = progressStore.getSelectedBookId(lang)
                 val savedDay = progressStore.getSelectedDay(lang)

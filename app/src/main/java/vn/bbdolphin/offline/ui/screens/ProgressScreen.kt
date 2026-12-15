@@ -43,6 +43,7 @@ import vn.bbdolphin.offline.data.LearningReportSnapshot
 import vn.bbdolphin.offline.domain.ListeningStory
 import vn.bbdolphin.offline.ui.components.AdaptiveCenteredColumn
 import vn.bbdolphin.offline.ui.components.DolphinCard
+import vn.bbdolphin.offline.ui.components.PrimaryActionButton
 import vn.bbdolphin.offline.ui.components.SecondaryActionButton
 import vn.bbdolphin.offline.ui.theme.DolphinColors
 import java.text.SimpleDateFormat
@@ -56,7 +57,11 @@ fun ProgressScreen(
     listeningStories: List<ListeningStory>,
     cambridgeCompletedCount: Int,
     listeningCompletedCount: Int,
+    dueVocabCount: Int = 0,
     translate: (String) -> String,
+    onOpenGrammarPolisher: () -> Unit = {},
+    onOpenWeakDrill: () -> Unit = {},
+    onOpenVocabulary: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     var showAllHistory by remember { mutableStateOf(false) }
@@ -110,13 +115,21 @@ fun ProgressScreen(
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
                     FeedbackStatCard(
                         title = "📚 ${translate("Lỗi ngữ pháp")}",
-                        value = translate("Chưa có dữ liệu"),
+                        value = if (report.grammarErrorsCount == 0 && report.recentFeedback.isEmpty()) {
+                            translate("Chưa có dữ liệu")
+                        } else {
+                            "${report.grammarErrorsCount} lỗi đã sửa"
+                        },
                         color = DolphinColors.FeedbackTeal,
                         modifier = Modifier.weight(1f)
                     )
                     FeedbackStatCard(
                         title = "💡 ${translate("Gợi ý diễn đạt")}",
-                        value = translate("Chưa có dữ liệu"),
+                        value = if (report.expressionSuggestionsCount == 0 && report.recentFeedback.isEmpty()) {
+                            translate("Chưa có dữ liệu")
+                        } else {
+                            "${report.expressionSuggestionsCount} gợi ý"
+                        },
                         color = DolphinColors.FeedbackOlive,
                         modifier = Modifier.weight(1f)
                     )
@@ -127,11 +140,86 @@ fun ProgressScreen(
                     color = DolphinColors.FeedbackIndigo,
                     modifier = Modifier.fillMaxWidth()
                 )
+                if (report.recentFeedback.isNotEmpty()) {
+                    val latest = report.recentFeedback.first()
+                    DolphinCard {
+                        Text(
+                            text = "Phản hồi AI gần nhất",
+                            style = MaterialTheme.typography.titleMedium,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                        Spacer(Modifier.height(4.dp))
+                        Text(
+                            text = "Gốc: ${latest.inputSentence}",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        Text(
+                            text = "Gợi ý: ${latest.correctedSentence}",
+                            style = MaterialTheme.typography.bodyMedium,
+                            fontWeight = FontWeight.SemiBold,
+                            color = DolphinColors.SuccessGreen
+                        )
+                        if (latest.tipVi.isNotBlank()) {
+                            Spacer(Modifier.height(2.dp))
+                            Text(latest.tipVi, style = MaterialTheme.typography.bodySmall)
+                        }
+                    }
+                }
+                SecondaryActionButton(
+                    text = "✨ Mở Sửa ngữ pháp AI →",
+                    onClick = onOpenGrammarPolisher,
+                    modifier = Modifier.testTag("progress_open_polisher")
+                )
                 Text(
                     text = translate("Dựa trên độ khớp từ dưới 80%; chưa phải điểm phát âm hoặc đánh giá ngữ pháp."),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
+
+                // Weak-Point Smart Review
+                Text(
+                    text = "Phân tích điểm yếu & Ôn tập",
+                    style = MaterialTheme.typography.titleLarge,
+                    color = MaterialTheme.colorScheme.primary
+                )
+                DolphinCard {
+                    Text(
+                        text = "⚡ Điểm XP tích lũy: ${report.xpPoints} XP\n" +
+                            "🗂 Thẻ từ vựng đến hạn ôn: $dueVocabCount thẻ\n" +
+                            "🎯 Câu luyện chưa đạt (>=85%): ${report.weakPrompts.size} câu",
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                    if (report.weakPrompts.isNotEmpty()) {
+                        Spacer(Modifier.height(8.dp))
+                        Text(
+                            text = "Ưu tiên ôn lại:",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        report.weakPrompts.take(3).forEach { weak ->
+                            Text(
+                                text = "• ${weak.target} (${weak.lastScore}% · sai ${weak.failures} lần)",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                        }
+                    }
+                    Spacer(Modifier.height(10.dp))
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                        PrimaryActionButton(
+                            text = "Ôn câu yếu",
+                            onClick = onOpenWeakDrill,
+                            modifier = Modifier.weight(1f).testTag("progress_open_weak_drill")
+                        )
+                        SecondaryActionButton(
+                            text = "Ôn từ vựng",
+                            onClick = onOpenVocabulary,
+                            modifier = Modifier.weight(1f).testTag("progress_open_vocab")
+                        )
+                    }
+                }
 
                 // Vocabulary Mastery
                 Text(
